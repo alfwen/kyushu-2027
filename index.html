@@ -1,0 +1,1849 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>竣為國際 2026 海外尾牙｜九州 5 天 4 夜互動旅遊指南</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            washi: '#FAF8F5',
+            beppu: '#1B4D7A',
+            beppuDark: '#123657',
+            onsen: '#C85A32',
+            onsenLight: '#F6E7E0',
+            ink: '#1E242B',
+            mist: '#E8E3DC'
+          },
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans TC"', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-washi: #FAF8F5;
+      --color-beppu: #1B4D7A;
+      --color-onsen: #C85A32;
+      --color-ink: #1E242B;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-washi);
+      color: var(--color-ink);
+      font-family: "Inter", "Noto Sans TC", sans-serif;
+    }
+
+    /* Hide scrollbar for horizontal nav on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Smooth fade-in animation for tab panels */
+    @keyframes fadeInSlide {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .panel-animate {
+      animation: fadeInSlide 0.28s ease-out forwards;
+    }
+
+    /* Interactive SVG node hover */
+    .svg-node {
+      cursor: pointer;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .svg-node:hover {
+      filter: drop-shadow(0 4px 6px rgba(27, 77, 122, 0.35));
+    }
+
+    /* Print / PDF friendly styles */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+      .tab-section {
+        display: block !important;
+        page-break-inside: avoid;
+        margin-bottom: 24px;
+      }
+      .shadow-sm, .shadow-md, .shadow-lg {
+        box-shadow: none !important;
+        border: 1px solid #d1d5db !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-onsen/20 selection:text-beppu">
+
+  <!-- Toast Notification Container (No alert() used) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
+
+  <!-- ==================== HERO BANNER ==================== -->
+  <header class="relative bg-gradient-to-br from-beppuDark via-beppu to-[#286396] text-white overflow-hidden">
+    <!-- Subtle Japanese wave pattern overlay -->
+    <svg class="absolute inset-0 w-full h-full opacity-10 pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="seigaiha" width="60" height="30" patternUnits="userSpaceOnUse">
+          <path d="M0 30 Q15 0 30 30 T60 30 M-15 15 Q0 -15 15 15 T45 15 T75 15" fill="none" stroke="white" stroke-width="1.2" />
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#seigaiha)" />
+    </svg>
+
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-7 sm:py-10">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <!-- Left: Title & Info Pills -->
+        <div class="space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs sm:text-sm font-medium tracking-wide border border-white/20">
+            <span>♨️ 竣為國際貿易有限公司｜2026 年度海外尾牙</span>
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-bold tracking-tight leading-tight">
+            九州 5 天 4 夜互動旅遊指南
+          </h1>
+          <p class="text-blue-100 text-sm sm:text-base flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span class="font-semibold text-white">📅 2027/01/08 (五) – 01/12 (二)</span>
+            <span class="opacity-60">|</span>
+            <span>別府溫泉杉乃井【星館】× 福岡市區</span>
+          </p>
+
+          <!-- Quick Info Pills -->
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="px-3 py-1 rounded-full bg-white/15 text-xs font-medium border border-white/15">🏨 星館 2 晚＋福岡 2 晚</span>
+            <span class="px-3 py-1 rounded-full bg-onsen/90 text-xs font-semibold shadow-sm">🎉 1/8 尾牙晚宴＆摸彩</span>
+            <span class="px-3 py-1 rounded-full bg-amber-500/25 text-amber-100 text-xs font-medium border border-amber-300/30">🇯🇵 1/11 成人の日三連休</span>
+            <span class="px-3 py-1 rounded-full bg-emerald-500/25 text-emerald-100 text-xs font-medium border border-emerald-300/30">🧾 2026/11 免稅新制</span>
+          </div>
+        </div>
+
+        <!-- Right: Flight Switcher & Print Button -->
+        <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 sm:p-5 w-full lg:w-auto lg:min-w-[340px] space-y-3 no-print">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-blue-100">✈️ 選擇您的航班梯次</span>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <a href="./map.html" class="text-xs bg-amber-400 hover:bg-amber-300 text-beppuDark font-bold transition px-3 py-1.5 rounded-lg flex items-center gap-1 shadow-sm" title="切換至九州 5 日互動路線地圖">
+                🗺️ 切換互動地圖
+              </a>
+              <button onclick="window.print()" class="text-xs bg-white/15 hover:bg-white/25 transition px-2.5 py-1.5 rounded-lg flex items-center gap-1 font-medium" title="列印或另存 PDF">
+                🖨️ <span class="hidden sm:inline">列印/PDF</span>
+              </button>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2" role="group" aria-label="航班分梯切換">
+            <button id="btn-flight-ci" onclick="setFlight('CI')" class="flight-btn px-3 py-2.5 rounded-xl text-left transition border text-xs sm:text-sm">
+              <div class="font-bold flex items-center justify-between">
+                <span>中華航空</span>
+                <span class="text-[10px] px-1.5 py-0.5 rounded bg-white/20">CI</span>
+              </div>
+              <div class="text-[11px] opacity-90 mt-0.5">去 06:50 / 回 20:35</div>
+            </button>
+            <button id="btn-flight-br" onclick="setFlight('BR')" class="flight-btn px-3 py-2.5 rounded-xl text-left transition border text-xs sm:text-sm">
+              <div class="font-bold flex items-center justify-between">
+                <span>長榮航空</span>
+                <span class="text-[10px] px-1.5 py-0.5 rounded bg-white/20">BR</span>
+              </div>
+              <div class="text-[11px] opacity-90 mt-0.5">去 08:00 / 回 19:00</div>
+            </button>
+          </div>
+          <div id="hero-flight-summary" class="text-xs text-blue-100 bg-black/15 rounded-xl px-3 py-2 leading-relaxed">
+            <!-- Dynamically updated by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== STICKY NAVIGATION ==================== -->
+  <nav class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-mist shadow-sm no-print">
+    <div class="max-w-6xl mx-auto px-2 sm:px-6">
+      <div id="nav-tabs" class="flex items-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar py-2.5">
+        <button data-tab="itinerary" onclick="switchTab('itinerary')" class="nav-btn shrink-0 px-3.5 py-2 rounded-xl text-sm font-medium transition">📅 總覽與行程</button>
+        <button data-tab="hoshikan" onclick="switchTab('hoshikan')" class="nav-btn shrink-0 px-3.5 py-2 rounded-xl text-sm font-medium transition">♨️ 星館＆秀場攻略</button>
+        <button data-tab="attractions" onclick="switchTab('attractions')" class="nav-btn shrink-0 px-3.5 py-2 rounded-xl text-sm font-medium transition">🏯 景點與必逛</button>
+        <button data-tab="routes" onclick="switchTab('routes')" class="nav-btn shrink-0 px-3.5 py-2 rounded-xl text-sm font-medium transition">🗺️ 路線與步行圖</button>
+        <button data-tab="planner" onclick="switchTab('planner')" class="nav-btn shrink-0 px-3.5 py-2 rounded-xl text-sm font-medium transition">🧭 自由時段規劃</button>
+        <button data-tab="food" onclick="switchTab('food')" class="nav-btn shrink-0 px-3.5 py-2 rounded-xl text-sm font-medium transition">🍜 必吃美食</button>
+        <button data-tab="shopping" onclick="switchTab('shopping')" class="nav-btn shrink-0 px-3.5 py-2 rounded-xl text-sm font-medium transition">🛍️ 伴手禮與購物</button>
+        <button data-tab="weather" onclick="switchTab('weather')" class="nav-btn shrink-0 px-3.5 py-2 rounded-xl text-sm font-medium transition">🧥 天候與穿搭</button>
+        <button data-tab="packing" onclick="switchTab('packing')" class="nav-btn shrink-0 px-3.5 py-2 rounded-xl text-sm font-medium transition">🧳 行李檢查表</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== TAB 1: ITINERARY ==================== -->
+    <section id="tab-itinerary" class="tab-section panel-animate space-y-6">
+      <!-- 4 Key Alert Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl p-4 border border-mist shadow-sm border-l-4 border-l-beppu">
+          <div class="text-xs font-bold text-beppu uppercase tracking-wider">🛂 護照效期檢查</div>
+          <p class="text-sm font-semibold mt-1">須至 2027/05/31 後</p>
+          <p class="text-xs text-gray-600 mt-1">請務必確認護照效期符合 6 個月以上規定，並備妥電子檔。</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-mist shadow-sm border-l-4 border-l-onsen">
+          <div class="text-xs font-bold text-onsen uppercase tracking-wider">🎉 尾牙晚宴＆摸彩</div>
+          <p class="text-sm font-semibold mt-1">1/8 (五) Day 1 晚間</p>
+          <p class="text-xs text-gray-600 mt-1">於別府溫泉杉乃井飯店舉行，建議攜帶一套輕正式或喜氣保暖便服。</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-mist shadow-sm border-l-4 border-l-amber-500">
+          <div class="text-xs font-bold text-amber-700 uppercase tracking-wider">🇯🇵 日本成人の日連休</div>
+          <p class="text-sm font-semibold mt-1">1/9–1/11 三連休</p>
+          <p class="text-xs text-gray-600 mt-1">1/11 自由日為國定假日，地鐵西鐵採假日班表，市區與太宰府人多但正值冬季折扣！</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-mist shadow-sm border-l-4 border-l-emerald-600">
+          <div class="text-xs font-bold text-emerald-700 uppercase tracking-wider">🧾 2026/11 免稅新制</div>
+          <p class="text-sm font-semibold mt-1">先付含稅・機場退稅</p>
+          <p class="text-xs text-gray-600 mt-1">同店同日未稅滿 ¥5,000，回程至福岡機場<strong>先過免稅端末確認再托運行李</strong>。</p>
+        </div>
+      </div>
+
+      <!-- 5-Day Timeline -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xl font-bold text-beppu flex items-center gap-2">
+            <span>📅</span> 5 天 4 夜詳細行程表
+          </h2>
+          <span class="text-xs text-gray-500">點擊卡片可展開／收合詳細內容</span>
+        </div>
+        <div id="itinerary-list" class="space-y-3">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 1.5: HOSHIKAN & SHOWS GUIDE ==================== -->
+    <section id="tab-hoshikan" class="tab-section hidden panel-animate space-y-6">
+      <!-- Intro Banner -->
+      <div class="bg-gradient-to-br from-beppuDark via-beppu to-[#286396] text-white rounded-2xl p-5 sm:p-6 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-3 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-semibold">✨ 2025/01/23 全新開幕旗艦棟｜Day 1–2 連住兩晚</span>
+          <span class="text-xs text-blue-100 font-medium">📍 海拔 200m+ 觀海寺半山腰</span>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-bold">別府溫泉杉乃井飯店【星館】設施與秀場時間全攻略</h2>
+        <p class="text-xs sm:text-sm text-blue-100 leading-relaxed">
+          星館為杉乃井翻新計畫最終旗艦棟，可透過連通道與園區巡迴接駁車輕鬆串聯「杉乃井宮殿」與「宙館」。以下整合 <strong>1 月冬季限定開放時段、兩大夜間主秀無縫卡位法</strong>，以及專為尾牙 3 天行程量身打造的黃金時間表！
+        </p>
+      </div>
+
+      <!-- Block 1: Hoshi Kan Exclusive Facilities -->
+      <div class="bg-white rounded-2xl border border-mist shadow-sm p-5 sm:p-6 space-y-4">
+        <h3 class="text-lg font-bold text-beppu flex items-center gap-2"><span>🏯</span> 一、【星館】專屬設施與客房亮點</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-xs">
+          <div class="bg-washi rounded-xl p-4 border border-mist space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-beppu text-sm">🌊 水盤露台</span>
+              <span class="px-2 py-0.5 rounded bg-beppu/10 text-beppu font-semibold">星館 1F</span>
+            </div>
+            <p class="text-gray-600 leading-relaxed">融入盆栽與大分竹工藝的現代和風大廳，走出即為無邊際水盤露台，與別府灣連成一線，黃昏與夜景拍照絕美。</p>
+            <div class="text-[11px] font-semibold text-onsen pt-1">🕒 自由參觀</div>
+          </div>
+          <div class="bg-washi rounded-xl p-4 border border-mist space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-beppu text-sm">🍣 和 Dining 星</span>
+              <span class="px-2 py-0.5 rounded bg-beppu/10 text-beppu font-semibold">星館 13F</span>
+            </div>
+            <p class="text-gray-600 leading-relaxed">全園區最高（約 220m）頂樓景觀自助餐廳！挑高 6m 玻璃帷幕＋天窗，約 70 道和食（現握壽司、生魚片、稻草燒）。</p>
+            <div class="text-[11px] font-semibold text-onsen pt-1">🕒 早 07:00–10:00｜晚 17:00–21:30</div>
+          </div>
+          <div class="bg-washi rounded-xl p-4 border border-mist space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-beppu text-sm">🍱 和料理 彩 (SAI)</span>
+              <span class="px-2 py-0.5 rounded bg-beppu/10 text-beppu font-semibold">星館 12F</span>
+            </div>
+            <p class="text-gray-600 leading-relaxed">面對別府灣的景觀和食會席餐廳，享受精緻大分山海料理（實際用餐餐廳依團體行程方案安排為主）。</p>
+            <div class="text-[11px] font-semibold text-onsen pt-1">🕒 17:30–22:00（兩部制）</div>
+          </div>
+          <div class="bg-washi rounded-xl p-4 border border-mist space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-beppu text-sm">🛏️ 星館客房提醒</span>
+              <span class="px-2 py-0.5 rounded bg-onsen/15 text-onsen font-semibold">300 室</span>
+            </div>
+            <p class="text-gray-600 leading-relaxed">暖木質現代和風設計；<strong>部分雙床房僅設淋浴間無浴缸</strong>，泡湯建議直接前往館內大浴場「棚湯」或「宙湯」。</p>
+            <div class="text-[11px] font-semibold text-beppu pt-1">🕒 入住 15:00 ／ 退房 11:00</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Block 2: Must-Experience TOP 4 + Other Facilities -->
+      <div class="bg-white rounded-2xl border border-mist shadow-sm p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-beppu flex items-center gap-2"><span>⭐</span> 二、全園區必體驗 TOP 4 與其他設施（1 月冬季版）</h3>
+          <span class="px-2.5 py-1 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold">❌ 水上樂園 Aqua Beat 冬季休館（夏秋限定）</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div class="rounded-2xl p-4 bg-blue-50/60 border border-beppu/20 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="font-bold text-beppu">1. 大展望露天風呂「棚湯」（杉乃井パレス 3F）</h4>
+              <span class="px-2 py-0.5 rounded bg-beppu text-white text-[11px] font-bold shrink-0">06:00–24:00</span>
+            </div>
+            <p class="text-xs text-gray-700 leading-relaxed">5 層梯田式無邊際露天池俯瞰別府灣！2023 翻新後新增 <strong>Löyly 芳香蒸氣桑拿</strong>、冷水池與環繞音效冥想「<strong>音之湯</strong>」。推薦白天看海景、晚上看夜景各泡一次。</p>
+            <div class="text-[11px] text-beppu font-semibold">📌 房客免費（現場領毛巾）、男女分浴、禁穿泳衣、嚴禁刺青。</div>
+          </div>
+
+          <div class="rounded-2xl p-4 bg-onsenLight/50 border border-onsen/25 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="font-bold text-onsen">2. 戶外泳裝溫泉「Aqua Garden」（杉乃井パレス 屋外）</h4>
+              <span class="px-2 py-0.5 rounded bg-onsen text-white text-[11px] font-bold shrink-0">11:00–22:00</span>
+            </div>
+            <p class="text-xs text-gray-700 leading-relaxed"><strong>冬天也是溫熱溫泉水！</strong>可體驗高鹽度「<strong>漂浮浴</strong>」、溫泉泥「<strong>敷臉（Fango 療法）</strong>」，晚間更有 10 支大噴泉搭配投影立體聲的震撼噴水秀（不泡水也可旁觀）。</p>
+            <div class="text-[11px] text-onsen font-semibold">📌 房客免費，須自備泳衣（或現場付費租借約 ¥440 起）。</div>
+          </div>
+
+          <div class="rounded-2xl p-4 bg-amber-50/70 border border-amber-300/60 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="font-bold text-amber-900">3. 58 公尺巨型牆面「光雕投影秀」（2F PRONTO 前廣場）</h4>
+              <span class="px-2 py-0.5 rounded bg-amber-600 text-white text-[11px] font-bold shrink-0">每晚 3 場</span>
+            </div>
+            <p class="text-xs text-gray-700 leading-relaxed">2026 年全新企劃！投影在長達 58 公尺的建築外牆上，生動演繹別府自然、溫泉與鬼怪傳說，每場約 12 分鐘、免費觀賞，可與噴水秀完美銜接。</p>
+            <div class="text-[11px] text-amber-900 font-semibold">📌 場次：19:15、20:15（前作版）、21:15（戶外寒冷務必穿厚羽絨！）。</div>
+          </div>
+
+          <div class="rounded-2xl p-4 bg-purple-50/70 border border-purple-200 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="font-bold text-purple-900">4. 頂樓天空露天風呂「宙湯」（宙館 13F，海拔 250m）</h4>
+              <span class="px-2 py-0.5 rounded bg-purple-700 text-white text-[11px] font-bold shrink-0">限指定房型</span>
+            </div>
+            <p class="text-xs text-gray-700 leading-relaxed">全園區最高視野且不開放外客，可同時眺望鶴見岳與別府灣，人潮比棚湯更幽靜（開放 06:00–10:00／15:00–24:00）。</p>
+            <div class="text-[11px] text-purple-900 font-semibold">⚠️ 資格提醒：星館僅限「海側 Standard 以上（含 Superior／Deluxe／Suite）」可用，山側 Standard 無法入場，Check-in 時請確認房卡！</div>
+          </div>
+        </div>
+
+        <!-- Secondary Leisure & Facilities Chips -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs pt-1">
+          <div class="p-3 rounded-xl bg-washi border border-mist"><strong>🎳 SUGINOI BOWL & PARK (3F)：</strong>18 球道保齡球、卡拉 OK、桌球、撞球、飛鏢（13:00–22:00，自費）。</div>
+          <div class="p-3 rounded-xl bg-washi border border-mist"><strong>🎁 伴手禮賣店「別風ゆのや」(1F)：</strong>杉乃井限定點心、大分柚子胡椒與溫泉保養品（07:00–22:00）。</div>
+          <div class="p-3 rounded-xl bg-washi border border-mist"><strong>🍻 PRONTO 咖啡＆酒吧 (2F)：</strong>11:00–23:00，17:00 後轉酒吧模式，尾牙後續攤小酌超方便。</div>
+          <div class="p-3 rounded-xl bg-washi border border-mist"><strong>🕹️ 電玩區 Game Corner (1F)：</strong>夾娃娃機與體感運動機台（08:00–23:00）。</div>
+          <div class="p-3 rounded-xl bg-washi border border-mist"><strong>🏋️ Gold's Gym 健身房 (2F)：</strong>房客免費使用（平日 09:00–23:00／假日 09:00–22:00，租鞋服 ¥550）。</div>
+          <div class="p-3 rounded-xl bg-washi border border-mist"><strong>🛁 私人湯屋「大分伍湯」(2F)：</strong>2026/6 新開幕！有刺青或想私密泡湯必選（當日 09:00–21:00 棚湯櫃檯預約，60 分 ¥4,100 起）；對面另有 7-Eleven。</div>
+        </div>
+      </div>
+
+      <!-- Block 3: Winter Show Combos & Full Operating Hours Table -->
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-5">
+        <!-- Left 2 cols: Zero-Wait Show Combos -->
+        <div class="lg:col-span-2 bg-beppuDark text-white rounded-2xl p-5 space-y-4 shadow-sm flex flex-col justify-between">
+          <div class="space-y-3">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-300">✨ 兩大夜間主秀無縫卡位法</div>
+            <div class="grid grid-cols-1 gap-2 text-xs">
+              <div class="bg-white/10 rounded-xl p-3 border border-white/15">
+                <div class="font-bold text-amber-200">🎬 58m 光雕投影秀（約 12 分）</div>
+                <div class="mt-0.5 text-blue-100">場次：<strong>19:15、20:15、21:15</strong>（PRONTO 前廣場）</div>
+              </div>
+              <div class="bg-white/10 rounded-xl p-3 border border-white/15">
+                <div class="font-bold text-sky-200">⛲ Aqua Garden 噴水秀（約 10 分）</div>
+                <div class="mt-0.5 text-blue-100">場次：<strong>19:30、20:00、20:45、21:30</strong></div>
+              </div>
+            </div>
+            <div class="space-y-2 pt-1 text-xs">
+              <div class="font-bold text-emerald-300">🎯 3 大零空檔連看組合</div>
+              <div class="bg-white/10 rounded-xl p-2.5"><strong>組合 1（早場推薦）：</strong>19:15 光雕秀 → 19:30 或 20:00 噴水秀</div>
+              <div class="bg-white/10 rounded-xl p-2.5"><strong>組合 2（湯布院歸來）：</strong>20:00 噴水秀 → 20:15 光雕秀（黃金 30 分鐘）</div>
+              <div class="bg-white/10 rounded-xl p-2.5"><strong>組合 3（尾牙晚宴後）：</strong>21:15 光雕秀 → 21:30 噴水秀</div>
+            </div>
+          </div>
+          <p class="text-[11px] text-blue-200 border-t border-white/15 pt-2.5">
+            📌 實際場次與時間請以入住當日櫃檯發放之「當日設施時間表」為最終依據。
+          </p>
+        </div>
+
+        <!-- Right 3 cols: Complete Winter Hours Table -->
+        <div class="lg:col-span-3 bg-white rounded-2xl border border-mist shadow-sm p-5 overflow-x-auto">
+          <h3 class="text-base font-bold text-beppu mb-3">🕒 三、1 月冬季設施營業時間總表</h3>
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-mist text-gray-500">
+                <th class="py-2 pr-3 font-semibold">設施名稱</th>
+                <th class="py-2 pr-3 font-semibold">1 月冬季時段</th>
+                <th class="py-2 font-semibold">備註</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-mist/70 text-gray-700">
+              <tr><td class="py-2 pr-3 font-bold text-ink">大展望露天風呂「棚湯」</td><td class="py-2 pr-3 font-semibold text-beppu">06:00 – 24:00</td><td class="py-2">冬季開門時間，房客免費</td></tr>
+              <tr><td class="py-2 pr-3 font-bold text-ink">頂樓展望風呂「宙湯」</td><td class="py-2 pr-3 font-semibold text-beppu">06:00–10:00 / 15:00–24:00</td><td class="py-2">限星館海側等指定房型</td></tr>
+              <tr><td class="py-2 pr-3 font-bold text-ink">Aqua Garden（泳裝溫泉）</td><td class="py-2 pr-3 font-semibold text-onsen">11:00 – 22:00</td><td class="py-2">房客免費，須著泳衣</td></tr>
+              <tr><td class="py-2 pr-3 font-bold text-ink">和 Dining 星（星館 13F）</td><td class="py-2 pr-3 font-semibold text-beppu">早 07:00–10:00 / 晚 17:00–21:30</td><td class="py-2">最後入場：早 09:30 / 晚 20:00</td></tr>
+              <tr><td class="py-2 pr-3 font-bold text-ink">SUGINOI BOWL & PARK</td><td class="py-2 pr-3">13:00 – 22:00</td><td class="py-2">最後受理 21:30（付費）</td></tr>
+              <tr><td class="py-2 pr-3 font-bold text-ink">別風ゆのや（伴手禮店）</td><td class="py-2 pr-3">07:00 – 22:00</td><td class="py-2">建議退房前晚先買好</td></tr>
+              <tr><td class="py-2 pr-3 font-bold text-ink">Game Corner（電玩區）</td><td class="py-2 pr-3">08:00 – 23:00</td><td class="py-2">杉乃井パレス 1F</td></tr>
+              <tr><td class="py-2 pr-3 font-bold text-ink">PRONTO（咖啡／酒吧）</td><td class="py-2 pr-3">11:00 – 23:00</td><td class="py-2">17:00 起供應酒類（L.O. 22:30）</td></tr>
+              <tr><td class="py-2 pr-3 font-bold text-ink">私人湯屋「大分伍湯」</td><td class="py-2 pr-3">11:00 – 24:00</td><td class="py-2">當日 09:00–21:00 預約（付費）</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Block 4: Interactive Golden Schedule Switcher (Day 1 / Day 2A / Day 2B / Day 3) -->
+      <div class="bg-white rounded-2xl border border-mist shadow-sm p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-lg font-bold text-beppu">🗓️ 四、配合尾牙行程的「黃金時間安排攻略」</h3>
+            <p class="text-xs text-gray-600 mt-0.5">點選下方天數與方案，立即查看最順暢的泡湯、用餐與看秀排程！</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="setHoshikanDay('day1')" data-hday="day1" class="hday-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition">Day 1 尾牙夜</button>
+            <button onclick="setHoshikanDay('day2a')" data-hday="day2a" class="hday-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition">Day 2A 留飯店全制霸</button>
+            <button onclick="setHoshikanDay('day2b')" data-hday="day2b" class="hday-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition">Day 2B 湯布院歸來</button>
+            <button onclick="setHoshikanDay('day3')" data-hday="day3" class="hday-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition">Day 3 晨湯退房</button>
+          </div>
+        </div>
+        <div id="hoshikan-schedule-content" class="space-y-2.5">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- 3 Practical Reminders -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2 border-t border-mist text-xs">
+          <div class="p-3 rounded-xl bg-blue-50/70 border border-beppu/20">
+            <strong class="text-beppu">👙 必帶泳衣：</strong>進 Aqua Garden 須著泳衣（連身、比基尼或海灘褲皆可，現場租借另計）。
+          </div>
+          <div class="p-3 rounded-xl bg-amber-50/80 border border-amber-200">
+            <strong class="text-amber-900">🧥 看秀保暖：</strong>1 月晚間光雕廣場與噴水秀戶外僅約 1°C–5°C，務必套上厚羽絨外套再出門。
+          </div>
+          <div class="p-3 rounded-xl bg-rose-50/80 border border-rose-200">
+            <strong class="text-rose-800">⚠️ 刺青規範：</strong>棚湯、宙湯、Aqua Garden 嚴禁刺青；有刺青者請入住當天直接預約私人湯屋「大分伍湯」。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: ATTRACTIONS ==================== -->
+    <section id="tab-attractions" class="tab-section hidden panel-animate space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-bold text-beppu">🏯 景點介紹與必逛精選</h2>
+          <p class="text-sm text-gray-600 mt-0.5">點擊星號 ☆ 可收藏至「我的必去」，自動儲存於瀏覽器。</p>
+        </div>
+        <div id="attraction-filters" class="flex flex-wrap gap-2">
+          <!-- Filter buttons rendered by JS -->
+        </div>
+      </div>
+      <div id="attractions-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: ROUTE MAPS ==================== -->
+    <section id="tab-routes" class="tab-section hidden panel-animate space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-bold text-beppu">🗺️ 互動式路線圖與步行指南</h2>
+          <p class="text-sm text-gray-600 mt-0.5">點擊地圖上的任何站點節點，下方即顯示車程、步行時間與實戰提醒。</p>
+        </div>
+      </div>
+
+      <!-- Map View Switcher -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2" id="route-tabs">
+        <button onclick="setRouteView('kyushu')" data-route="kyushu" class="route-tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition text-center">1. 九州 5 日跨區全景</button>
+        <button onclick="setRouteView('yufuin')" data-route="yufuin" class="route-tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition text-center">2. Day 2 湯布院步行線</button>
+        <button onclick="setRouteView('fukuoka')" data-route="fukuoka" class="route-tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition text-center">3. Day 4 福岡市區精華</button>
+        <button onclick="setRouteView('airport')" data-route="airport" class="route-tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition text-center">4. Day 5 機場退稅動線</button>
+      </div>
+
+      <!-- Interactive SVG Container + Node Detail Panel -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-mist shadow-sm p-4 overflow-x-auto">
+          <div id="svg-map-container" class="min-w-[520px]">
+            <!-- Interactive SVG rendered by JS -->
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl border border-mist shadow-sm p-5 flex flex-col justify-between space-y-4">
+          <div id="route-node-detail" class="space-y-3">
+            <!-- Node detail rendered by JS -->
+          </div>
+          <div class="pt-3 border-t border-mist text-xs text-gray-500">
+            💡 提示：直接點選左側地圖圓點即可切換查看各站交通與注意事項。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: FREE-TIME PLANNER ==================== -->
+    <section id="tab-planner" class="tab-section hidden panel-animate space-y-8">
+      <!-- Block A: Day 2 Afternoon Decision Tool -->
+      <div class="bg-white rounded-2xl border border-mist shadow-sm p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold text-onsen uppercase tracking-wider">Day 2 (1/9 週六) 下午自選時段</span>
+            <h2 class="text-lg sm:text-xl font-bold text-beppu mt-0.5">湯布院逛街 vs. 杉乃井飯店自由活動</h2>
+          </div>
+          <div class="inline-flex bg-washi p-1 rounded-xl border border-mist">
+            <button id="btn-d2-yufuin" onclick="setDay2Choice('yufuin')" class="px-4 py-2 rounded-lg text-sm font-semibold transition">🚶 湯布院逛街</button>
+            <button id="btn-d2-hotel" onclick="setDay2Choice('hotel')" class="px-4 py-2 rounded-lg text-sm font-semibold transition">♨️ 飯店自由活動</button>
+          </div>
+        </div>
+        <div id="day2-decision-content" class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Block B: Day 4 Full-Day Interactive Scheduler -->
+      <div class="bg-white rounded-2xl border border-mist shadow-sm p-5 sm:p-6 space-y-5">
+        <div>
+          <span class="text-xs font-bold text-amber-700 uppercase tracking-wider">Day 4 (1/11 週一・成人の日) 全日自由活動</span>
+          <h2 class="text-lg sm:text-xl font-bold text-beppu mt-0.5">福岡自由活動互動排程器</h2>
+          <p class="text-sm text-gray-600 mt-1">可一鍵套用主題方案，或自由搭配上午／下午／晚間行程，系統將即時估算交通票券、車資與假日避雷提醒。</p>
+        </div>
+
+        <!-- 4 Preset Buttons -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+          <button onclick="applyDay4Preset('shopping')" class="text-left p-3 rounded-xl border border-mist hover:border-beppu hover:bg-blue-50/40 transition">
+            <div class="font-bold text-sm text-beppu">🛍️ 方案 1：市區購物輕鬆線</div>
+            <div class="text-xs text-gray-600 mt-0.5">天神地下街 → 運河城 → 中洲屋台</div>
+          </button>
+          <button onclick="applyDay4Preset('dazaifu')" class="text-left p-3 rounded-xl border border-mist hover:border-beppu hover:bg-blue-50/40 transition">
+            <div class="font-bold text-sm text-beppu">⛩️ 方案 2：太宰府＋鋼彈線</div>
+            <div class="text-xs text-gray-600 mt-0.5">太宰府天滿宮 → LaLaport → 博多</div>
+          </button>
+          <button onclick="applyDay4Preset('mojiko')" class="text-left p-3 rounded-xl border border-mist hover:border-beppu hover:bg-blue-50/40 transition">
+            <div class="font-bold text-sm text-beppu">⚓ 方案 3：門司港懷舊美食線</div>
+            <div class="text-xs text-gray-600 mt-0.5">門司港燒咖哩 → 小倉 → 博多牛腸鍋</div>
+          </button>
+          <button onclick="applyDay4Preset('anime')" class="text-left p-3 rounded-xl border border-mist hover:border-beppu hover:bg-blue-50/40 transition">
+            <div class="font-bold text-sm text-beppu">🎮 方案 4：動漫潮玩＋公園線</div>
+            <div class="text-xs text-gray-600 mt-0.5">大濠公園 → 運河城 Zone8 → 博多站</div>
+          </button>
+        </div>
+
+        <!-- Custom 3-Slot Selectors + Live Dashboard -->
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-5 pt-2">
+          <div class="lg:col-span-3 space-y-3">
+            <div class="p-3.5 rounded-xl bg-washi border border-mist">
+              <label for="slot-morning" class="block text-xs font-bold text-beppu mb-1.5">🌅 上午時段 (09:00 – 12:30)</label>
+              <select id="slot-morning" onchange="updateDay4Custom()" class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-beppu">
+                <option value="tenjin_morning">天神地下街＆百貨巡禮（飯店步行 8 分）</option>
+                <option value="dazaifu_morning">太宰府天滿宮參拜＆梅枝餅（西鐵直達 30 分）</option>
+                <option value="mojiko_morning">門司港懷舊區＆關門海峽（JR 鹿兒島本線 75 分）</option>
+                <option value="ohori_morning">大濠公園＆舞鶴公園冬日慢旅（地鐵約 15 分）</option>
+              </select>
+            </div>
+            <div class="p-3.5 rounded-xl bg-washi border border-mist">
+              <label for="slot-afternoon" class="block text-xs font-bold text-beppu mb-1.5">☀️ 下午時段 (13:30 – 17:30)</label>
+              <select id="slot-afternoon" onchange="updateDay4Custom()" class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-beppu">
+                <option value="canal_afternoon">櫛田神社 → 川端通商店街 → 博多運河城 (含 Zone8)</option>
+                <option value="lalaport_afternoon">LaLaport 福岡看實物大鋼彈＆免稅購物</option>
+                <option value="kokura_afternoon">小倉城＆旦過市場散步（JR 移動 15 分）</option>
+                <option value="hakata_afternoon">博多車站商圈 (阪急 / MING / Pokémon & Nintendo)</option>
+              </select>
+            </div>
+            <div class="p-3.5 rounded-xl bg-washi border border-mist">
+              <label for="slot-evening" class="block text-xs font-bold text-beppu mb-1.5">🌙 晚間時段 (18:00 – 21:30)</label>
+              <select id="slot-evening" onchange="updateDay4Custom()" class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-beppu">
+                <option value="nakasu_evening">中洲屋台體驗 ＋ 24H 唐吉訶德中洲店補貨</option>
+                <option value="hakata_dinner">博多車站晚餐（牛腸鍋 / 水炊鍋 / 拉麵）＋ 伴手禮</option>
+                <option value="tenjin_evening">天神屋台（喜柳 / 宗）＋ 天神藥妝最後掃貨</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Live Calculation Dashboard -->
+          <div id="day4-dashboard" class="lg:col-span-2 bg-beppuDark text-white rounded-2xl p-5 flex flex-col justify-between space-y-4">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Block C: Day 5 Flight-Synced Airport Countdown -->
+      <div class="bg-white rounded-2xl border border-mist shadow-sm p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold text-emerald-700 uppercase tracking-wider">Day 5 (1/12 週二) 返程倒數建議</span>
+            <h2 class="text-lg sm:text-xl font-bold text-beppu mt-0.5">航班連動機場退稅與報到時間表</h2>
+          </div>
+          <span id="day5-flight-badge" class="inline-flex items-center px-3 py-1 rounded-full bg-beppu/10 text-beppu text-xs font-bold">
+            <!-- Updated by JS -->
+          </span>
+        </div>
+        <div id="day5-countdown-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: FOOD ==================== -->
+    <section id="tab-food" class="tab-section hidden panel-animate space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-bold text-beppu">🍜 九州＆福岡必吃美食精選</h2>
+          <p class="text-sm text-gray-600 mt-0.5">涵蓋別府溫泉點心、湯布院名物、博多豚骨拉麵、牛腸鍋、明太子與中洲屋台必點。</p>
+        </div>
+        <div id="food-filters" class="flex flex-wrap gap-2">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+      <div id="food-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: SHOPPING & TAX-FREE ==================== -->
+    <section id="tab-shopping" class="tab-section hidden panel-animate space-y-8">
+      <!-- Top: Souvenir Catalog -->
+      <div class="space-y-4">
+        <div>
+          <h2 class="text-xl font-bold text-beppu">🎁 必買伴手禮圖鑑</h2>
+          <p class="text-sm text-gray-600 mt-0.5">點擊「＋加入購物清單」即可直接匯入下方個人清單並自動試算日圓／台幣預算。</p>
+        </div>
+        <div id="souvenir-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Bottom: Interactive Shopping List & Tax-Free Calculator -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Left 2 cols: List & Add Form -->
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-mist shadow-sm p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-lg font-bold text-beppu">🛒 我的購物清單</h3>
+            <div class="flex items-center gap-2 text-xs">
+              <label for="exchange-rate" class="text-gray-600 font-medium">匯率 1 JPY =</label>
+              <input id="exchange-rate" type="number" step="0.001" min="0.1" max="0.5" value="0.215" onchange="updateExchangeRate()" class="w-20 px-2 py-1 rounded-lg border border-gray-300 text-center font-semibold text-beppu" />
+              <span class="text-gray-600">TWD</span>
+            </div>
+          </div>
+
+          <!-- Add Custom Item Form -->
+          <form onsubmit="addCustomShoppingItem(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2 bg-washi p-3 rounded-xl border border-mist">
+            <input id="shop-name" type="text" required placeholder="商品名稱（例：合利他命 EX）" class="sm:col-span-4 px-3 py-2 rounded-lg border border-gray-300 text-sm bg-white" />
+            <input id="shop-place" type="text" placeholder="購買地點（例：唐吉訶德）" class="sm:col-span-3 px-3 py-2 rounded-lg border border-gray-300 text-sm bg-white" />
+            <input id="shop-price" type="number" required min="1" placeholder="單價 ¥" class="sm:col-span-2 px-3 py-2 rounded-lg border border-gray-300 text-sm bg-white" />
+            <input id="shop-qty" type="number" required min="1" value="1" class="sm:col-span-1 px-2 py-2 rounded-lg border border-gray-300 text-sm text-center bg-white" />
+            <button type="submit" class="sm:col-span-2 bg-beppu hover:bg-beppuDark text-white font-semibold text-sm rounded-lg px-3 py-2 transition">＋ 新增</button>
+          </form>
+
+          <!-- Shopping Items List -->
+          <div id="shopping-list-items" class="divide-y divide-mist">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Right 1 col: Budget & 2026/11 Tax-Free Summary -->
+        <div class="space-y-4">
+          <div class="bg-beppuDark text-white rounded-2xl p-5 space-y-4 shadow-sm">
+            <h3 class="font-bold text-base flex items-center gap-2">💴 預算與免稅門檻試算</h3>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="bg-white/10 rounded-xl p-3">
+                <div class="text-xs text-blue-200">預計總花費</div>
+                <div id="shop-total-jpy" class="text-lg font-bold mt-0.5">¥0</div>
+                <div id="shop-total-twd" class="text-xs text-blue-100">≈ NT$ 0</div>
+              </div>
+              <div class="bg-white/10 rounded-xl p-3">
+                <div class="text-xs text-emerald-200">已購買金額</div>
+                <div id="shop-bought-jpy" class="text-lg font-bold mt-0.5 text-emerald-300">¥0</div>
+                <div id="shop-bought-twd" class="text-xs text-emerald-100">≈ NT$ 0</div>
+              </div>
+            </div>
+            <div id="taxfree-status-box" class="rounded-xl p-3 text-xs leading-relaxed bg-white/10 border border-white/15">
+              <!-- Updated by JS -->
+            </div>
+          </div>
+
+          <!-- 2026/11 New Tax-Free 3-Step Guide -->
+          <div class="bg-white rounded-2xl border border-mist p-5 space-y-3 shadow-sm">
+            <div class="text-xs font-bold text-onsen uppercase tracking-wider">🧾 2026/11/01 日本免稅新制</div>
+            <h4 class="font-bold text-sm text-ink">機場退稅 3 步驟（切記順序！）</h4>
+            <ol class="text-xs text-gray-700 space-y-2 list-decimal list-inside leading-relaxed">
+              <li><strong>店內先付含稅價</strong>：同店同日未稅滿 ¥5,000，出示護照登錄免稅資料並保留收據。</li>
+              <li><strong>機場先過免稅端末（托運前！）</strong>：抵達福岡機場國際線，<strong>在辦理行李托運之前</strong>先至免稅手續端末掃描護照完成海關確認。</li>
+              <li><strong>退回消費稅</strong>：海關確認通過後，依指定方式（信用卡／指定管道）退回消費稅，再進行托運與出境。</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: WEATHER & OUTFIT ==================== -->
+    <section id="tab-weather" class="tab-section hidden panel-animate space-y-6">
+      <div>
+        <h2 class="text-xl font-bold text-beppu">🧥 1 月天候與冬季洋蔥式穿搭指南</h2>
+        <p class="text-sm text-gray-600 mt-0.5">九州 1 月上旬乾冷且室內暖氣強，海風與鶴見岳山頂溫差極大，建議採「好穿脫洋蔥式穿搭」。</p>
+      </div>
+
+      <!-- 3-Location Temperature Comparison Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white rounded-2xl border border-mist p-5 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-beppu">🏙️ 福岡市區</span>
+            <span class="text-lg font-bold text-onsen">3°C – 10°C</span>
+          </div>
+          <p class="text-xs text-gray-600 mt-2 leading-relaxed">海風偏涼、日落約 17:20。百貨、地下街與地鐵暖氣極強，內層不宜穿過厚高領以免悶熱。</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-mist p-5 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-beppu">♨️ 別府溫泉＆湯布院</span>
+            <span class="text-lg font-bold text-onsen">1°C – 9°C</span>
+          </div>
+          <p class="text-xs text-gray-600 mt-2 leading-relaxed">山區盆地早晚寒意明顯，湯布院午後降溫快，建議隨身攜帶圍巾、手套與暖暖包。</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-mist p-5 shadow-sm border-t-4 border-t-sky-500">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-beppu">🚡 鶴見岳山頂 (纜車)</span>
+            <span class="text-lg font-bold text-sky-700">-3°C – 3°C</span>
+          </div>
+          <p class="text-xs text-gray-600 mt-2 leading-relaxed">海拔 1,300m+，強風刺骨且可能有霧凇或結冰，務必穿著防風羽絨外套、毛帽與防滑鞋！</p>
+        </div>
+      </div>
+
+      <!-- Interactive Scenario Outfit Switcher -->
+      <div class="bg-white rounded-2xl border border-mist shadow-sm p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <h3 class="font-bold text-base text-ink">🎯 依行程情境切換穿搭建議</h3>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="setOutfitScenario('beppu')" data-outfit="beppu" class="outfit-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition">Day 1–2 別府泡湯＆動物園</button>
+            <button onclick="setOutfitScenario('ropeway')" data-outfit="ropeway" class="outfit-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition">Day 3 鶴見岳纜車＆Outlet</button>
+            <button onclick="setOutfitScenario('fukuoka')" data-outfit="fukuoka" class="outfit-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition">Day 4 福岡逛街＆屋台</button>
+          </div>
+        </div>
+        <div id="outfit-layers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Special Reminders -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+          <div class="p-3.5 rounded-xl bg-onsenLight/60 border border-onsen/20 text-xs leading-relaxed">
+            <strong class="text-onsen">👙 杉乃井 Aqua Garden 泳衣提醒：</strong> 露天噴泉溫泉區與夜間噴水秀須著泳衣入場，想體驗務必攜帶泳衣！
+          </div>
+          <div class="p-3.5 rounded-xl bg-blue-50 border border-beppu/20 text-xs leading-relaxed">
+            <strong class="text-beppu">🧴 冬季乾燥＆鞋款提醒：</strong> 室內暖氣極乾，護手霜、護唇膏、乳液與口罩必備；鞋款選防滑好走平底鞋或短靴。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 8: PACKING CHECKLIST ==================== -->
+    <section id="tab-packing" class="tab-section hidden panel-animate space-y-6">
+      <div class="bg-white rounded-2xl border border-mist shadow-sm p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-bold text-beppu">🧳 行李攜帶檢查表</h2>
+            <p class="text-sm text-gray-600 mt-0.5">勾選進度自動記憶，出發前逐項確認不遺漏。</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="setPackingFilter('all')" data-pfilter="all" class="pfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border">全部</button>
+            <button onclick="setPackingFilter('unchecked')" data-pfilter="unchecked" class="pfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border">未攜帶</button>
+            <button onclick="setPackingFilter('checked')" data-pfilter="checked" class="pfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border">已打勾</button>
+            <button id="btn-reset-packing" onclick="requestResetPacking()" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-red-200 text-red-600 hover:bg-red-50 transition">重置</button>
+          </div>
+        </div>
+
+        <!-- Inline Reset Confirmation (No confirm() dialog) -->
+        <div id="packing-reset-confirm" class="hidden items-center justify-between bg-red-50 border border-red-200 rounded-xl px-4 py-2.5 text-xs text-red-800">
+          <span>確定要清除所有行李勾選紀錄並恢復預設清單嗎？</span>
+          <div class="flex gap-2">
+            <button onclick="confirmResetPacking()" class="px-3 py-1 bg-red-600 text-white rounded-lg font-semibold">確定重置</button>
+            <button onclick="cancelResetPacking()" class="px-3 py-1 bg-white border border-red-300 text-red-700 rounded-lg font-semibold">取消</button>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="space-y-1.5">
+          <div class="flex justify-between text-xs font-semibold">
+            <span id="packing-progress-text" class="text-beppu">已完成 0 / 0 項</span>
+            <span id="packing-progress-pct" class="text-onsen">0%</span>
+          </div>
+          <div class="w-full h-2.5 bg-washi rounded-full overflow-hidden border border-mist">
+            <div id="packing-progress-bar" class="h-full bg-gradient-to-r from-beppu to-onsen transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Add Custom Packing Item -->
+        <form onsubmit="addCustomPackingItem(event)" class="flex flex-col sm:flex-row gap-2 pt-1">
+          <select id="pack-cat" class="rounded-lg border border-gray-300 px-3 py-2 text-sm bg-white">
+            <option value="證件與財務">證件與財務</option>
+            <option value="冬季衣物與泡湯裝備">冬季衣物與泡湯裝備</option>
+            <option value="保濕、個人衛生與藥品">保濕、個人衛生與藥品</option>
+            <option value="3C 電子裝備">3C 電子裝備</option>
+            <option value="購物與免稅神隊友">購物與免稅神隊友</option>
+          </select>
+          <input id="pack-name" type="text" required placeholder="新增自訂行李項目（例：隱形眼鏡藥水）" class="flex-1 rounded-lg border border-gray-300 px-3 py-2 text-sm bg-white" />
+          <button type="submit" class="bg-beppu hover:bg-beppuDark text-white font-semibold text-sm rounded-lg px-4 py-2 transition">＋ 新增項目</button>
+        </form>
+      </div>
+
+      <!-- Packing Categories Grid -->
+      <div id="packing-categories-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-white border-t border-mist mt-12 py-6 text-center text-xs text-gray-500">
+    <div class="max-w-6xl mx-auto px-4 space-y-1">
+      <p class="font-semibold text-beppu">竣為國際貿易有限公司 管理處｜2026 年度海外尾牙旅遊互動指南</p>
+      <p>旅遊日期：2027/01/08 (五) – 2027/01/12 (二)｜所有設定與清單自動儲存於您的裝置瀏覽器</p>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // 1. DATA DEFINITIONS (Latest 2026/11 confirmed info & company itinerary)
+    // =========================================================================
+    const FLIGHTS = {
+      CI: {
+        name: '中華航空',
+        code: 'CI',
+        outFlight: 'CI110',
+        outTime: '06:50 桃園 → 10:00 福岡',
+        inFlight: 'CI117',
+        inTime: '20:35 福岡 → 22:20 桃園',
+        day5Schedule: [
+          { time: '10:30 前', title: '飯店退房＆寄放行李', desc: '蒙特利／蒙特埃馬納退房，可寄放行李於大廳或帶至博多站寄物櫃。' },
+          { time: '11:00–16:00', title: '天神／博多最後採買', desc: '享用午餐並補齊 MING 伴手禮、藥妝與電器。' },
+          { time: '16:45 最晚出發', title: '前往福岡機場國際線', desc: '博多搭地鐵至國內線 (6 分) 轉 1F 免費接駁巴士 (約 15 分) 至國際線。' },
+          { time: '17:30–18:30', title: '免稅端末確認 → 托運', desc: '先至免稅端末掃護照退稅，再辦理 CI117 (20:35 起飛) 托運與出境。' }
+        ]
+      },
+      BR: {
+        name: '長榮航空',
+        code: 'BR',
+        outFlight: 'BR106',
+        outTime: '08:00 桃園 → 11:15 福岡',
+        inFlight: 'BR103',
+        inTime: '19:00 福岡 → 20:40 桃園',
+        day5Schedule: [
+          { time: '10:30 前', title: '飯店退房＆寄放行李', desc: '蒙特利／蒙特埃馬納退房，建議直接將行李寄放博多站最省時。' },
+          { time: '11:00–14:45', title: '博多車站午餐與補貨', desc: '把握最後 3.5 小時於博多車站採買伴手禮與藥妝。' },
+          { time: '15:15 最晚出發', title: '前往福岡機場國際線', desc: '博多搭地鐵至國內線 (6 分) 轉 1F 免費接駁巴士 (約 15 分) 至國際線。' },
+          { time: '16:00–17:00', title: '免稅端末確認 → 托運', desc: '先至免稅端末掃護照退稅，再辦理 BR103 (19:00 起飛) 托運與出境。' }
+        ]
+      }
+    };
+
+    const ITINERARY_DAYS = [
+      {
+        day: 'Day 1',
+        date: '01/08 (五)',
+        title: '桃園機場 → 福岡機場 → 別府海地獄 → 別府溫泉（尾牙晚宴）',
+        meals: { b: '機上輕食', l: '日式定食 3000', d: '飯店尾牙晚宴' },
+        hotel: '別府溫泉杉乃井飯店【星館-兩人一室】',
+        highlights: ['抵達福岡搭乘遊覽車直奔別府', '必拍別府海地獄鈷藍溫泉池、品嚐溫泉蛋與布丁', '晚間舉辦竣為國際 2026 尾牙晚宴＆摸彩'],
+        tips: '請準備一套輕正式或喜氣保暖服裝參加晚宴；入住星館後可體驗棚湯與光雕投影秀。'
+      },
+      {
+        day: 'Day 2',
+        date: '01/09 (六)',
+        title: '飯店 → 九州自然動物園 → 湯布院逛街 或 飯店自由活動 → 飯店自助晚餐',
+        meals: { b: '飯店早餐', l: '日式定食 3000', d: '飯店自助晚餐' },
+        hotel: '別府溫泉杉乃井飯店【星館-兩人一室】',
+        highlights: ['搭乘叢林巴士近距離餵食獅子、熊與草食動物', '下午自由選擇：隨團前往湯布院散步 或 留在杉乃井飯店泡湯放鬆', '晚間享用星館／杉乃井豐盛自助晚餐'],
+        tips: '1/9 為日本三連休首日，動物園與湯布院人潮較多，請務必準時集合；留飯店可至「自由時段規劃」查看棚湯與 Aqua Garden 攻略。'
+      },
+      {
+        day: 'Day 3',
+        date: '01/10 (日)',
+        title: '飯店 → 別府空中纜車 → 免稅店 → 鳥栖 PREMIUM OUTLETS → 福岡',
+        meals: { b: '飯店早餐', l: '日式定食 3000', d: '日式燒肉放題 5000' },
+        hotel: '福岡蒙特利酒店／福岡蒙特埃馬納酒店【兩人一室】',
+        highlights: ['搭九州最大車廂纜車登鶴見岳（冬季 9:00–17:00，末班上行 16:30）', '免稅店集中補貨保健品', '鳥栖 PREMIUM OUTLETS 搶購日本新年冬季折扣', '晚間享用福岡日式燒肉吃到飽'],
+        tips: '鶴見岳山頂氣溫約 -3°C～3°C 且風大，務必穿戴防風羽絨、圍巾與手套；福岡飯店距地鐵七隈線「渡邊通站」僅步行 2 分鐘！'
+      },
+      {
+        day: 'Day 4',
+        date: '01/11 (一・成人の日)',
+        title: '福岡全日自由活動（市區購物／近郊探索）',
+        meals: { b: '飯店早餐', l: '逛街自理', d: '逛街自理' },
+        hotel: '福岡蒙特利酒店／福岡蒙特埃馬納酒店【兩人一室】',
+        highlights: ['全日自由探索：天神地下街、博多車站、櫛田神社、川端通、博多運河城 (Zone8)、LaLaport 鋼彈、中洲屋台或太宰府天滿宮'],
+        tips: '本日為日本國定假日「成人の日」，地鐵與西鐵採假日班表。建議使用本指南「自由時段規劃器」決定路線與票券！'
+      },
+      {
+        day: 'Day 5',
+        date: '01/12 (二)',
+        title: '飯店 → 福岡市區最後補貨 → 福岡機場 → 桃園國際機場',
+        meals: { b: '飯店早餐', l: '逛街自理', d: '機上輕食' },
+        hotel: '溫暖的家',
+        highlights: ['上午退房後可於天神或博多車站最後補齊伴手禮', '搭地鐵機場線 (6 分鐘) 轉免費接駁車赴國際線航廈', '完成 2026/11 新制機場免稅端末確認後托運登機'],
+        tips: '請務必預留 2.5–3 小時至機場，切記「先過免稅端末、再托運行李」！'
+      }
+    ];
+
+    const ATTRACTIONS = [
+      { id: 'umi', name: '別府海地獄', region: '別府＆大分', mustSee: true, time: '45–60 分', desc: '別府八大地獄之首，因富含硫酸鐵呈現夢幻鈷藍色，園區設有免費足湯、蓮花池與溫泉蛋/地獄蒸布丁。', tip: '必買海地獄藍色溫泉粉與必吃微苦焦糖地獄蒸布丁。' },
+      { id: 'suginoi', name: '別府溫泉杉乃井飯店【星館】', region: '別府＆大分', mustSee: true, time: '入住 2 晚', desc: '2025/01 全新開幕和風新館、1F 水盤露台與 13F「和 Dining 星」。必泡棚湯（06:00–24:00）、Aqua Garden 噴水秀（19:30/20:00/20:45/21:30）與 58m 光雕秀（19:15/20:15/21:15）。', tip: 'Aqua Beat 冬季休館；星館海側以上房型可加碼泡頂樓「宙湯」！詳見「♨️ 星館＆秀場攻略」分頁。' },
+      { id: 'safari', name: '九州自然動物園 African Safari', region: '別府＆大分', mustSee: true, time: '2.5–3 小時', desc: '全日本最大級野生動物園，搭乘叢林巴士（約 50 分鐘）用夾子近距離餵食獅子、黑熊、大象與長頸鹿，另有袋鼠與松鼠猴互動區。', tip: '1/9 週六人潮較多，緊跟團體巴士場次，車內拍照請注意手機安全。' },
+      { id: 'yufuin', name: '湯布院（湯之坪街道・花卉村・金鱗湖）', region: '湯布院', mustSee: true, time: '2–2.5 小時', desc: '由布岳山腳藝術溫泉小鎮，沿湯之坪街道品嚐甜點、逛英國鄉村風湯布院花卉村（免費入園），最後漫步金鱗湖畔。', tip: '團體停留時間有限，建議直奔核心路段並提早 20 分鐘折返集合。' },
+      { id: 'ropeway', name: '別府空中纜車（鶴見岳）', region: '別府＆大分', mustSee: true, time: '1.5 小時', desc: '九州最大車廂 10 分鐘直達海拔 1,300 公尺鶴見岳山頂，飽覽別府灣與群山，1 月有機會看到霧凇與殘雪。', tip: '冬季營業 9:00–17:00（末班上行 16:30），山頂比平地冷 6–8°C 且風強，務必全副武裝保暖。' },
+      { id: 'dutyfree', name: '免稅店（團體行程站）', region: '別府＆大分', mustSee: false, time: '45 分', desc: '團體行程安排之免稅購物站，可一站補齊日本常見保健食品、美妝與日系伴手禮。', tip: '留意 2026/11 免稅新制規定，保留完整收據於出境機場核對。' },
+      { id: 'tosu', name: '鳥栖 PREMIUM OUTLETS', region: '福岡近郊', mustSee: true, time: '2.5–3 小時', desc: '西班牙加州風情大型暢貨中心，匯集日系與國際運動、服飾、鞋包品牌，1 月正值日本新年冬季折扣超好買。', tip: '先至服務中心領取外國人優惠券，穿好走的鞋加快逛街效率。' },
+      { id: 'tenjin', name: '天神商圈＆天神地下街', region: '福岡市區', mustSee: true, time: '2.5–3 小時', desc: '距飯店步行僅 8 分鐘！全長近 600 公尺歐風地下街（10:00 營業，寒風天首選），串聯岩田屋、三越、大丸、PARCO、松本清與大賀藥局。', tip: '地下街商店多於 20:00 打烊，建議安排上午或下午逛街。' },
+      { id: 'hakata', name: '博多車站商圈（AMU / 阪急 / MING）', region: '福岡市區', mustSee: true, time: '2.5–3 小時', desc: '從渡邊通搭七隈線直達！集結 JR 博多城、阪急百貨、MING 伴手禮大街、Nintendo FUKUOKA、Pokémon Center 與キラキラドンキ。', tip: 'Day 5 返程前最後補齊所有福岡伴手禮的最佳據點。' },
+      { id: 'canal', name: '櫛田神社・川端通・博多運河城 (Zone8)', region: '福岡市區', mustSee: true, time: '2.5–3 小時', desc: '搭七隈線至「櫛田神社前站」即達！參拜博多總鎮守看巨大山笠、逛有遮雨棚的川端通商店街，以及含 2026/9 新開幕「Zone8」動漫沉浸館的運河城。', tip: '運河城整點有水舞秀，鄰近一蘭總本店與中洲屋台，動線極順！' },
+      { id: 'nakasu', name: '中洲屋台＆唐吉訶德中洲店 (24H)', region: '福岡市區', mustSee: true, time: '1.5–2 小時', desc: '傍晚 18:00 後亮燈的那珂川河畔屋台街，體驗博多庶民夜生活，步行即可達 24 小時營業的唐吉訶德中洲店掃貨。', tip: '屋台多收現金，建議先確認菜單價格再入座；唐吉訶德記得用優惠券折抵。' },
+      { id: 'lalaport', name: 'LaLaport 福岡（實物大 ν 鋼彈）', region: '福岡市區', mustSee: true, time: '2.5–3 小時', desc: '九州首座 LaLaport（商店至 21:00），戶外 24.8 公尺實物大 ν 鋼彈立像定時聲光演出，超過 200 間店舖且 1 樓設免稅櫃台。', tip: '從博多車站搭西鐵巴士或 JR 至竹下站步行約 9 分鐘即可抵達。' },
+      { id: 'dazaifu', name: '太宰府天滿宮', region: '福岡近郊', mustSee: false, time: '2.5–3 小時', desc: '日本學問之神總本社，必逛隈研吾設計星巴克概念店與表參道現烤熱呼呼梅枝餅。', tip: '西鐵福岡(天神)站出發約 30 分鐘；1/11 成人の日人潮多，建議 09:00 前出發。' },
+      { id: 'mojiko', name: '門司港懷舊區', region: '福岡近郊', mustSee: false, time: '3–3.5 小時', desc: '大正浪漫港口歷史洋樓群與關門海峽海景，必吃熱騰騰牽絲起司焗烤「門司港燒咖哩」。', tip: '從博多搭 JR 鹿兒島本線約 75–90 分鐘，冬季海風強勁請穿防風外套。' }
+    ];
+
+    const FOOD_ITEMS = [
+      { name: '海地獄溫泉蛋＆地獄蒸布丁', cat: '別府＆湯布院', price: '¥350–¥450', spot: '別府海地獄園區內', desc: '以溫泉高溫蒸氣製成的綿密布丁，搭配微苦焦糖醬，是海地獄必吃排隊小點。', tip: '買完可坐在足湯旁邊泡腳邊享用。' },
+      { name: 'Milch 半熟起司蛋糕＆金賞可樂餅', cat: '別府＆湯布院', price: '¥200–¥500', spot: '湯布院・湯之坪街道', desc: '熱呼呼流心起司蛋糕與外酥內軟的豐後牛金賞可樂餅，寒冬邊走邊吃最幸福。', tip: '下午時段人潮較多，看到排隊不長建議先買。' },
+      { name: '博多拉麵 ShinShin / 一蘭總本店', cat: '博多拉麵', price: '¥900–¥1,300', spot: '天神本店 / 博多站 / 中洲川端', desc: 'ShinShin 湯頭濃郁順口無腥味；一蘭中洲總本店 24 小時營業，屋台風格超有氣氛。', tip: '避開 12:00 與 18:30 尖峰可大幅縮短排隊時間。' },
+      { name: '元祖牛腸鍋 樂天地 / 博多大山', cat: '鍋物＆明太子', price: '¥2,000–¥3,500', spot: '天神 / 博多車站', desc: 'Q 彈牛小腸搭配滿山韭菜高麗菜與蒜香醬油/味噌湯頭，1 月寒冬吃最暖身！', tip: '強烈建議提前預約或於 17:00 開門時段入場。' },
+      { name: '博多華味鳥 / 水炊長野（水炊鍋）', cat: '鍋物＆明太子', price: '¥3,000–¥5,000', spot: '中洲 / 博多 / 天神', desc: '九州頂級雞肉火鍋，先喝一口充滿膠原蛋白的乳白雞湯，最後煮成精華雜炊粥。', tip: '午間套餐 CP 值極高，適合怕油膩的同仁。' },
+      { name: 'Hakata Seafood Uoden / 元祖明太重', cat: '鍋物＆明太子', price: '¥1,800–¥3,200', spot: '博多 / 中洲西中洲', desc: '整條炙燒明太子配玉子燒鮭魚卵丼飯，或昆布卷明太子重，視覺與味覺雙重饗宴。', tip: '人氣極高，建議提早線上預約或離峰前往。' },
+      { name: 'The Full Full Hakata 明太子法國麵包', cat: '鍋物＆明太子', price: '¥450–¥600', spot: '博多運河城旁 / 天神', desc: '外皮無比酥脆、內裡抹滿濃郁明太子奶油，出爐瞬間香氣撲鼻。', tip: '每 20–30 分鐘出爐一次，趁熱吃最銷魂！' },
+      { name: '葫蘆壽司 / 努努雞冷凍炸雞', cat: '屋台＆在地名店', price: '¥1,200–¥2,500', spot: '天神 / 博多站 MING', desc: '天神高 CP 值排隊壽司「葫蘆壽司」；福岡奇蹟「努努雞」冰冰吃越嚼越香，配啤酒絕配。', tip: '努努雞在博多站即可外帶回飯店當宵夜。' },
+      { name: '西新初喜 黑毛和牛壽喜燒', cat: '屋台＆在地名店', price: '¥2,500–¥4,500', spot: '博多車站 Kuten 10F', desc: '老字號肉舖直營，午間套餐即可用超值價格大啖油花細緻的九州黑毛和牛。', tip: '適合 Day 4 或 Day 5 午餐奢華犒賞自己。' },
+      { name: '中洲＆天神屋台（喜柳 / 宗）', cat: '屋台＆在地名店', price: '¥1,500–¥2,500', spot: '中洲河畔 / 天神大丸前', desc: '必點九州限定關東煮「餃子捲」、豬五花串、炒拉麵；天神屋台喜柳餃子與宗炒飯人氣爆棚。', tip: '18:00 後陸續開攤，請備妥日圓現金並穿防風外套。' }
+    ];
+
+    const SOUVENIRS = [
+      { id: 's1', name: '明月堂 博多通饅頭 (8入)', place: '博多站 MING / 機場', price: 1380, tag: '送禮王者', desc: '連續多年金賞！奶香外皮包裹綿密白豆沙，甜而不膩不踩雷。' },
+      { id: 's2', name: '福太郎 明太子仙貝 (めんべい)', place: '博多站 MING / 機場', price: 1100, tag: '辦公室必買', desc: '酥脆微辣超涮嘴，獨立包裝輕巧，分送同事首選。' },
+      { id: 's3', name: 'AMANBERRY 草莓奶油夾心脆餅', place: '博多阪急 B1', price: 1296, tag: '超人氣排隊', desc: '酥脆貓舌餅夾甘王草莓果粒與濃郁鮮奶油，包裝極夢幻。' },
+      { id: 's4', name: '千鳥屋本家 捲心餅 (抹茶/香草)', place: '博多站 / 天神', price: 1080, tag: '經典點心', desc: '奧地利傳統工法酥脆厚實餅皮，爆漿抹茶內餡人氣最高。' },
+      { id: 's5', name: '如水庵 筑紫麻糬 (6入)', place: '博多站 / 機場', price: 1188, tag: '長輩最愛', desc: '軟糯麻糬裹滿黃豆粉，淋上特製黑糖蜜，日式雅緻包裝。' },
+      { id: 's6', name: 'やまや (YAMAYA) 軟管明太子醬', place: '博多站 / 機場', price: 864, tag: '主婦必搶', desc: '擠壓式軟管超方便，塗麵包配白飯一秒還原博多味（留意托運/保冷）。' },
+      { id: 's7', name: '別府海地獄 溫泉粉 / 血池軟膏', place: '別府海地獄商店', price: 1100, tag: '別府限定', desc: '把別府溫泉帶回家泡！另有小雞饅頭與二鶴堂博多之女。' },
+      { id: 's8', name: '藥妝＆電器採買預算', place: '天神地下街 / 24H 唐吉訶德 / SUGI', price: 10000, tag: '7–9% 優惠券', desc: '鎖定松本清、大賀藥局、24H 唐吉訶德中洲店與 Bic Camera。' }
+    ];
+
+    const DEFAULT_PACKING = [
+      { id: 'p1', cat: '證件與財務', name: '護照正本（⚠️ 效期須至 2027/05/31 後！）', checked: false, warn: true },
+      { id: 'p2', cat: '證件與財務', name: '機票與說明會電子檔、飯店英文地址', checked: false },
+      { id: 'p3', cat: '證件與財務', name: '日圓現金（屋台／小店／投幣機必備）', checked: false },
+      { id: 'p4', cat: '證件與財務', name: '海外刷卡信用卡（可直接感應搭福岡地鐵）', checked: false },
+      { id: 'p5', cat: '證件與財務', name: 'IC 卡（Suica / ICOCA 或 Apple Pay）', checked: false },
+      { id: 'p6', cat: '證件與財務', name: '日本 eSIM / 網卡 / Wi-Fi 機設定完成', checked: false },
+      { id: 'p7', cat: '冬季衣物與泡湯裝備', name: '防風羽絨外套或厚大衣（鶴見岳山頂必備）', checked: false },
+      { id: 'p8', cat: '冬季衣物與泡湯裝備', name: '發熱衣 × 4–5 件、毛衣／針織衫、保暖長褲', checked: false },
+      { id: 'p9', cat: '冬季衣物與泡湯裝備', name: '厚襪、圍巾、手套、毛帽', checked: false },
+      { id: 'p10', cat: '冬季衣物與泡湯裝備', name: '好走防滑平底鞋或防滑短靴', checked: false },
+      { id: 'p11', cat: '冬季衣物與泡湯裝備', name: '泳衣（♨️ 杉乃井 Aqua Garden 露天噴泉專用）', checked: false, warn: true },
+      { id: 'p12', cat: '冬季衣物與泡湯裝備', name: '1/8 尾牙晚宴亮眼／輕正式保暖服裝', checked: false },
+      { id: 'p13', cat: '保濕、個人衛生與藥品', name: '護手霜、護唇膏、高保濕乳液（防暖氣乾燥）', checked: false },
+      { id: 'p14', cat: '保濕、個人衛生與藥品', name: '拋棄式暖暖包、口罩', checked: false },
+      { id: 'p15', cat: '保濕、個人衛生與藥品', name: '暈車藥（別府山路／動物園巴士）、腸胃藥、常備藥', checked: false },
+      { id: 'p16', cat: '3C 電子裝備', name: '行動電源（⚠️ 務必手提登機，禁止托運！）', checked: false, warn: true },
+      { id: 'p17', cat: '3C 電子裝備', name: '手機、充電線、多孔快充頭（日本 100V 雙孔扁插）', checked: false },
+      { id: 'p18', cat: '3C 電子裝備', name: '藍牙耳機、相機與備用記憶卡', checked: false },
+      { id: 'p19', cat: '購物與免稅神隊友', name: '免稅收據收納夾（2026/11 新制機場核對必備）', checked: false, warn: true },
+      { id: 'p20', cat: '購物與免稅神隊友', name: '可折疊大購物袋、手提行李秤、輕便摺疊傘', checked: false },
+      { id: 'p21', cat: '購物與免稅神隊友', name: '夾鏈袋／小型保冷袋（買明太子食品備用）', checked: false }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE (Synced with localStorage)
+    // =========================================================================
+    const STORAGE_KEY = 'junwei_kyushu_2026_state_v1';
+    let state = {
+      activeTab: 'itinerary',
+      flight: 'CI',
+      hoshikanDay: 'day1',
+      favAttractions: ['umi', 'suginoi', 'safari', 'tenjin', 'hakata'],
+      attractionFilter: '全部',
+      routeView: 'kyushu',
+      day2Choice: 'yufuin',
+      day4: { morning: 'tenjin_morning', afternoon: 'canal_afternoon', evening: 'nakasu_evening' },
+      foodFilter: '全部',
+      exchangeRate: 0.215,
+      shoppingList: [
+        { id: 'init1', name: '明月堂 博多通饅頭 (8入)', place: '博多站 MING', price: 1380, qty: 2, bought: false },
+        { id: 'init2', name: '福太郎 明太子仙貝', place: '博多站 MING', price: 1100, qty: 3, bought: false }
+      ],
+      outfitScenario: 'beppu',
+      packingList: JSON.parse(JSON.stringify(DEFAULT_PACKING)),
+      packingFilter: 'all'
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state = { ...state, ...parsed };
+        }
+      } catch (e) {
+        console.warn('localStorage load failed:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('localStorage save failed:', e);
+      }
+    }
+
+    // Toast helper (Replaces alert())
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'bg-beppuDark text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg border border-white/15 panel-animate';
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => el.remove(), 300);
+      }, 2400);
+    }
+
+    // =========================================================================
+    // 3. TAB & FLIGHT SWITCHING
+    // =========================================================================
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      saveState();
+
+      document.querySelectorAll('.tab-section').forEach(sec => {
+        sec.classList.add('hidden');
+      });
+      const target = document.getElementById(`tab-${tabId}`);
+      if (target) {
+        target.classList.remove('hidden');
+      }
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tabId;
+        btn.className = `nav-btn shrink-0 px-3.5 py-2 rounded-xl text-sm font-semibold transition ${
+          isActive
+            ? 'bg-beppu text-white shadow-sm'
+            : 'text-gray-600 hover:bg-washi hover:text-beppu'
+        }`;
+      });
+    }
+
+    function setFlight(code) {
+      state.flight = code;
+      saveState();
+      renderFlightUI();
+      renderItinerary();
+      renderDay5Countdown();
+      showToast(`已切換為 ${FLIGHTS[code].name}（${FLIGHTS[code].outFlight} / ${FLIGHTS[code].inFlight}）`);
+    }
+
+    function renderFlightUI() {
+      const f = FLIGHTS[state.flight];
+      ['CI', 'BR'].forEach(c => {
+        const btn = document.getElementById(`btn-flight-${c.toLowerCase()}`);
+        if (c === state.flight) {
+          btn.className = 'flight-btn px-3 py-2.5 rounded-xl text-left transition border text-xs sm:text-sm bg-white text-beppuDark border-white shadow-md';
+        } else {
+          btn.className = 'flight-btn px-3 py-2.5 rounded-xl text-left transition border text-xs sm:text-sm bg-white/10 text-white border-white/25 hover:bg-white/20';
+        }
+      });
+      document.getElementById('hero-flight-summary').innerHTML = `
+        <div><strong>去程 01/08：</strong>${f.outFlight}｜${f.outTime}</div>
+        <div><strong>回程 01/12：</strong>${f.inFlight}｜${f.inTime}</div>
+      `;
+    }
+
+    // =========================================================================
+    // 4. ITINERARY RENDERING
+    // =========================================================================
+    function renderItinerary() {
+      const f = FLIGHTS[state.flight];
+      const container = document.getElementById('itinerary-list');
+      container.innerHTML = ITINERARY_DAYS.map((item, idx) => {
+        let flightBadge = '';
+        if (idx === 0) flightBadge = `<span class="px-2 py-0.5 rounded-md bg-blue-100 text-beppu text-xs font-semibold">✈️ ${f.outFlight} ${f.outTime}</span>`;
+        if (idx === 4) flightBadge = `<span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-xs font-semibold">✈️ ${f.inFlight} ${f.inTime}</span>`;
+
+        return `
+          <div class="bg-white rounded-2xl border border-mist shadow-sm overflow-hidden">
+            <button onclick="toggleDayCard(${idx})" class="w-full text-left p-4 sm:p-5 flex items-start sm:items-center justify-between gap-3 hover:bg-washi/60 transition">
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-lg bg-beppu text-white text-xs font-bold">${item.day}</span>
+                  <span class="text-xs font-bold text-onsen">${item.date}</span>
+                  ${flightBadge}
+                </div>
+                <h3 class="font-bold text-sm sm:text-base text-ink">${item.title}</h3>
+              </div>
+              <span id="day-arrow-${idx}" class="text-gray-400 text-lg transition-transform duration-200">▾</span>
+            </button>
+            <div id="day-body-${idx}" class="${idx === 0 ? '' : 'hidden'} px-4 sm:px-5 pb-5 pt-1 border-t border-mist/70 space-y-3 bg-washi/30">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs pt-2">
+                <div class="bg-white rounded-xl p-2.5 border border-mist"><strong>🍳 早餐：</strong>${item.meals.b}</div>
+                <div class="bg-white rounded-xl p-2.5 border border-mist"><strong>🍱 午餐：</strong>${item.meals.l}</div>
+                <div class="bg-white rounded-xl p-2.5 border border-mist"><strong>🍽️ 晚餐：</strong>${item.meals.d}</div>
+              </div>
+              <div class="text-xs bg-white rounded-xl p-3 border border-mist">
+                <strong class="text-beppu">🏨 住宿：</strong>${item.hotel}
+              </div>
+              <ul class="text-xs sm:text-sm text-gray-700 space-y-1.5 list-disc list-inside">
+                ${item.highlights.map(h => `<li>${h}</li>`).join('')}
+              </ul>
+              <div class="text-xs bg-onsenLight/60 text-ink rounded-xl p-3 border border-onsen/20">
+                <strong class="text-onsen">💡 實戰提醒：</strong>${item.tips}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleDayCard(idx) {
+      const body = document.getElementById(`day-body-${idx}`);
+      const arrow = document.getElementById(`day-arrow-${idx}`);
+      const isHidden = body.classList.toggle('hidden');
+      arrow.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
+    }
+
+    // =========================================================================
+    // 5. ATTRACTIONS RENDERING & FAVORITES
+    // =========================================================================
+    const ATTRACTION_CATS = ['全部', '必逛精選', '別府＆大分', '湯布院', '福岡市區', '福岡近郊', '我的收藏'];
+
+    function setAttractionFilter(cat) {
+      state.attractionFilter = cat;
+      saveState();
+      renderAttractions();
+    }
+
+    function toggleFavAttraction(id) {
+      const idx = state.favAttractions.indexOf(id);
+      if (idx >= 0) {
+        state.favAttractions.splice(idx, 1);
+        showToast('已從「我的必去」移除');
+      } else {
+        state.favAttractions.push(id);
+        showToast('已加入「我的必去」收藏 ⭐');
+      }
+      saveState();
+      renderAttractions();
+    }
+
+    function renderAttractions() {
+      const filtersEl = document.getElementById('attraction-filters');
+      filtersEl.innerHTML = ATTRACTION_CATS.map(c => {
+        const active = state.attractionFilter === c;
+        const count = c === '我的收藏' ? ` (${state.favAttractions.length})` : '';
+        return `<button onclick="setAttractionFilter('${c}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${
+          active ? 'bg-beppu text-white border-beppu' : 'bg-white text-gray-600 border-mist hover:border-beppu'
+        }">${c}${count}</button>`;
+      }).join('');
+
+      const list = ATTRACTIONS.filter(a => {
+        if (state.attractionFilter === '全部') return true;
+        if (state.attractionFilter === '必逛精選') return a.mustSee;
+        if (state.attractionFilter === '我的收藏') return state.favAttractions.includes(a.id);
+        return a.region === state.attractionFilter;
+      });
+
+      const grid = document.getElementById('attractions-grid');
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-10 text-sm text-gray-500 bg-white rounded-2xl border border-mist">目前沒有符合條件的景點，點擊卡片右上角 ☆ 即可收藏！</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(a => {
+        const isFav = state.favAttractions.includes(a.id);
+        return `
+          <div class="bg-white rounded-2xl border border-mist shadow-sm p-5 flex flex-col justify-between space-y-3 hover:shadow-md transition">
+            <div class="space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-md bg-washi border border-mist text-[11px] font-semibold text-beppu">${a.region}</span>
+                  ${a.mustSee ? `<span class="px-2 py-0.5 rounded-md bg-onsen/15 text-onsen text-[11px] font-bold">🔥 必逛</span>` : ''}
+                  <span class="text-[11px] text-gray-500">⏱ ${a.time}</span>
+                </div>
+                <button onclick="toggleFavAttraction('${a.id}')" class="text-xl leading-none p-1 rounded-lg hover:bg-washi transition" title="加入我的必去">
+                  ${isFav ? '⭐' : '☆'}
+                </button>
+              </div>
+              <h3 class="font-bold text-base text-ink">${a.name}</h3>
+              <p class="text-xs text-gray-600 leading-relaxed">${a.desc}</p>
+            </div>
+            <div class="pt-2.5 border-t border-mist/70 text-xs text-beppu bg-blue-50/40 -mx-5 -mb-5 px-5 py-3 rounded-b-2xl">
+              <strong>📌 貼士：</strong>${a.tip}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 6. INTERACTIVE SVG ROUTE MAPS (4 Views)
+    // =========================================================================
+    const ROUTE_DATA = {
+      kyushu: {
+        title: '九州 5 日跨區全景路線圖',
+        nodes: [
+          { id: 'tpe', x: 65, y: 70, label: '桃園機場', sub: 'Day 1 / 5', color: '#1B4D7A', info: '依分梯搭乘華航 CI110 或長榮 BR106 直飛福岡（飛行約 2 小時 15 分）。' },
+          { id: 'fuk', x: 185, y: 70, label: '福岡機場', sub: '入境/出境', color: '#1B4D7A', info: '九州門戶！Day 1 搭團體遊覽車直奔別府（車程約 2 小時）；Day 5 搭地鐵＋免費接駁車返程。' },
+          { id: 'beppu', x: 355, y: 65, label: '別府海地獄＆星館', sub: 'Day 1–2', color: '#C85A32', info: 'Day 1 逛海地獄、入住杉乃井星館並舉辦尾牙晚宴；連住 2 晚享受棚湯與光雕秀。' },
+          { id: 'safari', x: 475, y: 120, label: '自然動物園↔湯布院', sub: 'Day 2', color: '#C85A32', info: '上午搭叢林巴士餵猛獸；下午自選赴湯布院散步（車程約 30 分）或回星館泡湯。' },
+          { id: 'ropeway', x: 355, y: 175, label: '別府空中纜車', sub: 'Day 3 上午', color: '#1B4D7A', info: '10 分鐘登鶴見岳俯瞰別府灣，山頂極冷請穿防風羽絨。' },
+          { id: 'tosu', x: 215, y: 175, label: '鳥栖 OUTLETS', sub: 'Day 3 下午', color: '#C85A32', info: '從別府返回福岡途中停靠免稅店與鳥栖 Outlet，搶購 1 月冬季折扣！' },
+          { id: 'hotel', x: 95, y: 175, label: '福岡渡邊通飯店', sub: 'Day 3–5', color: '#1B4D7A', info: '蒙特利／蒙特埃馬納酒店，距地鐵七隈線「渡邊通站」步行 2 分鐘，Day 4 全日自由活動核心！' }
+        ],
+        edges: [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,1]]
+      },
+      yufuin: {
+        title: 'Day 2 湯布院步行散步路線（總步行約 25–30 分）',
+        nodes: [
+          { id: 'y1', x: 75, y: 120, label: '由布院站/停車場', sub: '起點', color: '#1B4D7A', info: '遊覽車下車點出發，沿指標步行約 5 分鐘即可進入湯之坪街道。' },
+          { id: 'y2', x: 210, y: 120, label: '湯之坪街道', sub: '逛 60–90 分', color: '#C85A32', info: '美食雜貨核心區！必吃 Milch 半熟起司蛋糕、金賞可樂餅與 SNOOPY 茶屋。' },
+          { id: 'y3', x: 350, y: 120, label: 'Floral Village', sub: '逛 30 分', color: '#C85A32', info: '步行約 10 分鐘可達！英國童話鄉村風免費園區，適合拍照與逛小店。' },
+          { id: 'y4', x: 480, y: 120, label: '金鱗湖', sub: '逛 30 分', color: '#1B4D7A', info: '步行約 5 分鐘即達湖畔！賞湖景後請務必預留 20–25 分鐘步行折返集合點，避免趕車。' }
+        ],
+        edges: [[0,1],[1,2],[2,3]]
+      },
+      fukuoka: {
+        title: 'Day 4 福岡市區步行＋地鐵精華圖（飯店為核心）',
+        nodes: [
+          { id: 'f0', x: 90, y: 125, label: '渡邊通飯店', sub: '核心起點', color: '#C85A32', info: '蒙特利／蒙特埃馬納酒店：距七隈線「渡邊通站」步行 2 分鐘、西鐵福岡(天神)南口步行 7–8 分鐘。' },
+          { id: 'f1', x: 210, y: 55, label: '天神地下街＆百貨', sub: '步行 8 分', color: '#1B4D7A', info: '路線 A：飯店往北步行 8 分直達！室內暖氣逛街最舒適，串聯三越、岩田屋、PARCO 與藥妝。' },
+          { id: 'f2', x: 230, y: 185, label: '櫛田神社・川端通', sub: '七隈線 3 分', color: '#1B4D7A', info: '路線 B：渡邊通站搭七隈線 1 站至「櫛田神社前站」步行 2 分參拜，接續逛百年遮雨棚川端通。' },
+          { id: 'f3', x: 365, y: 185, label: '博多運河城 Zone8', sub: '步行 5 分', color: '#C85A32', info: '含 2026/9 新開幕日本首座動漫沉浸體驗館 Zone8、水舞秀與拉麵競技場。' },
+          { id: 'f4', x: 365, y: 65, label: '中洲屋台＆唐吉訶德', sub: '步行 8 分', color: '#C85A32', info: '18:00 後開攤吃屋台餃子捲與豬五花串，順逛 24H 唐吉訶德中洲店，步行 15 分或搭車回飯店。' },
+          { id: 'f5', x: 490, y: 125, label: '博多車站商圈', sub: '七隈線直達', color: '#1B4D7A', info: '從渡邊通搭七隈線直達博多站！阪急、AMU、MING 伴手禮、Pokémon & Nintendo 一站買齊。' }
+        ],
+        edges: [[0,1],[0,2],[2,3],[3,4],[1,4],[3,5],[2,5]]
+      },
+      airport: {
+        title: 'Day 5 返程福岡機場與 2026/11 免稅新制動線',
+        nodes: [
+          { id: 'a1', x: 65, y: 120, label: '博多車站', sub: '地鐵 6 分', color: '#1B4D7A', info: '最後補貨後搭福岡地鐵機場線（僅 2 站約 6 分鐘，¥260）直達「福岡機場站（國內線）」。' },
+          { id: 'a2', x: 185, y: 120, label: '國內線轉接駁車', sub: '1F 免費 15 分', color: '#1B4D7A', info: '出地鐵上 1F 搭免費連絡巴士前往「國際線航廈」（含候車約 10–15 分鐘）。' },
+          { id: 'a3', x: 325, y: 120, label: '① 免稅端末確認', sub: '⚠️ 托運前！', color: '#C85A32', info: '2026/11 新制關鍵步驟！務必在「托運行李之前」先至免稅手續端末掃描護照完成海關確認退稅。' },
+          { id: 'a4', x: 470, y: 120, label: '② 托運＆登機', sub: '安檢出境', color: '#059669', info: '完成退稅確認後再至航空公司櫃檯托運行李、過安檢出境，快樂返台！' }
+        ],
+        edges: [[0,1],[1,2],[2,3]]
+      }
+    };
+
+    function setRouteView(viewKey) {
+      state.routeView = viewKey;
+      saveState();
+
+      document.querySelectorAll('.route-tab-btn').forEach(btn => {
+        const active = btn.dataset.route === viewKey;
+        btn.className = `route-tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition text-center ${
+          active ? 'bg-beppu text-white border-beppu shadow-sm' : 'bg-white text-gray-600 border-mist hover:border-beppu'
+        }`;
+      });
+
+      const data = ROUTE_DATA[viewKey];
+      const edgesSvg = data.edges.map(([i, j]) => {
+        const n1 = data.nodes[i], n2 = data.nodes[j];
+        return `<line x1="${n1.x}" y1="${n1.y}" x2="${n2.x}" y2="${n2.y}" stroke="#CBD5E1" stroke-width="4" stroke-dasharray="6 4" />`;
+      }).join('');
+
+      const nodesSvg = data.nodes.map((n, idx) => `
+        <g class="svg-node" onclick="selectRouteNode('${viewKey}', ${idx})">
+          <circle cx="${n.x}" cy="${n.y}" r="18" fill="${n.color}" stroke="#FFFFFF" stroke-width="3" />
+          <text x="${n.x}" y="${n.y + 4}" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">${idx + 1}</text>
+          <text x="${n.x}" y="${n.y + 34}" text-anchor="middle" fill="#1E242B" font-size="11.5" font-weight="700">${n.label}</text>
+          <text x="${n.x}" y="${n.y + 48}" text-anchor="middle" fill="#64748B" font-size="10">${n.sub}</text>
+        </g>
+      `).join('');
+
+      document.getElementById('svg-map-container').innerHTML = `
+        <div class="text-xs font-bold text-beppu mb-2">${data.title}</div>
+        <svg viewBox="0 0 560 235" class="w-full h-auto bg-washi/60 rounded-xl border border-mist">
+          ${edgesSvg}
+          ${nodesSvg}
+        </svg>
+      `;
+
+      selectRouteNode(viewKey, 0);
+    }
+
+    function selectRouteNode(viewKey, idx) {
+      const n = ROUTE_DATA[viewKey].nodes[idx];
+      document.getElementById('route-node-detail').innerHTML = `
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg text-xs font-bold text-white" style="background:${n.color}">
+          站點 ${idx + 1}｜${n.sub}
+        </div>
+        <h3 class="text-lg font-bold text-ink">${n.label}</h3>
+        <p class="text-sm text-gray-700 leading-relaxed">${n.info}</p>
+      `;
+    }
+
+    // =========================================================================
+    // 7. FREE-TIME PLANNER (Day 2, Day 4, Day 5)
+    // =========================================================================
+    function setDay2Choice(choice) {
+      state.day2Choice = choice;
+      saveState();
+
+      const btnY = document.getElementById('btn-d2-yufuin');
+      const btnH = document.getElementById('btn-d2-hotel');
+      btnY.className = `px-4 py-2 rounded-lg text-sm font-semibold transition ${choice === 'yufuin' ? 'bg-beppu text-white shadow-sm' : 'text-gray-600 hover:text-beppu'}`;
+      btnH.className = `px-4 py-2 rounded-lg text-sm font-semibold transition ${choice === 'hotel' ? 'bg-onsen text-white shadow-sm' : 'text-gray-600 hover:text-onsen'}`;
+
+      const content = document.getElementById('day2-decision-content');
+      if (choice === 'yufuin') {
+        content.innerHTML = `
+          <div class="bg-washi rounded-xl p-4 border border-mist space-y-1.5">
+            <div class="text-xs font-bold text-beppu">⏱ 預估時間軸 (約 2.5 小時)</div>
+            <p class="text-xs text-gray-700 leading-relaxed">抵達由布院 → 湯之坪街道吃甜點 (75 分) → 花卉村拍照 (25 分) → 金鱗湖散步 (25 分) → 提早 20 分折返上車。</p>
+          </div>
+          <div class="bg-washi rounded-xl p-4 border border-mist space-y-1.5">
+            <div class="text-xs font-bold text-onsen">📊 體力與保暖評估</div>
+            <p class="text-xs text-gray-700 leading-relaxed">步行負荷：中（約 3,500–5,000 步）<br/>保暖難度：中高（山區午後降溫快，必備圍巾與暖暖包）。</p>
+          </div>
+          <div class="bg-blue-50/70 rounded-xl p-4 border border-beppu/20 space-y-1.5">
+            <div class="text-xs font-bold text-beppu">✨ 適合族群與提醒</div>
+            <p class="text-xs text-gray-700 leading-relaxed">適合喜歡小鎮散步、拍美照、吃甜點與買雜貨者。切記看好集合時間，避免逛太深趕不上遊覽車！</p>
+          </div>
+        `;
+      } else {
+        content.innerHTML = `
+          <div class="bg-washi rounded-xl p-4 border border-mist space-y-1.5">
+            <div class="text-xs font-bold text-onsen">⏱ 飯店悠閒時間軸</div>
+            <p class="text-xs text-gray-700 leading-relaxed">13:30 逛別風ゆのや＆午休 → 14:30 玩 Aqua Garden 或保齡球 → 16:15 黃昏棚湯 → 17:30 提早吃晚餐 → <strong>19:15 光雕秀 → 19:30/20:00 噴水秀</strong>。</p>
+          </div>
+          <div class="bg-washi rounded-xl p-4 border border-mist space-y-1.5">
+            <div class="text-xs font-bold text-beppu">📊 體力與保暖評估</div>
+            <p class="text-xs text-gray-700 leading-relaxed">步行負荷：極低（零趕車壓力）<br/>保暖提醒：館內暖氣充足，但晚間戶外看光雕＆噴水秀氣溫僅 1–5°C，務必加穿厚羽絨！</p>
+          </div>
+          <div class="bg-onsenLight/60 rounded-xl p-4 border border-onsen/20 space-y-2 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-bold text-onsen">✨ 適合族群與攻略傳送門</div>
+              <p class="text-xs text-gray-700 leading-relaxed mt-1">適合想徹底放空、深度玩遍星館與杉乃井宮殿設施的同仁（玩 Aqua Garden 請帶泳衣）。</p>
+            </div>
+            <button onclick="switchTab('hoshikan'); setHoshikanDay('day2a');" class="w-full py-1.5 px-3 rounded-lg bg-onsen hover:bg-beppu text-white text-xs font-bold transition">
+              ♨️ 查看星館完整設施與秀場時刻表 →
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    const DAY4_SLOTS = {
+      tenjin_morning: { time: 10, cost: 0, mode: 'walk', walk: 2, note: '天神地下街 10:00 營業，室內無寒風。' },
+      dazaifu_morning: { time: 65, cost: 840, mode: 'nishitetsu', walk: 3, note: '1/11 成人の日太宰府參拜人多，建議 09:00 前從西鐵天神出發。' },
+      mojiko_morning: { time: 160, cost: 3000, mode: 'jr', walk: 3, note: 'JR 鹿兒島本線車程較長，務必先查好 1/11 假日回程班次。' },
+      ohori_morning: { time: 30, cost: 420, mode: 'subway', walk: 2, note: '冬日公園散步清幽，記得防風保暖。' },
+      canal_afternoon: { time: 20, cost: 210, mode: 'subway', walk: 2, note: '七隈線「櫛田神社前站」出站即達，運河城 Zone8 必逛。' },
+      lalaport_afternoon: { time: 40, cost: 460, mode: 'bus', walk: 2, note: 'LaLaport 營業至 21:00，1F 免稅櫃台傍晚較易排隊。' },
+      kokura_afternoon: { time: 35, cost: 560, mode: 'jr', walk: 2, note: '與門司港順遊最划算，小倉城與旦過市場步行可達。' },
+      hakata_afternoon: { time: 20, cost: 210, mode: 'subway', walk: 2, note: '博多站室內空間大，採買伴手禮與動漫周邊最集中。' },
+      nakasu_evening: { time: 15, cost: 210, mode: 'walk', walk: 2, note: '中洲屋台 18:00 後開攤（多收現金），唐吉訶德 24H 營業。' },
+      hakata_dinner: { time: 20, cost: 210, mode: 'subway', walk: 1, note: '牛腸鍋與人氣拉麵建議 17:30 前入座避開排隊。' },
+      tenjin_evening: { time: 15, cost: 0, mode: 'walk', walk: 1, note: '天神屋台結束後可直接步行 8 分鐘回渡邊通飯店。' }
+    };
+
+    function applyDay4Preset(preset) {
+      const map = {
+        shopping: { morning: 'tenjin_morning', afternoon: 'canal_afternoon', evening: 'nakasu_evening' },
+        dazaifu: { morning: 'dazaifu_morning', afternoon: 'lalaport_afternoon', evening: 'hakata_dinner' },
+        mojiko: { morning: 'mojiko_morning', afternoon: 'kokura_afternoon', evening: 'hakata_dinner' },
+        anime: { morning: 'ohori_morning', afternoon: 'canal_afternoon', evening: 'hakata_dinner' }
+      };
+      state.day4 = map[preset];
+      saveState();
+      syncDay4Selects();
+      renderDay4Dashboard();
+      showToast('已套用 Day 4 行程方案並重新試算交通！');
+    }
+
+    function syncDay4Selects() {
+      document.getElementById('slot-morning').value = state.day4.morning;
+      document.getElementById('slot-afternoon').value = state.day4.afternoon;
+      document.getElementById('slot-evening').value = state.day4.evening;
+    }
+
+    function updateDay4Custom() {
+      state.day4 = {
+        morning: document.getElementById('slot-morning').value,
+        afternoon: document.getElementById('slot-afternoon').value,
+        evening: document.getElementById('slot-evening').value
+      };
+      saveState();
+      renderDay4Dashboard();
+    }
+
+    function renderDay4Dashboard() {
+      const m = DAY4_SLOTS[state.day4.morning];
+      const a = DAY4_SLOTS[state.day4.afternoon];
+      const e = DAY4_SLOTS[state.day4.evening];
+
+      const totalTime = m.time + a.time + e.time;
+      const totalCost = m.cost + a.cost + e.cost;
+      const walkScore = m.walk + a.walk + e.walk;
+      const walkLabel = walkScore <= 4 ? '輕鬆舒適' : walkScore <= 6 ? '適中充實' : '鐵腿熱血（建議穿極好走鞋款）';
+
+      let ticketRec = '直接刷信用卡或 Suica/ICOCA 感應進站最方便';
+      const modes = [m.mode, a.mode, e.mode];
+      if (modes.includes('jr')) {
+        ticketRec = '建議於博多站購買 JR 車票（若僅門司港來回單買即可，無須買 JR Pass）';
+      } else if (modes.includes('nishitetsu')) {
+        ticketRec = '西鐵電車（天神↔太宰府）＋市區地鐵刷信用卡／IC 卡';
+      } else if (modes.filter(x => x === 'subway').length >= 2 || totalCost >= 640) {
+        ticketRec = '推薦購買「福岡市地下鐵一日券 ¥640」（搭 3 趟即回本！）';
+      }
+
+      document.getElementById('day4-dashboard').innerHTML = `
+        <div class="space-y-3">
+          <div class="text-xs font-bold uppercase tracking-wider text-blue-200">📊 即時行程與交通試算</div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="bg-white/10 rounded-xl p-3">
+              <div class="text-[11px] text-blue-200">預估總車程</div>
+              <div class="text-lg font-bold mt-0.5">約 ${totalTime} 分鐘</div>
+            </div>
+            <div class="bg-white/10 rounded-xl p-3">
+              <div class="text-[11px] text-blue-200">預估交通費</div>
+              <div class="text-lg font-bold mt-0.5 text-amber-300">¥${totalCost.toLocaleString()}</div>
+            </div>
+          </div>
+          <div class="bg-white/10 rounded-xl p-3 text-xs leading-relaxed">
+            <div class="font-bold text-emerald-300 mb-1">🎫 建議交通票券</div>
+            ${ticketRec}
+          </div>
+          <div class="bg-white/10 rounded-xl p-3 text-xs leading-relaxed">
+            <div class="font-bold text-amber-200 mb-1">👟 步行負荷：${walkLabel}</div>
+            <ul class="list-disc list-inside space-y-1 text-blue-100 mt-1">
+              <li>${m.note}</li>
+              <li>${a.note}</li>
+              <li>${e.note}</li>
+            </ul>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDay5Countdown() {
+      const f = FLIGHTS[state.flight];
+      document.getElementById('day5-flight-badge').textContent = `✈️ ${f.name} ${f.inFlight}（${f.inTime}）`;
+      document.getElementById('day5-countdown-list').innerHTML = f.day5Schedule.map((s, idx) => `
+        <div class="rounded-xl p-4 border ${idx === 3 ? 'bg-onsenLight/60 border-onsen/30' : 'bg-washi border-mist'} space-y-1">
+          <div class="text-xs font-bold ${idx === 3 ? 'text-onsen' : 'text-beppu'}">${s.time}</div>
+          <div class="font-bold text-sm text-ink">${s.title}</div>
+          <p class="text-xs text-gray-600 leading-relaxed">${s.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 8. FOOD RENDERING
+    // =========================================================================
+    const FOOD_CATS = ['全部', '別府＆湯布院', '博多拉麵', '鍋物＆明太子', '屋台＆在地名店'];
+
+    function setFoodFilter(cat) {
+      state.foodFilter = cat;
+      saveState();
+      renderFood();
+    }
+
+    function renderFood() {
+      document.getElementById('food-filters').innerHTML = FOOD_CATS.map(c => `
+        <button onclick="setFoodFilter('${c}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${
+          state.foodFilter === c ? 'bg-beppu text-white border-beppu' : 'bg-white text-gray-600 border-mist hover:border-beppu'
+        }">${c}</button>
+      `).join('');
+
+      const list = FOOD_ITEMS.filter(f => state.foodFilter === '全部' || f.cat === state.foodFilter);
+      document.getElementById('food-grid').innerHTML = list.map(f => `
+        <div class="bg-white rounded-2xl border border-mist shadow-sm p-5 flex flex-col justify-between space-y-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-onsenLight text-onsen text-[11px] font-bold">${f.cat}</span>
+              <span class="text-xs font-semibold text-beppu">${f.price}</span>
+            </div>
+            <h3 class="font-bold text-base text-ink">${f.name}</h3>
+            <div class="text-xs text-gray-500">📍 ${f.spot}</div>
+            <p class="text-xs text-gray-600 leading-relaxed">${f.desc}</p>
+          </div>
+          <div class="text-xs bg-washi rounded-xl p-2.5 border border-mist text-gray-700">
+            <strong>💡 排隊貼士：</strong>${f.tip}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 9. SHOPPING LIST & TAX-FREE CALCULATOR
+    // =========================================================================
+    function renderSouvenirs() {
+      document.getElementById('souvenir-grid').innerHTML = SOUVENIRS.map(s => `
+        <div class="bg-white rounded-2xl border border-mist shadow-sm p-4 flex flex-col justify-between space-y-3">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded-md bg-beppu/10 text-beppu text-[11px] font-bold">${s.tag}</span>
+              <span class="text-sm font-bold text-onsen">約 ¥${s.price.toLocaleString()}</span>
+            </div>
+            <h3 class="font-bold text-sm text-ink">${s.name}</h3>
+            <div class="text-[11px] text-gray-500">📍 ${s.place}</div>
+            <p class="text-xs text-gray-600 leading-relaxed">${s.desc}</p>
+          </div>
+          <button onclick="addSouvenirToList('${s.id}')" class="w-full py-2 rounded-xl bg-washi hover:bg-beppu hover:text-white text-beppu font-semibold text-xs border border-mist transition">
+            ＋ 加入購物清單
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function addSouvenirToList(id) {
+      const s = SOUVENIRS.find(x => x.id === id);
+      if (!s) return;
+      const existing = state.shoppingList.find(x => x.name === s.name);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.shoppingList.push({
+          id: 'item_' + Date.now(),
+          name: s.name,
+          place: s.place,
+          price: s.price,
+          qty: 1,
+          bought: false
+        });
+      }
+      saveState();
+      renderShoppingList();
+      showToast(`已將「${s.name}」加入購物清單 🛒`);
+    }
+
+    function addCustomShoppingItem(e) {
+      e.preventDefault();
+      const name = document.getElementById('shop-name').value.trim();
+      const place = document.getElementById('shop-place').value.trim() || '自由採買';
+      const price = parseInt(document.getElementById('shop-price').value, 10) || 0;
+      const qty = parseInt(document.getElementById('shop-qty').value, 10) || 1;
+      if (!name || price <= 0) return;
+
+      state.shoppingList.unshift({
+        id: 'custom_' + Date.now(),
+        name, place, price, qty, bought: false
+      });
+      saveState();
+      e.target.reset();
+      document.getElementById('shop-qty').value = 1;
+      renderShoppingList();
+      showToast(`已新增「${name}」`);
+    }
+
+    function toggleShopBought(id) {
+      const item = state.shoppingList.find(x => x.id === id);
+      if (item) {
+        item.bought = !item.bought;
+        saveState();
+        renderShoppingList();
+      }
+    }
+
+    function deleteShopItem(id) {
+      state.shoppingList = state.shoppingList.filter(x => x.id !== id);
+      saveState();
+      renderShoppingList();
+    }
+
+    function updateExchangeRate() {
+      const val = parseFloat(document.getElementById('exchange-rate').value);
+      if (!isNaN(val) && val > 0) {
+        state.exchangeRate = val;
+        saveState();
+        renderShoppingList();
+      }
+    }
+
+    function renderShoppingList() {
+      document.getElementById('exchange-rate').value = state.exchangeRate;
+      const container = document.getElementById('shopping-list-items');
+
+      if (state.shoppingList.length === 0) {
+        container.innerHTML = `<div class="py-8 text-center text-sm text-gray-500">購物清單目前是空的，可從上方伴手禮圖鑑一鍵加入！</div>`;
+      } else {
+        container.innerHTML = state.shoppingList.map(item => {
+          const subJpy = item.price * item.qty;
+          const subTwd = Math.round(subJpy * state.exchangeRate);
+          return `
+            <div class="py-3 flex items-center justify-between gap-3">
+              <label class="flex items-start gap-3 cursor-pointer flex-1">
+                <input type="checkbox" ${item.bought ? 'checked' : ''} onchange="toggleShopBought('${item.id}')" class="mt-1 w-4 h-4 accent-beppu rounded" />
+                <div class="${item.bought ? 'line-through text-gray-400' : 'text-ink'}">
+                  <div class="text-sm font-semibold">${item.name} <span class="text-xs font-normal text-gray-500">× ${item.qty}</span></div>
+                  <div class="text-xs text-gray-500">📍 ${item.place}｜單價 ¥${item.price.toLocaleString()}</div>
+                </div>
+              </label>
+              <div class="text-right shrink-0">
+                <div class="text-sm font-bold text-beppu">¥${subJpy.toLocaleString()}</div>
+                <div class="text-[11px] text-gray-500">≈ NT$ ${subTwd.toLocaleString()}</div>
+              </div>
+              <button onclick="deleteShopItem('${item.id}')" class="text-gray-400 hover:text-red-500 p-1 text-sm" title="刪除">✕</button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const totalJpy = state.shoppingList.reduce((acc, x) => acc + x.price * x.qty, 0);
+      const boughtJpy = state.shoppingList.filter(x => x.bought).reduce((acc, x) => acc + x.price * x.qty, 0);
+      document.getElementById('shop-total-jpy').textContent = `¥${totalJpy.toLocaleString()}`;
+      document.getElementById('shop-total-twd').textContent = `≈ NT$ ${Math.round(totalJpy * state.exchangeRate).toLocaleString()}`;
+      document.getElementById('shop-bought-jpy').textContent = `¥${boughtJpy.toLocaleString()}`;
+      document.getElementById('shop-bought-twd').textContent = `≈ NT$ ${Math.round(boughtJpy * state.exchangeRate).toLocaleString()}`;
+
+      const tfBox = document.getElementById('taxfree-status-box');
+      if (totalJpy >= 5000) {
+        tfBox.innerHTML = `<span class="text-emerald-300 font-bold">✅ 已達免稅門檻！</span> 提醒：須「同店同日」未稅滿 ¥5,000，結帳先付含稅價，回程於福岡機場托運前至免稅端末退稅。`;
+      } else {
+        const diff = 5000 - totalJpy;
+        tfBox.innerHTML = `<span class="text-amber-300 font-bold">💡 距離 ¥5,000 免稅門檻還差 ¥${diff.toLocaleString()}</span>（單店單日湊滿未稅 ¥5,000 即可辦理退稅）。`;
+      }
+    }
+
+    // =========================================================================
+    // 10. WEATHER & OUTFIT SCENARIO SWITCHER
+    // =========================================================================
+    const OUTFIT_SCENARIOS = {
+      beppu: [
+        { layer: '第 1 層｜發熱內層', items: '中薄款發熱衣＋保暖褲襪', note: '遊覽車與飯店暖氣強，內層透氣不悶熱。' },
+        { layer: '第 2 層｜保暖中層', items: '針織毛衣或大學 T', note: '1/8 晚宴可搭配亮眼上衣拍照摸彩。' },
+        { layer: '第 3 層｜防風外層', items: '羽絨外套或防風大衣', note: '動物園戶外與湯布院午後降溫時必穿。' },
+        { layer: '第 4 層｜配件＆泡湯', items: '圍巾、暖暖包、泳衣 (Aqua Garden)', note: '泡湯後走出戶外容易著涼，頸部保暖最重要！' }
+      ],
+      ropeway: [
+        { layer: '第 1 層｜極暖內層', items: '極暖發熱衣＋刷毛內搭褲', note: '鶴見岳山頂約 -3°C～3°C，加強鎖溫。' },
+        { layer: '第 2 層｜厚實中層', items: '刷毛上衣或羊毛針織衫', note: '下午逛鳥栖 Outlet 進出室內方便穿脫。' },
+        { layer: '第 3 層｜強效防風', items: '長版防風羽絨大衣（有帽佳）', note: '山頂強風刺骨，防風材質比純毛呢更保暖。' },
+        { layer: '第 4 層｜全副武裝', items: '毛帽、手套、厚圍巾、防滑鞋', note: '山頂可能有霧凇結冰，鞋底務必防滑！' }
+      ],
+      fukuoka: [
+        { layer: '第 1 層｜輕薄內層', items: '一般發熱衣（忌過厚高領）', note: '天神地下街、百貨與地鐵暖氣極強！' },
+        { layer: '第 2 層｜時尚中層', items: '好穿脫針織衫或襯衫疊穿', note: '逛街試穿衣服方便，室內脫掉外套剛剛好。' },
+        { layer: '第 3 層｜輕便防風', items: '輕量羽絨或防風大衣', note: '傍晚逛中洲屋台吹河風時穿上擋風。' },
+        { layer: '第 4 層｜逛街神隊友', items: '極好走球鞋、圍巾、口罩、護手霜', note: '自由日步數高，護手霜與護唇膏隨身補擦。' }
+      ]
+    };
+
+    function setOutfitScenario(key) {
+      state.outfitScenario = key;
+      saveState();
+
+      document.querySelectorAll('.outfit-btn').forEach(btn => {
+        const active = btn.dataset.outfit === key;
+        btn.className = `outfit-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition ${
+          active ? 'bg-beppu text-white border-beppu shadow-sm' : 'bg-washi text-gray-600 border-mist hover:border-beppu'
+        }`;
+      });
+
+      document.getElementById('outfit-layers-grid').innerHTML = OUTFIT_SCENARIOS[key].map(l => `
+        <div class="bg-washi rounded-xl p-4 border border-mist space-y-1.5">
+          <div class="text-xs font-bold text-onsen">${l.layer}</div>
+          <div class="font-bold text-sm text-ink">${l.items}</div>
+          <p class="text-xs text-gray-600 leading-relaxed">${l.note}</p>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 11. PACKING CHECKLIST
+    // =========================================================================
+    function setPackingFilter(f) {
+      state.packingFilter = f;
+      saveState();
+      renderPacking();
+    }
+
+    function togglePackItem(id) {
+      const item = state.packingList.find(x => x.id === id);
+      if (item) {
+        item.checked = !item.checked;
+        saveState();
+        renderPacking();
+      }
+    }
+
+    function addCustomPackingItem(e) {
+      e.preventDefault();
+      const cat = document.getElementById('pack-cat').value;
+      const name = document.getElementById('pack-name').value.trim();
+      if (!name) return;
+      state.packingList.push({ id: 'p_custom_' + Date.now(), cat, name, checked: false });
+      saveState();
+      document.getElementById('pack-name').value = '';
+      renderPacking();
+      showToast(`已新增行李項目「${name}」`);
+    }
+
+    function requestResetPacking() {
+      document.getElementById('packing-reset-confirm').classList.remove('hidden');
+      document.getElementById('packing-reset-confirm').classList.add('flex');
+    }
+
+    function cancelResetPacking() {
+      document.getElementById('packing-reset-confirm').classList.add('hidden');
+      document.getElementById('packing-reset-confirm').classList.remove('flex');
+    }
+
+    function confirmResetPacking() {
+      state.packingList = JSON.parse(JSON.stringify(DEFAULT_PACKING));
+      saveState();
+      cancelResetPacking();
+      renderPacking();
+      showToast('已重置行李檢查表');
+    }
+
+    function renderPacking() {
+      document.querySelectorAll('.pfilter-btn').forEach(btn => {
+        const active = btn.dataset.pfilter === state.packingFilter;
+        btn.className = `pfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
+          active ? 'bg-beppu text-white border-beppu' : 'bg-white text-gray-600 border-mist hover:border-beppu'
+        }`;
+      });
+
+      const total = state.packingList.length;
+      const checkedCount = state.packingList.filter(x => x.checked).length;
+      const pct = total > 0 ? Math.round((checkedCount / total) * 100) : 0;
+
+      document.getElementById('packing-progress-text').textContent = `已完成 ${checkedCount} / ${total} 項`;
+      document.getElementById('packing-progress-pct').textContent = `${pct}%`;
+      document.getElementById('packing-progress-bar').style.width = `${pct}%`;
+
+      const cats = [...new Set(state.packingList.map(x => x.cat))];
+      const grid = document.getElementById('packing-categories-grid');
+
+      grid.innerHTML = cats.map(cat => {
+        const items = state.packingList.filter(x => {
+          if (x.cat !== cat) return false;
+          if (state.packingFilter === 'checked') return x.checked;
+          if (state.packingFilter === 'unchecked') return !x.checked;
+          return true;
+        });
+
+        if (items.length === 0) return '';
+
+        return `
+          <div class="bg-white rounded-2xl border border-mist shadow-sm p-5 space-y-3">
+            <h3 class="font-bold text-sm text-beppu border-b border-mist pb-2">${cat}</h3>
+            <div class="space-y-2.5">
+              ${items.map(item => `
+                <label class="flex items-start gap-2.5 cursor-pointer text-xs sm:text-sm ${item.checked ? 'line-through text-gray-400' : item.warn ? 'text-onsen font-semibold' : 'text-ink'}">
+                  <input type="checkbox" ${item.checked ? 'checked' : ''} onchange="togglePackItem('${item.id}')" class="mt-0.5 w-4 h-4 accent-beppu rounded shrink-0" />
+                  <span>${item.name}</span>
+                </label>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('') || `<div class="col-span-full text-center py-8 text-sm text-gray-500 bg-white rounded-2xl border border-mist">此篩選條件下沒有項目。</div>`;
+    }
+
+    // =========================================================================
+    // 11.5 HOSHIKAN GOLDEN SCHEDULE SWITCHER
+    // =========================================================================
+    const HOSHIKAN_SCHEDULES = {
+      day1: {
+        title: 'Day 1 (1/8 週五)：尾牙晚宴＋初探夜景湯',
+        steps: [
+          { time: '16:00–17:30', name: 'Check-in ＆ 星館探索', desc: '確認房卡能否使用「宙湯」，至 1F 水盤露台拍黃昏別府灣，回房換裝準備晚宴。' },
+          { time: '18:00–20:30', name: '🎉 竣為國際 2026 尾牙晚宴', desc: '享受美食、節目與摸彩！' },
+          { time: '21:00–21:45', name: '✨ 雙秀無縫卡位', desc: '晚宴結束即衝 21:15 光雕投影秀（PRONTO 前廣場）→ 緊接著看 21:30 Aqua Garden 噴水秀。' },
+          { time: '22:00–23:30', name: '♨️ 首刷夜間「棚湯」', desc: '俯瞰別府市區百萬夜景消除搭機疲勞（開至 24:00），泡完可至對面 7-11 買冰牛奶！' }
+        ]
+      },
+      day2a: {
+        title: 'Day 2 (1/9 週六) 選擇 A：留在杉乃井飯店自由活動（設施全制霸！）',
+        steps: [
+          { time: '06:15–08:15', name: '🌅 必體驗「晨湯」＋ 13F 早餐', desc: '早起泡棚湯（或海側房型衝宙湯）賞日出別府灣，接著至星館 13F「和 Dining 星」吃早餐；上午隨團赴九州自然動物園。' },
+          { time: '13:30–14:30', name: '慢活午茶＆逛伴手禮店', desc: '星館 1F 水盤露台打卡、逛「別風ゆのや」買大分伴手禮，或去 Gold\'s Gym 運動／回房午休。' },
+          { time: '14:30–16:00', name: '玩水或娛樂二選一', desc: '換泳衣衝 Aqua Garden 玩溫泉泥敷臉與漂浮浴，或約同事去 SUGINOI BOWL & PARK 打保齡球／唱卡拉 OK。' },
+          { time: '16:15–17:15', name: '🌇 黃昏魔幻時刻泡湯', desc: '泡棚湯（或 15:00 開門的宙湯），欣賞別府灣從夕陽轉藍調夜景的絕美瞬間。' },
+          { time: '17:30–19:05', name: '🍽️ 提早享用飯店自助晚餐', desc: '週六提早入場避開排隊尖峰，大啖現握壽司、生魚片與稻草燒！' },
+          { time: '19:15–20:15', name: '✨ 兩大夜間主秀連發', desc: '19:15 光雕投影秀（12 分）→ 直接移動看 19:30 或 20:00 Aqua Garden 噴水秀（10 分）。' },
+          { time: '20:30–23:30', name: '放鬆夜生活＆睡前湯', desc: 'PRONTO 酒吧小酌或電玩區夾娃娃，睡前再泡一次暖呼呼夜間棚湯。' }
+        ]
+      },
+      day2b: {
+        title: 'Day 2 (1/9 週六) 選擇 B：隨團前往湯布院逛街（傍晚回飯店精準攻略）',
+        steps: [
+          { time: '06:15–08:15', name: '🌅 晨湯＋星館 13F 早餐', desc: '上午隨團前往九州自然動物園，下午搭車赴湯布院散步吃甜點。' },
+          { time: '17:30–18:00', name: '返抵星館暖身放戰利品', desc: '從湯布院返回星館稍作整頓。' },
+          { time: '18:00–19:45', name: '🍽️ 飯店自助晚餐', desc: '飽餐一頓補回湯布院步行體力。' },
+          { time: '20:00–20:30', name: '✨ 黃金 30 分鐘連看兩秀', desc: '先看 20:00 Aqua Garden 噴水秀 → 結束立刻步行至廣場看 20:15 光雕投影秀，零空檔！' },
+          { time: '20:45–21:45', name: '🎁 最後採買伴手禮', desc: '趁 22:00 打烊前逛「別風ゆのや」買齊杉乃井限定點心與柚子胡椒。' },
+          { time: '22:00–23:30', name: '♨️ 深度紓壓泡棚湯', desc: '體驗 Löyly 蒸氣桑拿與音之湯，徹底舒緩雙腿疲勞。' }
+        ]
+      },
+      day3: {
+        title: 'Day 3 (1/10 週日)：告別別府灣最後晨湯',
+        steps: [
+          { time: '06:00–06:50', name: '🌅 把握最後晨湯', desc: '趁退房前最後一次泡棚湯或宙湯，把別府灣晨景收進回憶！' },
+          { time: '07:00–08:15', name: '🍽️ 早餐＆退房集合', desc: '於星館 13F 享用早餐並整理行李退房，準備搭車前往「別府空中纜車」。' }
+        ]
+      }
+    };
+
+    function setHoshikanDay(dayKey) {
+      if (!HOSHIKAN_SCHEDULES[dayKey]) dayKey = 'day1';
+      state.hoshikanDay = dayKey;
+      saveState();
+
+      document.querySelectorAll('.hday-btn').forEach(btn => {
+        const active = btn.dataset.hday === dayKey;
+        btn.className = `hday-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${
+          active ? 'bg-beppu text-white border-beppu shadow-sm' : 'bg-washi text-gray-600 border-mist hover:border-beppu'
+        }`;
+      });
+
+      const data = HOSHIKAN_SCHEDULES[dayKey];
+      document.getElementById('hoshikan-schedule-content').innerHTML = `
+        <div class="text-sm font-bold text-onsen mb-2">${data.title}</div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+          ${data.steps.map(s => `
+            <div class="p-3.5 rounded-xl bg-washi border border-mist flex items-start gap-3">
+              <span class="px-2 py-1 rounded-lg bg-beppu/10 text-beppu text-[11px] font-bold shrink-0 whitespace-nowrap">${s.time}</span>
+              <div class="space-y-0.5">
+                <div class="text-xs sm:text-sm font-bold text-ink">${s.name}</div>
+                <p class="text-xs text-gray-600 leading-relaxed">${s.desc}</p>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 12. INITIALIZE APP
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderFlightUI();
+      renderItinerary();
+      setHoshikanDay(state.hoshikanDay || 'day1');
+      renderAttractions();
+      setRouteView(state.routeView);
+      setDay2Choice(state.day2Choice);
+      syncDay4Selects();
+      renderDay4Dashboard();
+      renderDay5Countdown();
+      renderFood();
+      renderSouvenirs();
+      renderShoppingList();
+      setOutfitScenario(state.outfitScenario);
+      renderPacking();
+      switchTab(state.activeTab);
+    });
+  </script>
+</body>
+</html>
