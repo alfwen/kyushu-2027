@@ -1,0 +1,1995 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>別府空中纜車 3D 互動導覽地圖｜竣為國際 2026 九州海外尾牙 Day 3</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet 1.9.4 CSS (for optional 2D real-map comparison mode) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            washi: '#FAF8F5',
+            beppu: '#1B4D7A',
+            beppuDark: '#0F2740',
+            onsen: '#C85A32',
+            frost: '#38BDF8',
+            alpine: '#059669',
+            gold: '#F59E0B',
+            ink: '#1E242B',
+            mist: '#E8E3DC'
+          },
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans TC"', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      background-color: #0B192C;
+      color: #1E242B;
+      font-family: "Inter", "Noto Sans TC", sans-serif;
+      overflow: hidden;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .thin-scroll::-webkit-scrollbar { width: 6px; }
+    .thin-scroll::-webkit-scrollbar-track { background: transparent; }
+    .thin-scroll::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+
+    .glass-dark {
+      background: rgba(11, 25, 44, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .glass-light {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    /* 3D Projected Landmark Labels */
+    .poi-3d-pin {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      pointer-events: auto;
+      cursor: pointer;
+      transition: transform 0.16s ease, opacity 0.18s ease;
+      user-select: none;
+      z-index: 20;
+    }
+    .poi-3d-pin:hover {
+      transform: translate(-50%, -108%) scale(1.06);
+      z-index: 50;
+    }
+    .poi-3d-pin.is-selected {
+      transform: translate(-50%, -112%) scale(1.1);
+      z-index: 60;
+    }
+    .poi-3d-pill {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #FFFFFF;
+      white-space: nowrap;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+    .poi-3d-stem {
+      width: 2px;
+      height: 10px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+    }
+    .poi-3d-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      margin: -2px auto 0;
+      background: #FFFFFF;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.95);
+    }
+
+    /* Custom Range Slider for Gondola Ride Progress */
+    input[type="range"].ride-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.25);
+      outline: none;
+    }
+    input[type="range"].ride-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #F59E0B;
+      border: 2.5px solid #FFFFFF;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Custom Leaflet Markers */
+    .custom-pin-icon { background: transparent; border: none; }
+    .pin-2d {
+      width: 30px; height: 30px; border-radius: 9999px;
+      border: 2.5px solid #FFFFFF; color: #FFFFFF;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 800;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.35);
+    }
+    .leaflet-tooltip.ropeway-tooltip {
+      background: rgba(15, 39, 64, 0.94); color: #FFFFFF;
+      border: none; border-radius: 8px; padding: 4px 10px;
+      font-size: 12px; font-weight: 600;
+    }
+    .leaflet-tooltip.ropeway-tooltip::before { display: none; }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .pop-animate { animation: popIn 0.22s ease-out forwards; }
+  </style>
+</head>
+<body class="flex flex-col h-screen w-screen overflow-hidden">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[3000] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== HEADER BAR ==================== -->
+  <header class="shrink-0 bg-gradient-to-r from-[#0B192C] via-beppuDark to-beppu text-white px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2 z-30 border-b border-white/10 shadow-lg">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <div class="w-9 h-9 rounded-xl bg-sky-400/20 border border-sky-300/40 flex items-center justify-center text-lg shadow-sm shrink-0">
+        🚡
+      </div>
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <h1 class="text-sm sm:text-base font-bold truncate leading-tight">
+            別府空中纜車 3D 互動導覽地圖
+          </h1>
+          <span class="hidden xl:inline-flex items-center px-2 py-0.5 rounded-full bg-sky-400/20 text-sky-200 border border-sky-300/30 text-[11px] font-semibold shrink-0">
+            Day 3｜2027/01/10 (日) 上午・標高 503m ➔ 1,375m
+          </span>
+        </div>
+        <p class="text-[11px] text-sky-100/85 truncate mt-0.5">
+          別府高原站候車必逛 × 10 分鐘車廂左右窗景 × 鶴見岳 360° 跨海遠眺 3D 實境解析
+        </p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+      <a href="./index.html" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-semibold transition flex items-center gap-1 whitespace-nowrap" title="返回九州旅遊指南">
+        <span>📖</span>
+        <span class="hidden sm:inline">旅遊指南</span>
+      </a>
+      <div class="relative">
+        <button id="btn-nav-menu" onclick="document.getElementById('nav-dropdown-menu').classList.toggle('hidden')" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-semibold transition flex items-center gap-1 whitespace-nowrap">
+          <span>🗺️</span>
+          <span class="hidden sm:inline">其他地圖</span>
+          <span class="text-[10px] opacity-75">▾</span>
+        </button>
+        <div id="nav-dropdown-menu" class="hidden absolute right-0 mt-2 w-52 bg-white text-ink rounded-2xl shadow-2xl border border-mist p-1.5 z-[1500] space-y-0.5">
+          <a href="./map.html" class="flex items-center gap-2 px-2.5 py-2 rounded-xl hover:bg-amber-50 text-xs font-bold transition"><span>🗺️</span> 九州 5 日互動地圖</a>
+          <a href="./yufuin.html" class="flex items-center gap-2 px-2.5 py-2 rounded-xl hover:bg-emerald-50 text-xs font-bold transition"><span>🌿</span> 湯布院不迷路街圖</a>
+          <a href="./tosu.html" class="flex items-center gap-2 px-2.5 py-2 rounded-xl hover:bg-purple-50 text-xs font-bold transition"><span>🛍️</span> 鳥栖 Outlet 購物攻略</a>
+          <a href="./airport.html" class="flex items-center gap-2 px-2.5 py-2 rounded-xl hover:bg-rose-50 text-xs font-bold transition"><span>✈️</span> 福岡機場離境導覽</a>
+        </div>
+      </div>
+      <button id="btn-season-toggle" onclick="toggleSeason()" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-beppuDark text-xs font-bold transition flex items-center gap-1 shadow-sm" title="切換 1 月冬季霧凇雪景 / 四季翠綠地形">
+        <span id="season-icon">❄️</span>
+        <span id="season-label" class="hidden sm:inline">1月霧凇</span>
+      </button>
+      <button onclick="openWinterTipsModal()" class="px-2.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-beppuDark text-xs font-bold transition flex items-center gap-1 shadow-sm" title="查看搶窗攻略與冬季保暖提醒">
+        <span>💡</span>
+        <span class="hidden sm:inline">搶窗攻略</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <div class="flex-1 flex relative overflow-hidden">
+
+    <!-- ==================== LEFT SIDEBAR (395px Desktop) ==================== -->
+    <aside id="sidebar-panel" class="w-full lg:w-[395px] shrink-0 bg-washi border-r border-mist flex flex-col h-full z-20">
+
+      <!-- 4 Interactive 3D Experience Stage Switcher -->
+      <div class="shrink-0 bg-white border-b border-mist px-3.5 py-3 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold text-beppu uppercase tracking-wider">🎥 切換 3D 導覽體驗視角</span>
+          <span class="text-[11px] font-semibold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-full border border-sky-200">
+            冬季 09:00–17:00
+          </span>
+        </div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button onclick="setViewStage('overview')" data-stage="overview" class="stage-btn px-2.5 py-2 rounded-xl border text-left transition">
+            <div class="text-xs font-bold">🌐 全景 3D 地形</div>
+            <div class="text-[10px] opacity-80 mt-0.5">山海地理位置一目瞭然</div>
+          </button>
+          <button onclick="setViewStage('waiting')" data-stage="waiting" class="stage-btn px-2.5 py-2 rounded-xl border text-left transition">
+            <div class="text-xs font-bold">⏳ 候車廣場視角</div>
+            <div class="text-[10px] opacity-80 mt-0.5">503m 等車必逛與遠眺</div>
+          </button>
+          <button onclick="setViewStage('ride')" data-stage="ride" class="stage-btn px-2.5 py-2 rounded-xl border text-left transition">
+            <div class="text-xs font-bold">🚡 搭纜車即時視角</div>
+            <div class="text-[10px] opacity-80 mt-0.5">10分鐘左右窗景模擬</div>
+          </button>
+          <button onclick="setViewStage('summit')" data-stage="summit" class="stage-btn px-2.5 py-2 rounded-xl border text-left transition">
+            <div class="text-xs font-bold">⛰️ 山頂 360° 展望</div>
+            <div class="text-[10px] opacity-80 mt-0.5">1,375m 跨海與七福神</div>
+          </button>
+        </div>
+
+        <!-- Stage Context Quick Banner -->
+        <div id="stage-context-banner" class="rounded-xl p-2.5 text-[11px] leading-relaxed border">
+          <!-- Updated dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="shrink-0 bg-white border-b border-mist px-3 py-2">
+        <div id="poi-filters" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Scrollable Visible Landmarks List -->
+      <div id="poi-list" class="flex-1 overflow-y-auto thin-scroll p-3 space-y-2 pb-20 lg:pb-6">
+        <!-- Rendered by JS -->
+      </div>
+    </aside>
+
+    <!-- ==================== RIGHT 3D / 2D MAP VIEWPORT ==================== -->
+    <main id="viewport-panel" class="flex-1 relative h-full w-full bg-[#0B192C] hidden lg:block overflow-hidden">
+
+      <!-- Top Bar Overlay: 3D vs 2D Toggle + Compass HUD -->
+      <div class="absolute top-3 left-3 right-3 z-[400] flex flex-wrap items-start justify-between gap-2 pointer-events-none">
+        <!-- 3D / 2D Mode Toggle -->
+        <div class="pointer-events-auto glass-dark border border-white/15 shadow-xl rounded-2xl p-1 flex items-center gap-1">
+          <button id="btn-canvas-3d" onclick="setCanvasMode('3d')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+            <span>🏔️</span> 3D 立體實境地形
+          </button>
+          <button id="btn-canvas-2d" onclick="setCanvasMode('2d')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+            <span>🗺️</span> 2D 衛星／地理院對照
+          </button>
+        </div>
+
+        <!-- Right HUD: Live Compass + Altitude/Temp Telemetry (3D Mode) -->
+        <div id="hud-3d-telemetry" class="pointer-events-auto flex items-center gap-2">
+          <!-- Live Telemetry Box -->
+          <div class="glass-dark border border-white/15 rounded-2xl px-3 py-1.5 text-white shadow-xl flex items-center gap-3 text-[11px]">
+            <div>
+              <div class="text-sky-300 text-[10px] font-semibold">纜車即時海拔</div>
+              <div id="hud-altitude" class="font-extrabold text-sm leading-tight">503 m</div>
+            </div>
+            <div class="w-px h-7 bg-white/15"></div>
+            <div>
+              <div class="text-sky-300 text-[10px] font-semibold">1 月預估氣溫</div>
+              <div id="hud-temp" class="font-extrabold text-sm leading-tight text-amber-300">+4.0°C</div>
+            </div>
+            <div class="hidden sm:block w-px h-7 bg-white/15"></div>
+            <div class="hidden sm:block">
+              <div class="text-sky-300 text-[10px] font-semibold">當前視野方向</div>
+              <div id="hud-facing" class="font-bold text-xs leading-tight text-emerald-300">全景鳥瞰</div>
+            </div>
+          </div>
+
+          <!-- Dynamic Compass Rose -->
+          <div class="glass-dark border border-white/15 rounded-full w-11 h-11 flex items-center justify-center shadow-xl relative" title="3D 視角動態指北針（點擊重置北向）" style="cursor:pointer;" onclick="resetOverviewCamera()">
+            <div id="compass-needle" class="w-full h-full flex items-center justify-center transition-transform duration-75">
+              <svg viewBox="0 0 40 40" class="w-9 h-9">
+                <circle cx="20" cy="20" r="18" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1" />
+                <polygon points="20,4 23.5,20 16.5,20" fill="#EF4444" />
+                <polygon points="20,36 23.5,20 16.5,20" fill="#94A3B8" />
+                <text x="20" y="13" text-anchor="middle" fill="#FFFFFF" font-size="7" font-weight="800">N</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2D Basemap Bar (Hidden in 3D mode) -->
+        <div id="hud-2d-controls" class="hidden pointer-events-auto glass-light border border-slate-200 shadow-xl rounded-2xl p-1 flex items-center gap-1">
+          <button onclick="switch2DBasemap('google_hybrid')" data-bm="google_hybrid" class="bm2d-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition">🛰️ Google 衛星</button>
+          <button onclick="switch2DBasemap('google_road')" data-bm="google_road" class="bm2d-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition">🗺️ Google 地圖</button>
+          <button onclick="switch2DBasemap('gsi_std')" data-bm="gsi_std" class="bm2d-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition">🇯🇵 國土地理院</button>
+        </div>
+      </div>
+
+      <!-- ==================== 3D WEBGL CANVAS CONTAINER ==================== -->
+      <div id="view-3d" class="relative w-full h-full">
+        <canvas id="three-canvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+        <!-- Projected 3D Landmark Labels Layer -->
+        <div id="poi-3d-overlay" class="absolute inset-0 pointer-events-none overflow-hidden z-20"></div>
+
+        <!-- Bottom-Left Interactive 3D Ride Simulator Dock -->
+        <div id="ride-dock" class="absolute bottom-16 lg:bottom-4 left-3 right-3 lg:right-auto lg:w-[460px] z-[350] glass-dark border border-white/15 rounded-2xl p-3 text-white shadow-2xl space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <button id="btn-ride-play" onclick="toggleRidePlay()" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-beppuDark text-xs font-extrabold transition flex items-center gap-1 shadow-sm">
+                <span id="ride-play-icon">▶</span>
+                <span id="ride-play-text">模擬 10 分鐘搭纜車</span>
+              </button>
+              <span id="ride-minute-badge" class="text-xs font-bold text-sky-200">0.0 分｜別府高原站</span>
+            </div>
+            <button onclick="resetOverviewCamera()" class="text-[11px] text-sky-200 hover:text-white underline shrink-0">重置視角</button>
+          </div>
+
+          <!-- Progress Slider (0 = 503m Kogen Stn, 1 = 1300m Sanjo Stn) -->
+          <div class="space-y-1">
+            <input id="ride-slider" type="range" min="0" max="1000" value="0" oninput="onRideSliderInput(this.value)" class="w-full ride-slider" />
+            <div class="flex justify-between text-[10px] text-sky-200/80 font-medium">
+              <span>503m 別府高原站</span>
+              <span>~850m 支柱＆半山</span>
+              <span>~1,050m 霧凇區</span>
+              <span>1,300m 鶴見山上站</span>
+            </div>
+          </div>
+
+          <!-- Cabin Window Direction Switcher (Only highlighted in Ride Mode, works anytime!) -->
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5">
+            <span class="text-[10px] text-sky-300 font-bold shrink-0">車廂看窗：</span>
+            <button onclick="setCabinWindow('right')" data-win="right" class="win-btn shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-bold border transition">🌊 右窗海側(別府灣/星館)</button>
+            <button onclick="setCabinWindow('left')" data-win="left" class="win-btn shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-bold border transition">⛰️ 左窗山側(由布岳/高原)</button>
+            <button onclick="setCabinWindow('front')" data-win="front" class="win-btn shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-bold border transition">❄️ 前窗直攻山頂</button>
+            <button onclick="setCabinWindow('rear')" data-win="rear" class="win-btn shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-bold border transition">🏞️ 後窗俯瞰高原站</button>
+          </div>
+
+          <!-- Live Window Commentary Line -->
+          <div id="ride-live-commentary" class="text-[11px] text-amber-100 bg-white/10 rounded-xl px-2.5 py-1.5 leading-snug border border-white/10">
+            <!-- Updated dynamically by altitude & window side -->
+          </div>
+        </div>
+
+        <!-- Subtle Touch / Mouse Control Hint (Desktop Top-Center-Bottom) -->
+        <div class="hidden xl:flex absolute bottom-4 right-4 z-[300] glass-dark border border-white/15 rounded-xl px-3 py-1.5 text-[11px] text-sky-100/80 items-center gap-2 pointer-events-none">
+          <span>🖱️ 左鍵拖曳旋轉 360°</span>
+          <span class="opacity-40">|</span>
+          <span>滾輪縮放</span>
+          <span class="opacity-40">|</span>
+          <span>點擊漂浮地標看詳解</span>
+        </div>
+      </div>
+
+      <!-- ==================== 2D LEAFLET COMPARISON VIEW ==================== -->
+      <div id="view-2d" class="hidden relative w-full h-full">
+        <div id="map-2d" class="w-full h-full z-10"></div>
+      </div>
+
+      <!-- ==================== FLOATING LANDMARK DETAIL CARD ==================== -->
+      <div id="detail-card" class="hidden absolute top-16 lg:top-auto lg:bottom-4 right-3 left-3 lg:left-auto lg:right-4 lg:w-[390px] max-h-[70vh] z-[500] bg-white rounded-2xl shadow-2xl border border-mist overflow-hidden flex flex-col pop-animate">
+        <div id="detail-header" class="px-4 py-3.5 text-white shrink-0">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span id="detail-cat-badge" class="px-2 py-0.5 rounded-lg bg-white/20 text-[11px] font-bold"></span>
+              <span id="detail-bearing-badge" class="px-2 py-0.5 rounded-lg bg-black/25 text-[11px] font-semibold"></span>
+            </div>
+            <button onclick="closeDetailCard()" class="w-7 h-7 rounded-full bg-black/30 hover:bg-black/55 text-white flex items-center justify-center text-sm transition">✕</button>
+          </div>
+          <h3 id="detail-title" class="text-base sm:text-lg font-bold leading-snug"></h3>
+          <p id="detail-sub" class="text-xs text-white/85 mt-0.5"></p>
+        </div>
+
+        <div class="p-4 overflow-y-auto thin-scroll space-y-3 text-xs sm:text-[13px]">
+          <!-- Quick Altitude / Distance / Best Time Chips -->
+          <div class="flex flex-wrap gap-1.5 text-[11px]">
+            <span id="detail-alt" class="px-2.5 py-1 rounded-lg bg-washi border border-mist font-bold text-beppu"></span>
+            <span id="detail-dist" class="px-2.5 py-1 rounded-lg bg-blue-50 font-semibold text-beppu"></span>
+            <span id="detail-when" class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 font-bold text-amber-900"></span>
+          </div>
+
+          <p id="detail-desc" class="text-gray-700 leading-relaxed"></p>
+
+          <!-- Visibility Guide Box (Waiting vs Riding vs Summit) -->
+          <div class="p-3 rounded-xl bg-sky-50 border border-sky-200 space-y-1 text-xs">
+            <div class="font-bold text-beppu flex items-center gap-1"><span>👀</span> 最佳觀賞時機與站位建議</div>
+            <div id="detail-visibility" class="text-slate-700 leading-relaxed"></div>
+          </div>
+
+          <!-- Highlights -->
+          <div class="space-y-1">
+            <div class="text-[11px] font-bold text-gray-500 uppercase tracking-wider">✨ 看點與拍照重點</div>
+            <div id="detail-highlights" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <!-- Winter Tip -->
+          <div class="p-2.5 rounded-xl bg-washi border border-mist text-xs text-gray-700 leading-relaxed">
+            <span class="font-bold text-onsen">❄️ 1 月冬季貼士：</span>
+            <span id="detail-tip"></span>
+          </div>
+        </div>
+
+        <div class="shrink-0 p-3 bg-washi border-t border-mist flex items-center justify-between gap-2">
+          <button onclick="focusSelectedIn3D()" class="px-3 py-1.5 rounded-lg bg-beppu hover:bg-beppuDark text-white text-xs font-bold transition flex items-center gap-1">
+            🎯 3D 鏡頭聚焦
+          </button>
+          <a id="detail-gmap-link" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-white hover:bg-gray-100 border border-mist text-beppu text-xs font-bold transition flex items-center gap-1">
+            🧭 Google 地圖位置
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== MOBILE BOTTOM SWITCHER ==================== -->
+    <div class="lg:hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-[700] bg-[#0B192C]/92 backdrop-blur-md text-white p-1 rounded-full shadow-xl border border-white/15 flex items-center gap-1">
+      <button id="mob-btn-list" onclick="setMobileView('list')" class="px-3.5 py-1.5 rounded-full text-xs font-bold transition text-slate-200">
+        📋 景點與視角
+      </button>
+      <button id="mob-btn-3d" onclick="setMobileView('3d')" class="px-3.5 py-1.5 rounded-full text-xs font-bold transition bg-white text-beppuDark">
+        🏔️ 3D 實境圖
+      </button>
+      <button id="mob-btn-2d" onclick="setMobileView('2d')" class="px-3.5 py-1.5 rounded-full text-xs font-bold transition text-slate-200">
+        🗺️ 2D 衛星圖
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== WINTER & WINDOW SEAT TIPS MODAL ==================== -->
+  <div id="winter-modal" class="hidden fixed inset-0 z-[2000] bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5" onclick="if(event.target === this) closeWinterTipsModal()">
+    <div class="bg-white rounded-2xl shadow-2xl border border-mist w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden pop-animate">
+      <div class="shrink-0 bg-gradient-to-r from-beppuDark to-beppu text-white px-5 py-4 flex items-start justify-between gap-3">
+        <div>
+          <span class="inline-flex px-2.5 py-0.5 rounded-full bg-sky-400/20 border border-sky-300/35 text-sky-200 text-[11px] font-bold">
+            Day 3｜2027/01/10 (週日) 上午團體攻略
+          </span>
+          <h2 class="text-base sm:text-lg font-bold mt-1">別府空中纜車：候車必逛 × 搭車搶窗 × 冬季防寒全攻略</h2>
+        </div>
+        <button onclick="closeWinterTipsModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-sm font-bold shrink-0">✕</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto thin-scroll p-5 space-y-4 text-xs sm:text-sm">
+        <div class="p-4 rounded-xl bg-blue-50 border border-beppu/20 space-y-1.5">
+          <div class="font-bold text-beppu">🚡 搭車 10 分鐘「搶站窗位」黃金秘訣（去程 vs 回程！）</div>
+          <p class="text-gray-700 leading-relaxed">
+            別府纜車為 101 人座大型車廂（由布號／鶴見號），纜索由南南東（503m）直攀北北西（1,300m）：
+          </p>
+          <ul class="list-disc list-inside space-y-1 text-gray-700">
+            <li><strong>上山搶「右側窗（海側）」或「後方窗」：</strong>一升空就飽覽別府灣、別府溫泉湯煙、甚至找到我們剛退房的<strong>杉乃井飯店【星館】</strong>與高崎山！</li>
+            <li><strong>下山換搶「右側窗（西側山景）」：</strong>下山時方向反轉，右側（原本的左側山景）面向雄偉雙峰<strong>由布岳</strong>、<strong>城島高原</strong>與<strong>志高湖</strong>，上下山各看一邊最完美！</li>
+          </ul>
+        </div>
+
+        <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 space-y-1.5">
+          <div class="font-bold text-amber-900">⏳ 等車 15–20 分鐘不無聊！別府高原站周邊必看</div>
+          <ul class="list-disc list-inside space-y-1 text-gray-700">
+            <li><strong>九州燒酒館（停車場正對面）：</strong>集結九州 500+ 款麥/芋/米燒酒、梅酒與大分在地伴手禮，是等車與下山集合前最暖和好逛的室內去處！</li>
+            <li><strong>四季之里自然公園＆觀景平台：</strong>車站旁即可平視仰望 1,816m 長纜索與紅藍雙車廂交會，並遠眺高崎山與別府灣。</li>
+            <li><strong>站內即時直播螢幕：</strong>排隊大廳螢幕即時顯示山頂氣溫與霧凇能見度，上車前先確認是否需要把毛帽手套全戴上！</li>
+          </ul>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div class="p-3.5 rounded-xl bg-sky-50 border border-sky-200 space-y-1">
+            <div class="font-bold text-sky-900">❄️ 山頂 1,300m–1,375m 零下警示</div>
+            <p class="text-gray-700 leading-relaxed">每上升 100m 降溫約 0.6°C，加上山頂強風體感常達 <strong>-5°C～0°C</strong>！務必穿防風羽絨、戴毛帽、手套、圍巾並穿防滑鞋，結霜木棧道請慢行。</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200 space-y-1">
+            <div class="font-bold text-rose-900">⏱️ 團體停留 1.5 小時黃金配速</div>
+            <p class="text-gray-700 leading-relaxed">上山 10 分 → 山上站拍零下溫度計＆一之宮鳥居 (10分) → 別府灣＆由布岳展望所＋七福神精華 (25–35分) → 下山 10 分 → 逛九州燒酒館 15 分準時上車赴鳥栖 Outlet！</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="shrink-0 bg-washi border-t border-mist px-5 py-3 flex items-center justify-between gap-2 text-xs">
+        <span class="text-gray-600">📌 實際運行受當日風速與濃霧影響，請依現場公告為準</span>
+        <button onclick="closeWinterTipsModal()" class="px-4 py-1.5 rounded-xl bg-beppu hover:bg-beppuDark text-white font-bold transition">了解，探索 3D 地圖！</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Three.js r128 UMD & Leaflet 1.9.4 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" crossorigin=""></script>
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+  <script>
+    // =========================================================================
+    // 1. GEOGRAPHIC COORDINATE SYSTEM & REAL-WORLD LANDMARK DATABASE
+    //    Origin (0, 0) in 3D space = Center of Mt. Tsurumi / Beppu Kogen region
+    //    Ref Center: lat 33.2765, lng 131.4375
+    //    Scale: X = East (+) / West (-), Z = South (+) / North (-)
+    //           1 unit ≈ 150 meters horizontally (compressed gently for far landmarks)
+    //           Y = Altitude (exaggerated slightly so elevation drama is clear!)
+    // =========================================================================
+    const ORIGIN_LAT = 33.2765;
+    const ORIGIN_LNG = 131.4375;
+
+    // Convert real lat/lng & meters altitude to 3D scene coords
+    // Near landmarks (<10km) use accurate proportional scale; distant landmarks (Kunisaki/Kuju/Shikoku)
+    // sit gracefully on the scenic 3D horizon at their EXACT true compass bearing!
+    function geoTo3D(lat, lng, altMeters, clampRadius = null) {
+      const kmNorth = (lat - ORIGIN_LAT) * 111.0;
+      const kmEast  = (lng - ORIGIN_LNG) * 92.8; // cos(33.27°) * 111
+      let dist = Math.hypot(kmEast, kmNorth);
+      let sx = kmEast * 4.2;   // 1 km = 4.2 units
+      let sz = -kmNorth * 4.2; // North is -Z
+      if (clampRadius && dist * 4.2 > clampRadius) {
+        const ratio = clampRadius / (dist * 4.2);
+        sx *= ratio;
+        sz *= ratio;
+      }
+      const sy = (altMeters / 1000) * 9.5; // 1,000m = 9.5 units
+      return { x: sx, y: sy, z: sz };
+    }
+
+    const STAGE_META = {
+      overview: {
+        label: '🌐 全景 3D 地形鳥瞰',
+        color: '#1B4D7A',
+        banner: '<strong>🧭 空間概念秒懂：</strong>別府纜車由<strong>南南東（503m）</strong>直攀<strong>北北西（1,300m）</strong>！東側（右）是別府市區、杉乃井星館與別府灣；西側（左）是雙峰由布岳、城島高原與志高湖。'
+      },
+      waiting: {
+        label: '⏳ 候車廣場視角（別府高原站 503m）',
+        color: '#D97706',
+        banner: '<strong>⏳ 等車 15–20 分鐘看這裡：</strong>站前對面就是超好逛的<strong>九州燒酒館</strong>，旁邊有<strong>四季之里公園</strong>；抬頭可看 1,816m 纜索與車廂交會，向東南遠眺高崎山與別府灣海面！'
+      },
+      ride: {
+        label: '🚡 搭乘纜車 10 分鐘即時視角',
+        color: '#C85A32',
+        banner: '<strong>🚡 拖動下方拉桿或按播放！</strong>上山建議搶<strong>右側海景窗</strong>（俯瞰別府灣＆杉乃井星館）；過 1,000m 雙側窗外瞬間進入冬季<strong>銀白霧凇隧道</strong>，下山再換看西側由布岳！'
+      },
+      summit: {
+        label: '⛰️ 鶴見岳山頂 360° 展望（1,300–1,375m）',
+        color: '#059669',
+        banner: '<strong>⛰️ 山頂 360° 無死角大景：</strong>先拍<strong>零下溫度計＆一之宮鳥居</strong>，東看別府灣、高崎山、國東半島與四國，西看<strong>由布岳＋九重連山</strong>，再順走七福神巡禮步道！'
+      }
+    };
+
+    const CAT_CONFIG = {
+      all:     { label: '全部地標 (16)', color: '#1B4D7A' },
+      waiting: { label: '⏳ 候車＆站區', color: '#D97706' },
+      ride_e:  { label: '🌊 搭車海側(右)', color: '#0284C7' },
+      ride_w:  { label: '⛰️ 搭車山側(左)', color: '#059669' },
+      summit:  { label: '⛩️ 山頂必訪', color: '#C85A32' },
+      horizon: { label: '🔭 跨海遠眺', color: '#7C3AED' }
+    };
+
+    const POIS = [
+      // --- WAITING & BASE STATION (503m) ---
+      {
+        id: 'kogen_stn', cat: 'waiting', icon: '🚉',
+        name: '別府高原站（纜車山麓起點）', sub: 'Beppu Kogen Station｜出發與候車核心',
+        lat: 33.2678, lng: 131.4414, alt: 503, distText: '起點 0 km', bearing: '南南東山麓',
+        when: '候車＆乘車起點',
+        desc: '別府空中纜車起點站，海拔 503 公尺。搭乘九州最大 101 人座「由布號／鶴見號」往復式大型車廂，僅需 10 分鐘即可垂直攀升近 800 公尺直達雲端！',
+        visibility: '排隊大廳內有「山頂即時攝影機與溫度看板」，候車時往北仰望可看到全長 1,816m 的巨型鋼索與紅藍雙車廂交會，往東南則可看見高崎山與一抹別府灣海線。',
+        highlights: ['101人座由布號／鶴見號', '大廳山頂即時影像看板', '出發前室內溫暖公廁'],
+        tip: '每 20 分鐘發車（假日尖峰可能加開至 15 分鐘），進閘口前建議先穿好羽絨、手套與毛帽，上山出站立刻是零下冷風！',
+        stageShow: ['overview', 'waiting', 'ride']
+      },
+      {
+        id: 'shochukan', cat: 'waiting', icon: '🍶',
+        name: '九州燒酒館（候車必逛伴手禮）', sub: 'Kyushu Shochukan｜大停車場正對面',
+        lat: 33.2669, lng: 131.4426, alt: 498, distText: '車站步行 1 分', bearing: '高原站東南側',
+        when: '候車／下山必逛',
+        desc: '緊鄰遊覽車大停車場與別府高原站的室內人氣賣店！網羅大分、鹿兒島、宮崎、沖繩等地超過 500 款麥燒酒、芋燒酒、梅酒、地酒與九州限定下酒零食。',
+        visibility: '就在等遊覽車或等待纜車發車的 10–15 分鐘空檔就能輕鬆逛完！館內暖氣充足，冬天候車怕冷直接進來吹暖氣逛酒櫃最聰明。',
+        highlights: ['500+ 款九州各地名酒', '大分在地柚子酒＆梅酒', '室內暖氣躲寒風首選'],
+        tip: '購買玻璃瓶裝酒類記得放託運行李並請店員加強防撞包裝（隨身不可帶超過 100ml 液體登機）。',
+        stageShow: ['overview', 'waiting']
+      },
+      {
+        id: 'shiki_park', cat: 'waiting', icon: '🌲',
+        name: '鶴見岳自然公園「四季之里」', sub: 'Shiki no Sato｜高原站旁散策公園',
+        lat: 33.2692, lng: 131.4402, alt: 515, distText: '車站旁 100m', bearing: '高原站北側',
+        when: '候車散步拍照',
+        desc: '圍繞在別府高原站周邊的高原自然公園，種植超過兩千株櫻花與四季花木（冬季偶見稀有的十月櫻殘花與清冷松林），能近距離拍攝纜車剛離站升空的動態美照！',
+        visibility: '候車空檔走出車站旁平台，可拍「巨型車廂從頭頂滑過＋後方鶴見岳白頭山壁」的震撼構圖。',
+        highlights: ['仰拍纜車起飛最佳機位', '高原清冷松林與野鳥', '免費開放自由散步'],
+        tip: '請留意廣播與發車時間（每 20 分鐘一班），別走太遠錯過團體梯次。',
+        stageShow: ['overview', 'waiting']
+      },
+
+      // --- MID-RIDE & EAST / SEA SIDE (RIGHT WINDOW GOING UP) ---
+      {
+        id: 'mid_pylon', cat: 'ride_e', icon: '🗼',
+        name: '纜車鐵塔支柱＆雙車廂空中交會', sub: '海拔約 850m–1,050m｜搭車第 4–7 分鐘高潮',
+        lat: 33.2768, lng: 131.4372, alt: 910, distText: '空中中段', bearing: '纜索正上方',
+        when: '搭纜車第 5 分鐘',
+        desc: '搭車約 5 分鐘左右會經過高聳鐵塔支柱（車廂會輕微上下搖晃一下，全場常發出驚呼！），同時與對向開來的另一台 101 人座車廂在半空中擦身交會！',
+        visibility: '站在車廂前後端玻璃窗可拍到對向車廂迎面滑來；過了 1,000m 高度後，1 月寒流來襲時兩側山坡樹木會瞬間由暗綠轉為潔白夢幻的「霧凇（樹冰）」世界！',
+        highlights: ['雙車廂空中交會搶拍', '1,000m 霧凇分界線', '車廂飛越支柱刺激感'],
+        tip: '手機準備好連拍模式！交會瞬間僅約 5 秒鐘，是搭乘別府纜車最具代表性的動態畫面。',
+        stageShow: ['overview', 'ride']
+      },
+      {
+        id: 'suginoi', cat: 'ride_e', icon: '♨️',
+        name: '別府溫泉杉乃井飯店【星館】', sub: '我們 Day 1–2 連住的飯店就在腳下！',
+        lat: 33.2817, lng: 131.4718, alt: 210, distText: '東方 3.5 km', bearing: '東偏北 (E)',
+        when: '搭車右窗＆山頂東看',
+        desc: '我們剛退房的觀海寺溫泉半山腰地標！從空中纜車俯瞰別府山腰時，可以清楚辨認出杉乃井飯店宏偉的建築群（星館、宙館、杉乃井宮殿）與周邊裊裊升起的白色溫泉湯煙！',
+        visibility: '【上山右側海景窗】搭到第 3–8 分鐘（海拔 750m–1,200m）往正東方半山腰看，以及山頂「別府灣展望所」都能一眼找到這兩晚住過的飯店！',
+        highlights: ['空中尋找昨晚住的星館！', '觀海寺溫泉白色湯煙', '俯瞰棚湯面向別府灣視角'],
+        tip: '別府全市擁有日本第一湧泉量，1 月冷空氣讓溫泉蒸氣特別濃白，從纜車上看整個山腰冒白煙超有溫泉王國氣勢！',
+        stageShow: ['overview', 'ride', 'summit']
+      },
+      {
+        id: 'beppu_bay', cat: 'ride_e', icon: '🌊',
+        name: '別府灣・別府市區＆鐵輪湯煙', sub: 'CNN 評選日本最美風景 31 選核心景觀',
+        lat: 33.2980, lng: 131.5180, alt: 10, distText: '東北東 7 km', bearing: '東北東 (ENE)',
+        when: '候車遠眺／搭車右窗／山頂',
+        desc: '弧形優美的別府灣與緊貼海岸線展開的別府市區！隨纜車急速攀升，市區建築、別府塔與 Day 1 走訪的「別府海地獄（鐵輪地區）」上空升騰的溫泉白煙全都化為立體模型般盡收眼底。',
+        visibility: '在別府高原站就能先窺見一角海面；搭纜車上山搶站【右側海景窗】視野會一路像展開捲軸般越拉越寬，抵達山頂展望所更呈現 180 度海天全景！',
+        highlights: ['別府灣優美弧形海岸線', '遠眺 Day 1 海地獄鐵輪湯煙', 'CNN 認證日本絕景視角'],
+        tip: '上午順光（太陽在東南天空），1 月冬季空氣通透度全年最高，海面閃耀湛藍光澤最易拍出大片！',
+        stageShow: ['overview', 'waiting', 'ride', 'summit']
+      },
+      {
+        id: 'takasakiyama', cat: 'ride_e', icon: '🐒',
+        name: '高崎山＆大分市海岸線', sub: 'Takasakiyama (628m)｜野猴自然動物園聖山',
+        lat: 33.2512, lng: 131.5260, alt: 628, distText: '東南 8.5 km', bearing: '東南 (SE)',
+        when: '候車廣場＆搭車右後窗',
+        desc: '聳立於別府與大分市交界海濱的圓錐形獨立山峰（海拔 628m），以棲息逾千隻野生日本獼猴聞名。山腳緊鄰別府灣蔚藍海面與「海之卵」水族館，後方延伸至大分市區臨海工業帶。',
+        visibility: '在【別府高原站候車】往東南方向即可清楚看到這座圓渾山頭；搭纜車上山時從【右側／後側窗】俯視，高崎山會從仰視逐漸變成低於腳下的可愛小丘！',
+        highlights: ['別府灣南側經典圓錐山影', '隨海拔攀升由仰視變俯瞰', '清楚辨識別府與大分交界'],
+        tip: '天氣晴朗時，越過高崎山後方還看得到大分市的海岸線與遠方豐後水道！',
+        stageShow: ['overview', 'waiting', 'ride', 'summit']
+      },
+
+      // --- WEST / MOUNTAIN SIDE (LEFT WINDOW GOING UP / RIGHT WINDOW GOING DOWN) ---
+      {
+        id: 'yufudake', cat: 'ride_w', icon: '⛰️',
+        name: '由布岳（豐後富士・1,583m）', sub: 'Mt. Yufu｜昨天逛的湯布院就在山腳！',
+        lat: 33.2823, lng: 131.3902, alt: 1583, distText: '正西方 4.3 km', bearing: '正西 (W)',
+        when: '搭車左窗＆山頂西側展望',
+        desc: '大分縣最具代表性的雙峰火山（東峰・西峰），因山形對稱優雅被譽為「豐後富士」。我們 Day 2 下午剛散步過的湯布院溫泉小鎮與金鱗湖，就座落在由布岳西側山腳下！',
+        visibility: '搭纜車上山時位於【左側山景窗】後半段（或下山時搶站右側窗！），最震撼的無遮蔽全景則是在【鶴見岳山頂「由布岳展望所」】，兩座名山隔著山谷近距離對望，氣勢磅礴！',
+        highlights: ['近距離凝望 1,583m 雙耳峰', '冬季覆雪白頭火山奇景', '與 Day 2 湯布院行程完美呼應'],
+        tip: '上山時海側人潮較多，下山記得換站面向西側的窗邊，由布岳就在眼前慢慢拉遠超震撼！',
+        stageShow: ['overview', 'ride', 'summit']
+      },
+      {
+        id: 'kijima', cat: 'ride_w', icon: '🎢',
+        name: '城島高原＆木造雲霄飛車', sub: 'Kijima Kogen｜標高 700m 高原度假區',
+        lat: 33.2558, lng: 131.3990, alt: 700, distText: '西南西 4.2 km', bearing: '西南西 (WSW)',
+        when: '搭車左窗＆山頂西南展望',
+        desc: '介於鶴見岳與由布岳之間的遼闊火山高原，最醒目的地標是城島高原樂園內日本首座木造雲霄飛車「Jupiter」與白色摩天輪，在冬日枯金草坡中格外顯眼。',
+        visibility: '搭纜車過半山（約海拔 800m 以上）從【左側窗】往西南俯視，即可清晰分辨摩天輪與高爾夫球道；站在山頂南西側也能一覽整個高原盆地。',
+        highlights: ['空中尋找白色摩天輪地標', '廣闊火山高原地形肌理', '串聯別府與湯布院的秘境公路'],
+        tip: '從別府高原站搭車往湯布院或鳥栖時會經過這片絕美高原公路（九州橫斷道路）！',
+        stageShow: ['overview', 'ride', 'summit']
+      },
+      {
+        id: 'shidaka', cat: 'ride_w', icon: '💧',
+        name: '志高湖＆神樂女湖', sub: 'Lake Shidaka (600m)｜高原火山口湖泊',
+        lat: 33.2495, lng: 131.4305, alt: 600, distText: '西南南 2.3 km', bearing: '西南南 (SSW)',
+        when: '候車周邊＆搭車左後窗',
+        desc: '距離別府高原站僅 2 公里餘的高原火山口湖，湖面如鏡常有白天鵝悠游，與相鄰的神樂女湖共同構成鶴見岳南麓最寧靜的湖沼群。',
+        visibility: '在纜車起飛後前 5 分鐘（海拔 650m–1,000m）從【左後方窗戶】往下看，就能像老鷹般俯瞰嵌在森林中的翡翠色湖泊！',
+        highlights: ['森林中的翡翠色火山口湖', '起飛初期左後窗隱藏版景觀', '與鶴見岳南麓坡地地形對照'],
+        tip: '多數遊客只看右邊海景，回頭看左後方志高湖是內行人的私房視角！',
+        stageShow: ['overview', 'waiting', 'ride']
+      },
+
+      // --- SUMMIT AREA (1,300m - 1,375m) ---
+      {
+        id: 'sanjo_stn', cat: 'summit', icon: '🌡️',
+        name: '鶴見山上站＆零下溫度計打卡點', sub: 'Tsurumi Sanjo Station｜標高 1,300m',
+        lat: 33.2852, lng: 131.4333, alt: 1300, distText: '纜車終點', bearing: '山頂東肩',
+        when: '抵達山頂第 1 站',
+        desc: '10 分鐘空中漫步的終點！步出溫暖車廂瞬間迎來 1,300 公尺高山冷冽空氣。站外設有超人氣「即時大型溫度計」與海拔 1,300m 紀念牌，1 月常顯示零下度數，是全團必拍打卡第一站！',
+        visibility: '站房旁觀景台即可先拍別府灣全景；若遇強風酷寒不想走太遠，在山上站周邊 3 分鐘範圍內就能拍到霧凇、溫度計與海景！',
+        highlights: ['1 月零下溫度計必拍！', '標高 1,300m 紀念立牌', '室內暖氣休息區與熱飲販賣機'],
+        tip: '回程末班／團體集合前務必提早 10 分鐘回山上站排隊搭下山纜車！',
+        stageShow: ['overview', 'ride', 'summit']
+      },
+      {
+        id: 'ichinomiya', cat: 'summit', icon: '⛩️',
+        name: '鶴見山上權現「一之宮」＆七福神巡禮', sub: '火男火賣神社奧宮・環山祈福步道',
+        lat: 33.2858, lng: 131.4318, alt: 1325, distText: '山上站步行 3 分', bearing: '山上站西北側',
+        when: '山頂散步核心',
+        desc: '出山上站步行不到 3 分鐘即達的莊嚴朱紅鳥居與神社，主祀別府溫泉守護神「火男火賣命」。沿著平緩木棧步道環繞山頂，可順道參拜散落林間的「七福神石像」（惠比壽、大黑天、福祿壽等）祈求新年好運！',
+        visibility: '1 月白雪與樹冰映襯著朱紅鳥居與石燈籠，呈現極致夢幻的雪國神社氛圍，是山頂拍照最有日本味的角落！',
+        highlights: ['雪中朱紅鳥居絕美構圖', '七福神＆札所祈福巡禮', '祈求 2027 新年開運平安'],
+        tip: '冬季木棧道背陰處容易結冰打滑，請小步慢行並善用扶手。',
+        stageShow: ['overview', 'summit']
+      },
+      {
+        id: 'tsurumi_peak', cat: 'summit', icon: '🚩',
+        name: '鶴見岳山頂（1,375m）＆雙面展望所', sub: 'Mt. Tsurumi Summit｜360° 全方位大パノラマ',
+        lat: 33.2866, lng: 131.4297, alt: 1375, distText: '山上站步行 12–15 分', bearing: '最高點 (WNW)',
+        when: '山頂攻頂終極景觀',
+        desc: '從山上站沿整備步道往上漫步約 12–15 分鐘即可輕鬆攻頂標高 1,375 公尺的鶴見岳最高點！周圍串聯「別府灣展望所」與「由布岳展望所」，站上山頂一秒擁有 360 度天地無邊的震撼視野！',
+        visibility: '全方位零死角！東瞰別府灣、國東半島與四國，西望由布岳與九重連山，北眺安心院群山，是整趟九州旅遊視野最遼闊的高光時刻！',
+        highlights: ['標高 1,375m 一等三角點攻頂照', '東看別府灣・西看由布岳 360°', '1 月限定樹冰銀白世界'],
+        tip: '因團體停留約 1.5 小時（扣去上下山纜車 20 分與排隊，山頂約留 40–50 分），體力佳者強烈推薦走上山頂碑！',
+        stageShow: ['overview', 'summit']
+      },
+
+      // --- DISTANT 360° HORIZON LANDMARKS (CLEAR WINTER DAYS!) ---
+      {
+        id: 'kunisaki', cat: 'horizon', icon: '🏝️',
+        name: '國東半島＆周防灘（東北跨海）', sub: 'Kunisaki Peninsula｜佛之里古半島',
+        lat: 33.5200, lng: 131.6500, alt: 400, distText: '東北約 30 km', bearing: '東北 (NE)',
+        when: '搭車高段右窗＆山頂東北望',
+        desc: '橫亙在別府灣北岸的圓形古老半島，孕育千年六鄉滿山佛教文化，更東側連接大分機場填海跑道與遼闊的周防灘海面。',
+        visibility: '纜車攀升過 1,000m 或站在鶴見岳山頂往【東北方】跨越別府灣即可清楚看見綿長的半島剪影！',
+        highlights: ['橫跨別府灣北岸的完整半島輪廓', '遠眺周防灘海天一線', '冬季高能見度清晰呈現'],
+        tip: '冬天乾冷晴朗日能見度常突破 50 公里，比夏季濕熱起霧更容易看清楚跨海半島！',
+        stageShow: ['overview', 'summit']
+      },
+      {
+        id: 'kuju', cat: 'horizon', icon: '🏔️',
+        name: '九重連山（九州屋脊・1,791m）', sub: 'Kuju Mountain Range｜冬季白雪連峰',
+        lat: 33.0820, lng: 131.2420, alt: 1791, distText: '西南約 28 km', bearing: '西南 (SW)',
+        when: '山頂西側展望所遠眺',
+        desc: '擁有九州本土最高峰「中岳 (1,791m)」的壯闊火山連峰群，位於阿蘇九重國立公園核心。1 月冬季整排連峰覆蓋皚皚白雪，宛如北阿爾卑斯山脈！',
+        visibility: '站在鶴見岳山頂「由布岳展望所」往【西南方】越過城島高原與由布岳南側山口，就能見到一整排氣勢恢宏的白色連峰天際線！',
+        highlights: ['九州本土最高峰群天際線', '1 月白雪覆頂壯闊連峰', '與由布岳同框的超級山景'],
+        tip: '手機開 3x–5x 長焦鏡頭拍攝由布岳＋後方九重雪峰，壓縮感超級震撼！',
+        stageShow: ['overview', 'summit']
+      },
+      {
+        id: 'shikoku', cat: 'horizon', icon: '🌅',
+        name: '豐後水道＆四國佐田岬（極致跨海遠眺）', sub: 'Shikoku Island｜跨越海峽 70 km 外',
+        lat: 33.3400, lng: 132.0200, alt: 300, distText: '東方約 60–75 km', bearing: '正東 (E)',
+        when: '晴朗冬日山頂東望奇景',
+        desc: '從九州大分跨過佐賀關半島與豐後水道，對岸就是日本四大島之一的「四國（愛媛縣佐田岬半島）」！能在九州高山上直接肉眼望見四國陸地，是冬季晴天限定的隱藏大獎！',
+        visibility: '在鶴見岳山頂【別府灣展望所】往正東方海平線極目遠眺：右側較近的是大分佐賀關半島，越過海峽最遠處淡藍色長條陸地剪影就是四國！',
+        highlights: ['肉眼直擊跨海四國陸地！', '俯瞰豐後水道航運海峽', '1 月乾冷晴天限定高能見度彩蛋'],
+        tip: '上午剛抵達山頂時空氣最澄澈、水氣最少，最容易成功「九州看四國」解鎖成就！',
+        stageShow: ['overview', 'summit']
+      }
+    ];
+
+    // Precompute 3D positions for all POIs
+    POIS.forEach(p => {
+      const clamp = p.cat === 'horizon' ? 54 : 38;
+      p.pos3d = geoTo3D(p.lat, p.lng, p.alt, clamp);
+      // Adjust horizon Y slightly so labels float cleanly over distant sea/peaks
+      if (p.id === 'beppu_bay') p.pos3d.y = 0.8;
+      if (p.id === 'shikoku') { p.pos3d.y = 2.6; }
+      if (p.id === 'kunisaki') { p.pos3d.y = 3.2; }
+    });
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    let state = {
+      stage: 'overview',      // 'overview' | 'waiting' | 'ride' | 'summit'
+      canvasMode: '3d',       // '3d' | '2d'
+      season: 'winter',       // 'winter' | 'green'
+      category: 'all',
+      selectedPoiId: null,
+      rideT: 0,               // 0.0 (503m Kogen) -> 1.0 (1300m Sanjo)
+      ridePlaying: false,
+      cabinWindow: 'right',   // 'right' | 'left' | 'front' | 'rear'
+      basemap2d: 'google_hybrid',
+      mobileView: '3d'
+    };
+
+    // =========================================================================
+    // 3. THREE.JS 3D SCENE ENGINE (Sculpted Terrain + Animated Ropeway + Steam + Snow)
+    // =========================================================================
+    let scene, camera, renderer, animFrameId;
+    let terrainMesh, seaMesh, snowParticles, steamGroup;
+    let gondolaUp, gondolaDown, sightlineLine, selectionRing;
+    let ropeStartVec, ropeEndVec, ropeMidPylonVec;
+    let clock = new THREE.Clock();
+
+    // Custom Smooth Spherical Orbit + FlyTo Controller
+    const camCtrl = {
+      target: new THREE.Vector3(0, 6.5, 0),
+      goalTarget: new THREE.Vector3(0, 6.5, 0),
+      theta: 0.72,        // Azimuth radians (0 = looking from +Z/South toward North)
+      goalTheta: 0.72,
+      phi: 1.06,          // Polar angle from +Y
+      goalPhi: 1.06,
+      radius: 44,
+      goalRadius: 44,
+      isDragging: false,
+      dragMode: 'rotate', // 'rotate' | 'pan'
+      prevX: 0,
+      prevY: 0,
+      pinchDist: 0,
+      lockedToRide: false
+    };
+
+    // Elevation heightfield function (approximates Mt. Tsurumi, Mt. Yufu, Takasakiyama, Kijima, Shidaka, Beppu Bay!)
+    function getTerrainHeight(x, z) {
+      // Beppu Bay sea floor to the East/Northeast (x > 16)
+      const bayEdge = 17 + z * 0.35;
+      if (x > bayEdge + 4) return 0;
+
+      // Mt. Tsurumi Peak (1,375m -> ~13.0 units) near (-3.1, -4.2)
+      const dTsurumi = Math.hypot((x + 3.0) * 1.0, (z + 4.1) * 1.05);
+      const hTsurumi = 13.1 * Math.exp(-(dTsurumi * dTsurumi) / 58);
+
+      // Tsurumi Sanjo Shoulder (1,300m -> ~12.3 units) near (-1.7, -3.6)
+      const dSanjo = Math.hypot((x + 1.6) * 1.1, (z + 3.5) * 1.1);
+      const hSanjo = 4.6 * Math.exp(-(dSanjo * dSanjo) / 14);
+
+      // Beppu Kogen Foothill Slope (503m -> ~4.8 units) near (1.5, 3.6)
+      const dKogen = Math.hypot((x - 1.5) * 0.9, (z - 3.6) * 0.9);
+      const hKogen = 3.2 * Math.exp(-(dKogen * dKogen) / 36);
+
+      // Mt. Yufu Twin Peaks (1,583m -> ~15.0 units) to the West near (-18.4, -2.4)
+      const dYufu1 = Math.hypot((x + 18.8) * 1.05, (z + 2.8) * 1.05);
+      const dYufu2 = Math.hypot((x + 17.5) * 1.1, (z + 1.9) * 1.1);
+      const hYufu = 13.8 * Math.exp(-(dYufu1 * dYufu1) / 34) + 11.5 * Math.exp(-(dYufu2 * dYufu2) / 28);
+
+      // Kijima Plateau Ridge (700m -> ~6.6) near (-15, 8.7)
+      const dKijima = Math.hypot((x + 14.5) * 0.7, (z - 8.5) * 0.7);
+      const hKijima = 4.8 * Math.exp(-(dKijima * dKijima) / 52);
+
+      // Takasakiyama Cone (628m -> ~6.0) near (34, 10.6)
+      const dTaka = Math.hypot((x - 32.5) * 1.05, (z - 10.4) * 1.05);
+      const hTaka = 6.0 * Math.exp(-(dTaka * dTaka) / 18);
+
+      // Distant Kuju Mountains (SW horizon)
+      const dKuju = Math.hypot((x + 36) * 0.45, (z - 35) * 0.55);
+      const hKuju = 12.5 * Math.exp(-(dKuju * dKuju) / 95);
+
+      // Distant Kunisaki Peninsula (NE across Beppu Bay)
+      const dKuni = Math.hypot((x - 28) * 0.55, (z + 44) * 0.65);
+      const hKuni = 4.2 * Math.exp(-(dKuni * dKuni) / 90);
+
+      // Distant Shikoku Silhouette (Far East horizon)
+      const dShikoku = Math.hypot((x - 53) * 0.75, (z + 7) * 0.35);
+      const hShikoku = 3.6 * Math.exp(-(dShikoku * dShikoku) / 55);
+
+      // Base gentle highland slope dipping down to Beppu Bay in the East
+      const slopeMask = Math.max(0, Math.min(1, (bayEdge + 3 - x) / 16));
+      const baseHill = 2.6 * slopeMask;
+
+      // Subtle ridge noise for natural volcanic texture
+      const ripple = (Math.sin(x * 0.45) * Math.cos(z * 0.42) * 0.28 + Math.sin(x * 1.1 + z * 0.9) * 0.12) * slopeMask;
+
+      let h = Math.max(hTsurumi, hTsurumi * 0.78 + hSanjo * 0.55) + hKogen * 0.42 + hYufu + hKijima * 0.72 + hTaka + hKuju + hKuni + hShikoku + baseHill + ripple;
+
+      // Carve Lake Shidaka depression near (-2.7, 11.3)
+      const dShidaka = Math.hypot(x + 2.7, z - 11.3);
+      if (dShidaka < 3.2) {
+        h = h * (0.68 + 0.32 * (dShidaka / 3.2));
+      }
+
+      // Smooth coast transition into Beppu Bay (preserving Kunisaki, Takasakiyama & Shikoku)
+      if (x > bayEdge - 3 && dTaka > 6.5 && dKuni > 15 && dShikoku > 14) {
+        const coastFade = Math.max(0, Math.min(1, (bayEdge + 3.5 - x) / 6.5));
+        h *= coastFade;
+      }
+
+      return Math.max(0, Math.min(16.2, h));
+    }
+
+    function updateTerrainColors() {
+      if (!terrainMesh) return;
+      const pos = terrainMesh.geometry.attributes.position;
+      const colors = new Float32Array(pos.count * 3);
+      const isWinter = state.season === 'winter';
+      const c = new THREE.Color();
+
+      for (let i = 0; i < pos.count; i++) {
+        const x = pos.getX(i);
+        const y = pos.getY(i);
+        const z = pos.getZ(i);
+
+        if (y < 0.18) {
+          c.set(isWinter ? '#1E3A5F' : '#1D4E89'); // Coastal shallow
+        } else if (y < 2.2) {
+          // Beppu urban town tint on East flank
+          if (x > 9 && x < 24 && z > -10 && z < 12) {
+            c.set(isWinter ? '#94A3B8' : '#A8B5C0');
+          } else {
+            c.set(isWinter ? '#4B6358' : '#3E7B4F');
+          }
+        } else if (y < 5.5) {
+          c.set(isWinter ? '#5C6F63' : '#4C8B57'); // Highland / Kogen 500m
+        } else if (y < 8.8) {
+          c.set(isWinter ? '#6E7F79' : '#3B7249'); // Mid mountain
+        } else if (y < 10.6) {
+          // Winter frost transition band (~1,000m!)
+          c.set(isWinter ? '#CBD5E1' : '#568B5A');
+        } else {
+          // Summit frost / rime ice (霧凇銀世界!)
+          c.set(isWinter ? '#F1F5F9' : '#6EA06B');
+        }
+        colors[i * 3] = c.r;
+        colors[i * 3 + 1] = c.g;
+        colors[i * 3 + 2] = c.b;
+      }
+      terrainMesh.geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+      terrainMesh.geometry.attributes.color.needsUpdate = true;
+
+      if (scene) {
+        const skyHex = isWinter ? 0x102542 : 0x1D4E7A;
+        scene.background = new THREE.Color(skyHex);
+        scene.fog = new THREE.FogExp2(skyHex, isWinter ? 0.0072 : 0.0062);
+      }
+      if (snowParticles) snowParticles.visible = isWinter;
+    }
+
+    function createGondolaMesh(bodyColor) {
+      const grp = new THREE.Group();
+      // Hanger arm
+      const arm = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.05, 0.05, 0.75, 8),
+        new THREE.MeshStandardMaterial({ color: 0xE2E8F0, metalness: 0.7, roughness: 0.3 })
+      );
+      arm.position.y = 0.4;
+      grp.add(arm);
+
+      // Cabin body (101-passenger box style!)
+      const body = new THREE.Mesh(
+        new THREE.BoxGeometry(0.95, 0.62, 1.35),
+        new THREE.MeshStandardMaterial({ color: bodyColor, roughness: 0.35, metalness: 0.2 })
+      );
+      body.position.y = -0.15;
+      grp.add(body);
+
+      // Panoramic window wrap
+      const glass = new THREE.Mesh(
+        new THREE.BoxGeometry(0.99, 0.28, 1.39),
+        new THREE.MeshStandardMaterial({ color: 0xBAE6FD, roughness: 0.1, metalness: 0.8 })
+      );
+      glass.position.y = -0.05;
+      grp.add(glass);
+
+      // Glow beacon on roof
+      const lightDot = new THREE.Mesh(
+        new THREE.SphereGeometry(0.11, 10, 10),
+        new THREE.MeshBasicMaterial({ color: 0xFDE047 })
+      );
+      lightDot.position.y = 0.8;
+      grp.add(lightDot);
+
+      return grp;
+    }
+
+    function init3DScene() {
+      const canvas = document.getElementById('three-canvas');
+      if (typeof THREE === 'undefined' || !canvas) {
+        showToast('3D 引擎載入失敗，已為您自動切換至 2D 衛星對照模式');
+        setCanvasMode('2d');
+        return;
+      }
+
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x102542);
+      scene.fog = new THREE.FogExp2(0x102542, 0.0072);
+
+      const rect = canvas.parentElement.getBoundingClientRect();
+      camera = new THREE.PerspectiveCamera(46, Math.max(1, rect.width) / Math.max(1, rect.height), 0.2, 320);
+
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(rect.width, rect.height);
+      renderer.shadowMap.enabled = false;
+
+      // Crisp Alpine Lighting
+      const hemiLight = new THREE.HemisphereLight(0xE0F2FE, 0x1E293B, 0.92);
+      scene.add(hemiLight);
+
+      const sunLight = new THREE.DirectionalLight(0xFFFBEB, 1.08);
+      sunLight.position.set(38, 48, 30); // Crisp morning SE winter sun!
+      scene.add(sunLight);
+
+      const rimLight = new THREE.DirectionalLight(0x7DD3FC, 0.38);
+      rimLight.position.set(-40, 22, -30);
+      scene.add(rimLight);
+
+      // 1. Sculpted 3D Topographic Terrain Mesh
+      const tGeo = new THREE.PlaneGeometry(130, 120, 145, 135);
+      tGeo.rotateX(-Math.PI / 2);
+      const posAttr = tGeo.attributes.position;
+      for (let i = 0; i < posAttr.count; i++) {
+        const x = posAttr.getX(i);
+        const z = posAttr.getZ(i);
+        posAttr.setY(i, getTerrainHeight(x, z));
+      }
+      tGeo.computeVertexNormals();
+
+      const tMat = new THREE.MeshStandardMaterial({
+        vertexColors: true,
+        roughness: 0.88,
+        metalness: 0.05,
+        flatShading: true
+      });
+      terrainMesh = new THREE.Mesh(tGeo, tMat);
+      scene.add(terrainMesh);
+      updateTerrainColors();
+
+      // 2. Shimmering Beppu Bay Ocean Plane
+      const seaGeo = new THREE.PlaneGeometry(150, 150);
+      seaGeo.rotateX(-Math.PI / 2);
+      const seaMat = new THREE.MeshStandardMaterial({
+        color: 0x0C4A6E,
+        roughness: 0.22,
+        metalness: 0.55,
+        transparent: true,
+        opacity: 0.92
+      });
+      seaMesh = new THREE.Mesh(seaGeo, seaMat);
+      seaMesh.position.y = 0.22;
+      scene.add(seaMesh);
+
+      // 3. Lake Shidaka Mirror Disc
+      const shidakaPos = POIS.find(p => p.id === 'shidaka').pos3d;
+      const shidakaH = getTerrainHeight(shidakaPos.x, shidakaPos.z) + 0.15;
+      const lakeDisc = new THREE.Mesh(
+        new THREE.CircleGeometry(1.7, 24),
+        new THREE.MeshStandardMaterial({ color: 0x38BDF8, roughness: 0.15, metalness: 0.6 })
+      );
+      lakeDisc.rotation.x = -Math.PI / 2;
+      lakeDisc.position.set(shidakaPos.x, shidakaH, shidakaPos.z);
+      scene.add(lakeDisc);
+
+      // 4. Beppu Ropeway Stations, Pylons, Cables & Twin Animated Gondolas!
+      const kogenP = POIS.find(p => p.id === 'kogen_stn').pos3d;
+      const sanjoP = POIS.find(p => p.id === 'sanjo_stn').pos3d;
+      const kogenY = Math.max(kogenP.y, getTerrainHeight(kogenP.x, kogenP.z) + 0.45);
+      const sanjoY = Math.max(sanjoP.y, getTerrainHeight(sanjoP.x, sanjoP.z) + 0.45);
+
+      ropeStartVec = new THREE.Vector3(kogenP.x, kogenY + 0.55, kogenP.z);
+      ropeEndVec   = new THREE.Vector3(sanjoP.x, sanjoY + 0.55, sanjoP.z);
+
+      // Update POI exact 3D heights to sit cleanly on terrain
+      POIS.forEach(p => {
+        if (p.id === 'kogen_stn') p.pos3d.y = kogenY + 0.6;
+        else if (p.id === 'sanjo_stn') p.pos3d.y = sanjoY + 0.6;
+        else if (p.id === 'mid_pylon') {
+          const mid = new THREE.Vector3().lerpVectors(ropeStartVec, ropeEndVec, 0.52);
+          p.pos3d.x = mid.x; p.pos3d.y = mid.y + 0.5; p.pos3d.z = mid.z;
+        } else if (p.cat !== 'horizon' && p.id !== 'beppu_bay') {
+          p.pos3d.y = Math.max(p.pos3d.y, getTerrainHeight(p.pos3d.x, p.pos3d.z) + 0.4);
+        }
+      });
+
+      // Station Buildings (Kogen Base + Shochukan + Sanjo Summit + Torii)
+      const stnMat = new THREE.MeshStandardMaterial({ color: 0xF8FAFC, roughness: 0.5 });
+      const roofMat = new THREE.MeshStandardMaterial({ color: 0xC85A32, roughness: 0.5 });
+
+      const kogenBldg = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.9, 1.3), stnMat);
+      kogenBldg.position.set(kogenP.x, kogenY, kogenP.z);
+      scene.add(kogenBldg);
+      const kogenRoof = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.25, 1.5), roofMat);
+      kogenRoof.position.set(kogenP.x, kogenY + 0.55, kogenP.z);
+      scene.add(kogenRoof);
+
+      const sanjoBldg = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.85, 1.2), stnMat);
+      sanjoBldg.position.set(sanjoP.x, sanjoY, sanjoP.z);
+      scene.add(sanjoBldg);
+      const sanjoRoof = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.22, 1.4), new THREE.MeshStandardMaterial({ color: 0x1B4D7A }));
+      sanjoRoof.position.set(sanjoP.x, sanjoY + 0.52, sanjoP.z);
+      scene.add(sanjoRoof);
+
+      // Red Torii Gate at Ichinomiya Shrine!
+      const toriiP = POIS.find(p => p.id === 'ichinomiya').pos3d;
+      const toriiMat = new THREE.MeshStandardMaterial({ color: 0xDC2626, roughness: 0.4 });
+      const toriiGrp = new THREE.Group();
+      const p1 = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 1.0, 8), toriiMat);
+      p1.position.set(-0.32, 0.5, 0);
+      const p2 = p1.clone(); p2.position.x = 0.32;
+      const topBar = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.12, 0.14), toriiMat);
+      topBar.position.set(0, 1.0, 0);
+      toriiGrp.add(p1, p2, topBar);
+      toriiGrp.position.set(toriiP.x, getTerrainHeight(toriiP.x, toriiP.z), toriiP.z);
+      scene.add(toriiGrp);
+
+      // Suginoi Hotel Landmark Block on Beppu hillside!
+      const sugP = POIS.find(p => p.id === 'suginoi').pos3d;
+      const sugBldg = new THREE.Mesh(
+        new THREE.BoxGeometry(1.6, 1.3, 0.8),
+        new THREE.MeshStandardMaterial({ color: 0xFDE68A, emissive: 0xB45309, emissiveIntensity: 0.25 })
+      );
+      sugBldg.position.set(sugP.x, getTerrainHeight(sugP.x, sugP.z) + 0.5, sugP.z);
+      scene.add(sugBldg);
+
+      // Midpoint Steel Pylon Tower
+      ropeMidPylonVec = new THREE.Vector3().lerpVectors(ropeStartVec, ropeEndVec, 0.52);
+      const pylonGroundY = getTerrainHeight(ropeMidPylonVec.x, ropeMidPylonVec.z);
+      const pylonH = Math.max(1.5, ropeMidPylonVec.y - pylonGroundY + 0.6);
+      const pylonTower = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.12, 0.35, pylonH, 6),
+        new THREE.MeshStandardMaterial({ color: 0xCBD5E1, metalness: 0.6, roughness: 0.4 })
+      );
+      pylonTower.position.set(ropeMidPylonVec.x, pylonGroundY + pylonH / 2, ropeMidPylonVec.z);
+      scene.add(pylonTower);
+
+      // Twin Glowing Steel Cables (Up + Down track)
+      const dir = new THREE.Vector3().subVectors(ropeEndVec, ropeStartVec).normalize();
+      const sideOffset = new THREE.Vector3(-dir.z, 0, dir.x).multiplyScalar(0.32);
+
+      [-1, 1].forEach(sign => {
+        const off = sideOffset.clone().multiplyScalar(sign);
+        const pts = [];
+        for (let i = 0; i <= 24; i++) {
+          const t = i / 24;
+          const v = new THREE.Vector3().lerpVectors(ropeStartVec, ropeEndVec, t).add(off);
+          // Slight natural catenary sag on lower & upper spans
+          const sag = Math.sin(t * Math.PI * 2) * (t < 0.52 ? -0.18 : 0.14);
+          v.y += Math.min(0, -Math.abs(sag) * 0.6);
+          pts.push(v);
+        }
+        const cableGeo = new THREE.BufferGeometry().setFromPoints(pts);
+        const cableMat = new THREE.LineBasicMaterial({ color: 0xFDE047, linewidth: 2 });
+        scene.add(new THREE.Line(cableGeo, cableMat));
+      });
+
+      // Twin Animated 101-passenger Gondolas (Red "Tsurumi" & Blue "Yufu")
+      gondolaUp = createGondolaMesh(0xDC2626);
+      gondolaDown = createGondolaMesh(0x2563EB);
+      scene.add(gondolaUp, gondolaDown);
+      updateGondolaPositions(0);
+
+      // 5. Beppu Hot Spring Steam Plumes (Animated Rising Clouds!)
+      steamGroup = new THREE.Group();
+      const steamMat = new THREE.MeshBasicMaterial({ color: 0xFFFFFF, transparent: true, opacity: 0.35 });
+      const steamSpots = [
+        [sugP.x, getTerrainHeight(sugP.x, sugP.z) + 1.2, sugP.z],
+        [sugP.x + 2.5, getTerrainHeight(sugP.x + 2.5, sugP.z - 2.2) + 0.8, sugP.z - 2.2],
+        [sugP.x + 1.2, getTerrainHeight(sugP.x + 1.2, sugP.z - 5.5) + 0.9, sugP.z - 5.5], // Kannawa / Umi Jigoku direction
+        [sugP.x + 3.2, getTerrainHeight(sugP.x + 3.2, sugP.z + 1.2) + 0.7, sugP.z + 1.2]
+      ];
+      steamSpots.forEach(([sx, sy, sz], idx) => {
+        for (let k = 0; k < 3; k++) {
+          const puff = new THREE.Mesh(new THREE.SphereGeometry(0.45 + k * 0.18, 10, 10), steamMat.clone());
+          puff.userData = { baseX: sx, baseY: sy, baseZ: sz, phase: idx * 1.4 + k * 2.1 };
+          steamGroup.add(puff);
+        }
+      });
+      scene.add(steamGroup);
+
+      // 6. Winter Snow / Frost Particles above 900m
+      const snowCount = 260;
+      const snowPositions = new Float32Array(snowCount * 3);
+      for (let i = 0; i < snowCount; i++) {
+        snowPositions[i * 3]     = (Math.random() - 0.5) * 42;
+        snowPositions[i * 3 + 1] = 8 + Math.random() * 14;
+        snowPositions[i * 3 + 2] = (Math.random() - 0.5) * 38;
+      }
+      const snowGeo = new THREE.BufferGeometry();
+      snowGeo.setAttribute('position', new THREE.BufferAttribute(snowPositions, 3));
+      const snowMat = new THREE.PointsMaterial({ color: 0xFFFFFF, size: 0.22, transparent: true, opacity: 0.75 });
+      snowParticles = new THREE.Points(snowGeo, snowMat);
+      scene.add(snowParticles);
+
+      // 7. Dynamic Glowing Sightline Arc (connects active viewpoint -> selected landmark!)
+      const sightMat = new THREE.LineBasicMaterial({ color: 0x38BDF8, transparent: true, opacity: 0.95 });
+      sightlineLine = new THREE.Line(new THREE.BufferGeometry(), sightMat);
+      sightlineLine.visible = false;
+      scene.add(sightlineLine);
+
+      // 8. Selection Pulse Ring
+      selectionRing = new THREE.Mesh(
+        new THREE.RingGeometry(0.7, 1.05, 24),
+        new THREE.MeshBasicMaterial({ color: 0xF59E0B, side: THREE.DoubleSide, transparent: true, opacity: 0.9 })
+      );
+      selectionRing.rotation.x = -Math.PI / 2;
+      selectionRing.visible = false;
+      scene.add(selectionRing);
+
+      // Build DOM 3D Labels
+      build3DPOILabels();
+      bind3DControls(canvas);
+      animate3D();
+    }
+
+    function updateGondolaPositions(t, syncHud = true) {
+      if (!gondolaUp || !gondolaDown || !ropeStartVec || !ropeEndVec) return;
+      const dir = new THREE.Vector3().subVectors(ropeEndVec, ropeStartVec).normalize();
+      const sideOffset = new THREE.Vector3(-dir.z, 0, dir.x).multiplyScalar(0.32);
+
+      const posUp = new THREE.Vector3().lerpVectors(ropeStartVec, ropeEndVec, t).add(sideOffset);
+      posUp.y -= 0.75;
+      gondolaUp.position.copy(posUp);
+      gondolaUp.lookAt(ropeEndVec.x + sideOffset.x, posUp.y, ropeEndVec.z + sideOffset.z);
+
+      const posDown = new THREE.Vector3().lerpVectors(ropeStartVec, ropeEndVec, 1 - t).sub(sideOffset);
+      posDown.y -= 0.75;
+      gondolaDown.position.copy(posDown);
+      gondolaDown.lookAt(ropeEndVec.x - sideOffset.x, posDown.y, ropeEndVec.z - sideOffset.z);
+
+      if (!syncHud) return;
+
+      // Update live altitude & winter temperature telemetry!
+      const alt = Math.round(503 + (1300 - 503) * t);
+      const tempC = (4.0 - (alt - 503) * 0.0075).toFixed(1);
+      const mins = (t * 10).toFixed(1);
+
+      document.getElementById('hud-altitude').textContent = `${alt.toLocaleString()} m`;
+      const tempEl = document.getElementById('hud-temp');
+      tempEl.textContent = `${Number(tempC) > 0 ? '+' : ''}${tempC}°C`;
+      tempEl.className = `font-extrabold text-sm leading-tight ${Number(tempC) <= 0 ? 'text-sky-300' : 'text-amber-300'}`;
+
+      let phaseName = '別府高原站出發';
+      if (t > 0.92) phaseName = '抵達鶴見山上站！';
+      else if (t > 0.68) phaseName = '霧凇銀白隧道區 ❄️';
+      else if (t > 0.44) phaseName = '空中支柱＆雙車交會';
+      else if (t > 0.08) phaseName = '緩步攀升高原坡地';
+      document.getElementById('ride-minute-badge').textContent = `${mins} 分｜${phaseName}`;
+
+      updateRideCommentary(t, alt);
+    }
+
+    function updateRideCommentary(t, alt) {
+      const box = document.getElementById('ride-live-commentary');
+      const win = state.cabinWindow;
+      let text = '';
+
+      if (win === 'right') {
+        if (t < 0.25) text = '🌊【右窗・海側】剛離站！別府市區屋頂與觀海寺半山腰正快速下沉，右後方可見高崎山。';
+        else if (t < 0.62) text = '♨️【右窗・海側】海拔 800m！一眼鎖定半山腰的「杉乃井星館」與整片白色溫泉湯煙，別府灣弧線超美！';
+        else text = '🏝️【右窗・海側】突破 1,100m！俯瞰完整別府灣＋國東半島，晴朗冬日遠方海平線隱約可見四國佐田岬！';
+      } else if (win === 'left') {
+        if (t < 0.30) text = '💧【左窗・山側】起飛初期往左後方看，嵌在森林裡的「志高湖」像面翡翠鏡子！';
+        else if (t < 0.68) text = '🎢【左窗・山側】海拔 900m！西南方城島高原與白色摩天輪現身，正西方雙峰「由布岳」越來越壯觀！';
+        else text = '🏔️【左窗・山側】近頂端！1,583m 由布岳近在眼前，更遠處還能望見白雪覆頂的九重連山天際線！';
+      } else if (win === 'front') {
+        if (t < 0.45) text = '🗼【前窗・攻頂】抬頭直視高聳鋼索與前方鐵塔支柱，遠處鶴見山上站就掛在雲端山崖上！';
+        else if (t < 0.62) text = '🚡【前窗・攻頂】準備通過支柱並與藍色「由布號」在半空中驚喜交會，快舉起手機連拍！';
+        else text = '❄️【前窗・攻頂】歡迎進入 1 月限定「銀白霧凇隧道」！兩側山壁樹木掛滿晶瑩樹冰，準備出站拍零下溫度計！';
+      } else {
+        if (t < 0.35) text = '🚉【後窗・俯瞰】別府高原站與九州燒酒館迅速縮成積木模型，高崎山就在正後左方！';
+        else text = '🏞️【後窗・俯瞰】腳下 1,816m 纜索筆直垂降向高原，同時收入志高湖、高崎山與別府南岸絕景！';
+      }
+      box.textContent = text;
+    }
+
+    function updateSightline(poi) {
+      if (!sightlineLine || !selectionRing) return;
+      if (!poi) {
+        sightlineLine.visible = false;
+        selectionRing.visible = false;
+        return;
+      }
+
+      // Anchor origin of sightline beam depends on current stage!
+      let fromVec;
+      if (state.stage === 'waiting') {
+        fromVec = ropeStartVec.clone();
+      } else if (state.stage === 'ride' && gondolaUp) {
+        fromVec = gondolaUp.position.clone().add(new THREE.Vector3(0, 0.3, 0));
+      } else {
+        const peak = POIS.find(p => p.id === 'tsurumi_peak').pos3d;
+        fromVec = new THREE.Vector3(peak.x, peak.y + 0.5, peak.z);
+      }
+
+      const toVec = new THREE.Vector3(poi.pos3d.x, poi.pos3d.y + 0.3, poi.pos3d.z);
+      if (fromVec.distanceTo(toVec) < 1.0) {
+        sightlineLine.visible = false;
+      } else {
+        const mid = new THREE.Vector3().lerpVectors(fromVec, toVec, 0.5);
+        mid.y += Math.min(8, fromVec.distanceTo(toVec) * 0.16);
+        const curve = new THREE.QuadraticBezierCurve3(fromVec, mid, toVec);
+        sightlineLine.geometry.dispose();
+        sightlineLine.geometry = new THREE.BufferGeometry().setFromPoints(curve.getPoints(32));
+        sightlineLine.visible = true;
+      }
+
+      selectionRing.position.set(poi.pos3d.x, poi.pos3d.y + 0.15, poi.pos3d.z);
+      selectionRing.visible = true;
+    }
+
+    function build3DPOILabels() {
+      const overlay = document.getElementById('poi-3d-overlay');
+      overlay.innerHTML = POIS.map(p => {
+        const color = CAT_CONFIG[p.cat].color;
+        return `
+          <div id="pin3d-${p.id}" class="poi-3d-pin" onclick="selectPOI('${p.id}', true)">
+            <div class="poi-3d-pill" style="background:${color};">
+              <span>${p.icon}</span>
+              <span>${p.name.replace(/（.*?）|「.*?」/g, '')}</span>
+            </div>
+            <div class="poi-3d-stem"></div>
+            <div class="poi-3d-dot"></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function project3DLabels() {
+      if (!camera || !renderer || state.canvasMode !== '3d') return;
+      const w = renderer.domElement.clientWidth;
+      const h = renderer.domElement.clientHeight;
+      const v = new THREE.Vector3();
+
+      POIS.forEach(p => {
+        const el = document.getElementById(`pin3d-${p.id}`);
+        if (!el) return;
+
+        // Filter visibility cleanly if a category filter is chosen (always keep selected!)
+        const matchesCat = state.category === 'all' || p.cat === state.category || state.selectedPoiId === p.id;
+        if (!matchesCat) {
+          el.style.display = 'none';
+          return;
+        }
+
+        v.set(p.pos3d.x, p.pos3d.y + 0.6, p.pos3d.z);
+        v.project(camera);
+
+        // Hide if behind camera or out of clip range
+        if (v.z > 1 || v.z < -1) {
+          el.style.display = 'none';
+          return;
+        }
+
+        const x = (v.x * 0.5 + 0.5) * w;
+        const y = (-v.y * 0.5 + 0.5) * h;
+
+        if (x < -40 || x > w + 40 || y < 50 || y > h - 30) {
+          el.style.display = 'none';
+          return;
+        }
+
+        el.style.display = 'block';
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        el.classList.toggle('is-selected', state.selectedPoiId === p.id);
+      });
+    }
+
+    function bind3DControls(canvas) {
+      canvas.addEventListener('pointerdown', e => {
+        camCtrl.isDragging = true;
+        camCtrl.lockedToRide = false;
+        camCtrl.dragMode = (e.button === 2 || e.shiftKey) ? 'pan' : 'rotate';
+        camCtrl.prevX = e.clientX;
+        camCtrl.prevY = e.clientY;
+      });
+      window.addEventListener('pointerup', () => { camCtrl.isDragging = false; });
+      canvas.addEventListener('contextmenu', e => e.preventDefault());
+
+      window.addEventListener('pointermove', e => {
+        if (!camCtrl.isDragging || state.canvasMode !== '3d') return;
+        const dx = e.clientX - camCtrl.prevX;
+        const dy = e.clientY - camCtrl.prevY;
+        camCtrl.prevX = e.clientX;
+        camCtrl.prevY = e.clientY;
+
+        if (camCtrl.dragMode === 'rotate') {
+          camCtrl.goalTheta -= dx * 0.0065;
+          camCtrl.goalPhi = Math.max(0.22, Math.min(1.48, camCtrl.goalPhi - dy * 0.0055));
+        } else {
+          const panSpeed = camCtrl.radius * 0.0014;
+          const forward = new THREE.Vector3(-Math.sin(camCtrl.theta), 0, -Math.cos(camCtrl.theta));
+          const right = new THREE.Vector3(Math.cos(camCtrl.theta), 0, -Math.sin(camCtrl.theta));
+          camCtrl.goalTarget.addScaledVector(right, -dx * panSpeed);
+          camCtrl.goalTarget.addScaledVector(forward, dy * panSpeed);
+        }
+      });
+
+      canvas.addEventListener('wheel', e => {
+        if (state.canvasMode !== '3d') return;
+        e.preventDefault();
+        camCtrl.lockedToRide = false;
+        camCtrl.goalRadius = Math.max(7, Math.min(82, camCtrl.goalRadius * (1 + e.deltaY * 0.001)));
+      }, { passive: false });
+
+      // Two-finger touch pinch zoom
+      canvas.addEventListener('touchstart', e => {
+        if (e.touches.length === 2) {
+          camCtrl.isDragging = false;
+          camCtrl.pinchDist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+        }
+      }, { passive: true });
+
+      canvas.addEventListener('touchmove', e => {
+        if (e.touches.length === 2 && state.canvasMode === '3d') {
+          const dist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+          if (camCtrl.pinchDist > 0) {
+            const scale = camCtrl.pinchDist / Math.max(1, dist);
+            camCtrl.goalRadius = Math.max(7, Math.min(82, camCtrl.goalRadius * scale));
+          }
+          camCtrl.pinchDist = dist;
+        }
+      }, { passive: true });
+    }
+
+    function updateCompassHUD() {
+      // Camera looks toward target from direction (sin(theta), cos(theta))
+      // Looking direction in XZ is (-sin(theta), -cos(theta))
+      // North is (0, -1) -> theta = 0 means looking North!
+      const deg = ((camCtrl.theta * 180 / Math.PI) % 360 + 360) % 360;
+      const needle = document.getElementById('compass-needle');
+      if (needle) needle.style.transform = `rotate(${deg}deg)`;
+
+      const facingEl = document.getElementById('hud-facing');
+      if (facingEl) {
+        if (state.stage === 'ride' && camCtrl.lockedToRide) {
+          const mapNames = { right: '海側・別府灣', left: '山側・由布岳', front: '直攻鶴見岳', rear: '俯瞰高原站' };
+          facingEl.textContent = mapNames[state.cabinWindow];
+        } else {
+          const dirs = ['朝北(國東)', '朝西北(山頂)', '朝西(由布岳)', '朝西南(九重)', '朝南(志高湖)', '朝東南(高崎山)', '朝東(別府灣)', '朝東北(別府灣)'];
+          const idx = Math.round(deg / 45) % 8;
+          facingEl.textContent = dirs[idx];
+        }
+      }
+    }
+
+    function animate3D() {
+      animFrameId = requestAnimationFrame(animate3D);
+      if (state.canvasMode !== '3d' || !renderer || !scene || !camera) return;
+
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const elapsed = clock.elapsedTime;
+
+      // Animate Gondola Ride playback (or subtle idle loop when in overview!)
+      if (state.ridePlaying) {
+        state.rideT += dt * 0.065; // ~15s smooth full ride demo
+        if (state.rideT >= 1) {
+          state.rideT = 1;
+          stopRidePlay();
+          showToast('已抵達標高 1,300m 鶴見山上站！快點擊山頂景點探索 ⛰️');
+        }
+        document.getElementById('ride-slider').value = Math.round(state.rideT * 1000);
+        updateGondolaPositions(state.rideT);
+      } else if (state.stage === 'overview') {
+        // Gentle scenic continuous motion in overview mode without disrupting HUD commentary
+        const idleT = (Math.sin(elapsed * 0.22 - Math.PI / 2) + 1) / 2;
+        updateGondolaPositions(idleT, false);
+      }
+
+      // If locked to Ride Cabin Camera, follow the moving Red Gondola!
+      if (state.stage === 'ride' && camCtrl.lockedToRide && gondolaUp) {
+        const gPos = gondolaUp.position;
+        const winOffsets = {
+          right: { cam: new THREE.Vector3(-2.6, 1.3, 1.2), look: new THREE.Vector3(18, -1.5, -1.5) },  // Looking East to Beppu Bay!
+          left:  { cam: new THREE.Vector3(2.6, 1.3, -1.0), look: new THREE.Vector3(-18, 2.0, 2.0) },   // Looking West to Mt. Yufu!
+          front: { cam: new THREE.Vector3(1.2, 1.6, 3.2),  look: new THREE.Vector3(-4.5, 4.5, -10) },  // Looking NNW up cable!
+          rear:  { cam: new THREE.Vector3(-1.2, 1.6, -3.2), look: new THREE.Vector3(5.5, -4.5, 11) }   // Looking SSE back to Kogen!
+        };
+        const cfg = winOffsets[state.cabinWindow];
+        const desiredCam = gPos.clone().add(cfg.cam);
+        const desiredLook = gPos.clone().add(cfg.look);
+        camera.position.lerp(desiredCam, 0.08);
+        camCtrl.target.lerp(desiredLook, 0.08);
+        camera.lookAt(camCtrl.target);
+      } else {
+        // Smooth Orbit Damping
+        camCtrl.theta += (camCtrl.goalTheta - camCtrl.theta) * 0.09;
+        camCtrl.phi += (camCtrl.goalPhi - camCtrl.phi) * 0.09;
+        camCtrl.radius += (camCtrl.goalRadius - camCtrl.radius) * 0.09;
+        camCtrl.target.lerp(camCtrl.goalTarget, 0.09);
+
+        camera.position.set(
+          camCtrl.target.x + camCtrl.radius * Math.sin(camCtrl.phi) * Math.sin(camCtrl.theta),
+          camCtrl.target.y + camCtrl.radius * Math.cos(camCtrl.phi),
+          camCtrl.target.z + camCtrl.radius * Math.sin(camCtrl.phi) * Math.cos(camCtrl.theta)
+        );
+        camera.lookAt(camCtrl.target);
+      }
+
+      // Animate Beppu Steam Plumes rising gently
+      if (steamGroup) {
+        steamGroup.children.forEach(puff => {
+          const u = puff.userData;
+          const cycle = (elapsed * 0.35 + u.phase) % 3.2;
+          puff.position.set(
+            u.baseX + Math.sin(elapsed + u.phase) * 0.25,
+            u.baseY + cycle * 0.9,
+            u.baseZ + Math.cos(elapsed * 0.8 + u.phase) * 0.2
+          );
+          const s = 0.7 + cycle * 0.45;
+          puff.scale.set(s, s, s);
+          puff.material.opacity = Math.max(0, 0.38 * (1 - cycle / 3.2));
+        });
+      }
+
+      // Animate Winter Snowfall
+      if (snowParticles && snowParticles.visible) {
+        const arr = snowParticles.geometry.attributes.position.array;
+        for (let i = 0; i < arr.length; i += 3) {
+          arr[i + 1] -= dt * 1.4;
+          arr[i] += Math.sin(elapsed + i) * dt * 0.3;
+          if (arr[i + 1] < 7) arr[i + 1] = 22;
+        }
+        snowParticles.geometry.attributes.position.needsUpdate = true;
+      }
+
+      // Pulse selection ring
+      if (selectionRing && selectionRing.visible) {
+        const ps = 1 + Math.sin(elapsed * 5) * 0.18;
+        selectionRing.scale.set(ps, ps, 1);
+      }
+
+      renderer.render(scene, camera);
+      project3DLabels();
+      updateCompassHUD();
+    }
+
+    // =========================================================================
+    // 4. CAMERA PRESETS & EXPERIENCE STAGES
+    // =========================================================================
+    function setViewStage(stage) {
+      state.stage = stage;
+      camCtrl.lockedToRide = false;
+
+      if (stage !== 'ride' && state.ridePlaying) stopRidePlay();
+
+      // Update stage buttons UI
+      document.querySelectorAll('.stage-btn').forEach(btn => {
+        const active = btn.dataset.stage === stage;
+        btn.className = `stage-btn px-2.5 py-2 rounded-xl border text-left transition ${
+          active
+            ? 'bg-beppu text-white border-beppu shadow-sm'
+            : 'bg-washi text-ink border-mist hover:border-beppu'
+        }`;
+      });
+
+      const meta = STAGE_META[stage];
+      const banner = document.getElementById('stage-context-banner');
+      banner.className = 'rounded-xl p-2.5 text-[11px] leading-relaxed border bg-blue-50/70 border-beppu/20 text-slate-700';
+      banner.innerHTML = meta.banner;
+
+      if (stage === 'overview') {
+        camCtrl.goalTarget.set(0, 6.2, 0);
+        camCtrl.goalTheta = 0.72;
+        camCtrl.goalPhi = 1.04;
+        camCtrl.goalRadius = 44;
+      } else if (stage === 'waiting') {
+        const k = POIS.find(p => p.id === 'kogen_stn').pos3d;
+        camCtrl.goalTarget.set(k.x, k.y + 0.5, k.z);
+        camCtrl.goalTheta = 0.55;
+        camCtrl.goalPhi = 1.18;
+        camCtrl.goalRadius = 11.5;
+        state.rideT = 0;
+        document.getElementById('ride-slider').value = 0;
+        updateGondolaPositions(0);
+      } else if (stage === 'ride') {
+        if (state.rideT < 0.05) {
+          state.rideT = 0.35;
+          document.getElementById('ride-slider').value = 350;
+        }
+        updateGondolaPositions(state.rideT);
+        camCtrl.lockedToRide = true;
+      } else if (stage === 'summit') {
+        const p = POIS.find(x => x.id === 'tsurumi_peak').pos3d;
+        camCtrl.goalTarget.set(p.x, p.y + 0.4, p.z);
+        camCtrl.goalTheta = -1.1; // Looking East toward Beppu Bay & Shikoku!
+        camCtrl.goalPhi = 1.16;
+        camCtrl.goalRadius = 14;
+        state.rideT = 1;
+        document.getElementById('ride-slider').value = 1000;
+        updateGondolaPositions(1);
+      }
+
+      if (state.selectedPoiId) {
+        updateSightline(POIS.find(p => p.id === state.selectedPoiId));
+      }
+      renderPOIList();
+      if (window.innerWidth < 1024 && state.mobileView === 'list') {
+        setMobileView('3d');
+      }
+    }
+
+    function resetOverviewCamera() {
+      setViewStage('overview');
+      showToast('已重置回別府纜車 3D 全景鳥瞰視角 🌐');
+    }
+
+    function onRideSliderInput(val) {
+      state.rideT = Number(val) / 1000;
+      if (state.stage !== 'ride') {
+        setViewStage('ride');
+      }
+      camCtrl.lockedToRide = true;
+      updateGondolaPositions(state.rideT);
+      if (state.selectedPoiId) updateSightline(POIS.find(p => p.id === state.selectedPoiId));
+    }
+
+    function toggleRidePlay() {
+      if (state.ridePlaying) stopRidePlay();
+      else startRidePlay();
+    }
+
+    function startRidePlay() {
+      if (state.rideT >= 0.98) state.rideT = 0;
+      state.stage = 'ride';
+      setViewStage('ride');
+      state.ridePlaying = true;
+      camCtrl.lockedToRide = true;
+      document.getElementById('ride-play-icon').textContent = '⏸';
+      document.getElementById('ride-play-text').textContent = '暫停模擬';
+      showToast('開始模擬別府纜車 10 分鐘空中攀升 🚡（可切換左右看窗！）');
+    }
+
+    function stopRidePlay() {
+      state.ridePlaying = false;
+      document.getElementById('ride-play-icon').textContent = '▶';
+      document.getElementById('ride-play-text').textContent = '模擬 10 分鐘搭纜車';
+    }
+
+    function setCabinWindow(win, switchToRide = true) {
+      state.cabinWindow = win;
+      document.querySelectorAll('.win-btn').forEach(btn => {
+        const active = btn.dataset.win === win;
+        btn.className = `win-btn shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-bold border transition ${
+          active
+            ? 'bg-sky-400 text-beppuDark border-sky-300 shadow-sm'
+            : 'bg-white/10 text-sky-100 border-white/15 hover:bg-white/20'
+        }`;
+      });
+      if (switchToRide) {
+        if (state.stage !== 'ride') {
+          setViewStage('ride');
+        }
+        camCtrl.lockedToRide = true;
+      }
+      updateRideCommentary(state.rideT, Math.round(503 + 797 * state.rideT));
+    }
+
+    function toggleSeason() {
+      state.season = state.season === 'winter' ? 'green' : 'winter';
+      updateTerrainColors();
+      document.getElementById('season-icon').textContent = state.season === 'winter' ? '❄️' : '🌿';
+      document.getElementById('season-label').textContent = state.season === 'winter' ? '1月霧凇' : '四季翠綠';
+      showToast(state.season === 'winter'
+        ? '已切換為「1 月冬季霧凇銀白模式」❄️'
+        : '已切換為「四季翠綠晴空模式」🌿');
+    }
+
+    // =========================================================================
+    // 5. 2D LEAFLET REAL-MAP COMPARISON MODE
+    // =========================================================================
+    const BASEMAPS_2D = {
+      google_hybrid: {
+        name: 'Google 衛星混合',
+        url: 'https://mt{s}.google.com/vt/lyrs=y&x={x}&y={y}&z={z}&hl=zh-TW',
+        options: { subdomains: ['0', '1', '2', '3'], maxZoom: 20, attribution: '&copy; Google Maps' }
+      },
+      google_road: {
+        name: 'Google 地圖',
+        url: 'https://mt{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}&hl=zh-TW',
+        options: { subdomains: ['0', '1', '2', '3'], maxZoom: 20, attribution: '&copy; Google Maps' }
+      },
+      gsi_std: {
+        name: '日本國土地理院',
+        url: 'https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png',
+        options: { maxZoom: 18, attribution: '&copy; 國土地理院' }
+      }
+    };
+
+    let map2d = null;
+    let tile2d = null;
+    let layer2d = null;
+
+    function init2DMap() {
+      if (typeof L === 'undefined' || map2d) return;
+      map2d = L.map('map-2d', { zoomControl: false }).setView([33.277, 131.438], 13);
+      L.control.zoom({ position: 'bottomright' }).addTo(map2d);
+      layer2d = L.layerGroup().addTo(map2d);
+      switch2DBasemap(state.basemap2d, false);
+
+      // Draw Ropeway Line
+      L.polyline([[33.2678, 131.4414], [33.2852, 131.4333]], {
+        color: '#F59E0B', weight: 5, opacity: 0.95
+      }).bindTooltip('🚡 別府空中纜車（1,816m・約 10 分鐘）', { sticky: true, className: 'ropeway-tooltip' }).addTo(layer2d);
+
+      // Draw Sightlines from Summit to Major Viewpoints
+      const summitLatLng = [33.2866, 131.4297];
+      ['suginoi', 'beppu_bay', 'takasakiyama', 'yufudake', 'kijima', 'shidaka'].forEach(id => {
+        const p = POIS.find(x => x.id === id);
+        if (!p) return;
+        L.polyline([summitLatLng, [p.lat, p.lng]], {
+          color: '#38BDF8', weight: 2, opacity: 0.65, dashArray: '5, 7'
+        }).addTo(layer2d);
+      });
+
+      // Draw POI Pins
+      POIS.forEach(p => {
+        const color = CAT_CONFIG[p.cat].color;
+        const m = L.marker([p.lat, p.lng], {
+          icon: L.divIcon({
+            className: 'custom-pin-icon',
+            html: `<div class="pin-2d" style="background:${color};">${p.icon}</div>`,
+            iconSize: [30, 30], iconAnchor: [15, 15]
+          })
+        });
+        m.on('click', () => selectPOI(p.id, true));
+        m.bindTooltip(`${p.icon} ${p.name} (${p.alt}m)`, { direction: 'top', offset: [0, -16], className: 'ropeway-tooltip' });
+        m.addTo(layer2d);
+      });
+    }
+
+    function switch2DBasemap(key, notify = true) {
+      if (!BASEMAPS_2D[key]) return;
+      state.basemap2d = key;
+      if (map2d) {
+        if (tile2d) map2d.removeLayer(tile2d);
+        tile2d = L.tileLayer(BASEMAPS_2D[key].url, BASEMAPS_2D[key].options).addTo(map2d);
+      }
+      document.querySelectorAll('.bm2d-btn').forEach(btn => {
+        const active = btn.dataset.bm === key;
+        btn.className = `bm2d-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition ${
+          active ? 'bg-beppu text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'
+        }`;
+      });
+      if (notify) showToast(`已切換 2D 底圖：${BASEMAPS_2D[key].name}`);
+    }
+
+    function setCanvasMode(mode) {
+      state.canvasMode = mode;
+      const b3 = document.getElementById('btn-canvas-3d');
+      const b2 = document.getElementById('btn-canvas-2d');
+      b3.className = `px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${
+        mode === '3d' ? 'bg-sky-400 text-beppuDark shadow-sm' : 'text-sky-100 hover:bg-white/10'
+      }`;
+      b2.className = `px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${
+        mode === '2d' ? 'bg-sky-400 text-beppuDark shadow-sm' : 'text-sky-100 hover:bg-white/10'
+      }`;
+
+      if (mode === '3d') {
+        document.getElementById('view-3d').classList.remove('hidden');
+        document.getElementById('view-2d').classList.add('hidden');
+        document.getElementById('hud-3d-telemetry').classList.remove('hidden');
+        document.getElementById('hud-2d-controls').classList.add('hidden');
+        handleResize();
+      } else {
+        document.getElementById('view-3d').classList.add('hidden');
+        document.getElementById('view-2d').classList.remove('hidden');
+        document.getElementById('hud-3d-telemetry').classList.add('hidden');
+        document.getElementById('hud-2d-controls').classList.remove('hidden');
+        if (!map2d) init2DMap();
+        setTimeout(() => { if (map2d) map2d.invalidateSize(); }, 120);
+      }
+    }
+
+    // =========================================================================
+    // 6. SIDEBAR POI LIST & DETAIL CARD
+    // =========================================================================
+    function setCategory(cat) {
+      state.category = cat;
+      renderCategoryFilters();
+      renderPOIList();
+    }
+
+    function renderCategoryFilters() {
+      document.getElementById('poi-filters').innerHTML = Object.entries(CAT_CONFIG).map(([key, cfg]) => {
+        const active = state.category === key;
+        return `
+          <button onclick="setCategory('${key}')" class="shrink-0 px-2.5 py-1 rounded-xl text-[11px] font-bold border transition ${
+            active
+              ? 'text-white border-transparent shadow-sm'
+              : 'bg-washi text-gray-600 border-mist hover:border-beppu'
+          }" style="${active ? `background:${cfg.color};` : ''}">${cfg.label}</button>
+        `;
+      }).join('');
+    }
+
+    function renderPOIList() {
+      const container = document.getElementById('poi-list');
+      const filtered = POIS.filter(p => state.category === 'all' || p.cat === state.category);
+
+      container.innerHTML = filtered.map(p => {
+        const cfg = CAT_CONFIG[p.cat];
+        const isSelected = state.selectedPoiId === p.id;
+        const isStageHighlight = p.stageShow && p.stageShow.includes(state.stage);
+        return `
+          <div id="poi-card-${p.id}" onclick="selectPOI('${p.id}', true)"
+            class="bg-white rounded-2xl p-2.5 border transition cursor-pointer flex items-center gap-2.5 ${
+              isSelected
+                ? 'border-beppu ring-2 ring-beppu/20 shadow-md'
+                : isStageHighlight
+                  ? 'border-sky-200 hover:border-beppu shadow-sm'
+                  : 'border-mist opacity-85 hover:opacity-100 shadow-sm'
+            }">
+            <div class="w-9 h-9 rounded-xl shrink-0 flex items-center justify-center text-white text-base shadow-sm" style="background:${cfg.color}">
+              ${p.icon}
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-1">
+                <h3 class="font-bold text-xs sm:text-sm text-ink truncate">${p.name}</h3>
+                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-washi border border-mist text-beppu shrink-0">${p.alt}m</span>
+              </div>
+              <div class="flex items-center gap-1.5 mt-0.5 text-[11px]">
+                <span class="font-semibold" style="color:${cfg.color}">${p.when}</span>
+                <span class="text-gray-400">•</span>
+                <span class="text-gray-500 truncate">${p.bearing}｜${p.distText}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectPOI(id, focusCamera = true) {
+      state.selectedPoiId = id;
+      const p = POIS.find(x => x.id === id);
+      if (!p) return;
+
+      renderPOIList();
+      renderDetailCard(p);
+      updateSightline(p);
+
+      const cardEl = document.getElementById(`poi-card-${id}`);
+      if (cardEl) cardEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+      if (window.innerWidth < 1024 && state.mobileView === 'list') {
+        setMobileView(state.canvasMode);
+      }
+
+      if (focusCamera) {
+        if (state.canvasMode === '3d') {
+          focusPOIIn3D(p);
+        } else if (map2d) {
+          map2d.flyTo([p.lat, p.lng], p.cat === 'horizon' ? 11 : 14, { duration: 0.8 });
+        }
+      }
+    }
+
+    function focusPOIIn3D(p) {
+      camCtrl.lockedToRide = false;
+      if (p.cat === 'horizon') {
+        // Stand at Mt. Tsurumi Summit looking straight toward the horizon landmark!
+        const peak = POIS.find(x => x.id === 'tsurumi_peak').pos3d;
+        camCtrl.goalTarget.set((peak.x + p.pos3d.x) * 0.35, Math.max(4, p.pos3d.y + 1), (peak.z + p.pos3d.z) * 0.35);
+        camCtrl.goalTheta = Math.atan2(peak.x - p.pos3d.x, peak.z - p.pos3d.z);
+        camCtrl.goalPhi = 1.24;
+        camCtrl.goalRadius = 32;
+      } else {
+        camCtrl.goalTarget.set(p.pos3d.x, p.pos3d.y, p.pos3d.z);
+        camCtrl.goalRadius = p.cat === 'waiting' || p.cat === 'summit' ? 13 : 20;
+        camCtrl.goalPhi = 1.1;
+      }
+    }
+
+    function focusSelectedIn3D() {
+      const p = POIS.find(x => x.id === state.selectedPoiId);
+      if (!p) return;
+      if (state.canvasMode !== '3d') setCanvasMode('3d');
+      focusPOIIn3D(p);
+    }
+
+    function renderDetailCard(p) {
+      const cfg = CAT_CONFIG[p.cat];
+      const card = document.getElementById('detail-card');
+      card.classList.remove('hidden');
+
+      document.getElementById('detail-header').style.background = `linear-gradient(135deg, #0F2740 0%, ${cfg.color} 100%)`;
+      document.getElementById('detail-cat-badge').textContent = cfg.label;
+      document.getElementById('detail-bearing-badge').textContent = `🧭 ${p.bearing}`;
+      document.getElementById('detail-title').textContent = `${p.icon} ${p.name}`;
+      document.getElementById('detail-sub').textContent = p.sub;
+
+      document.getElementById('detail-alt').textContent = `⛰️ 海拔約 ${p.alt.toLocaleString()} m`;
+      document.getElementById('detail-dist').textContent = `📏 ${p.distText}`;
+      document.getElementById('detail-when').textContent = `👀 ${p.when}`;
+
+      document.getElementById('detail-desc').textContent = p.desc;
+      document.getElementById('detail-visibility').textContent = p.visibility;
+      document.getElementById('detail-highlights').innerHTML = p.highlights.map(h =>
+        `<span class="px-2 py-0.5 rounded-md bg-washi border border-mist text-ink text-[11px] font-semibold">• ${h}</span>`
+      ).join('');
+      document.getElementById('detail-tip').textContent = p.tip;
+
+      document.getElementById('detail-gmap-link').href =
+        `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`;
+    }
+
+    function closeDetailCard() {
+      document.getElementById('detail-card').classList.add('hidden');
+      state.selectedPoiId = null;
+      updateSightline(null);
+      renderPOIList();
+    }
+
+    // =========================================================================
+    // 7. MOBILE VIEW, MODAL, TOAST & RESIZE
+    // =========================================================================
+    function setMobileView(view) {
+      state.mobileView = view;
+      const sidebar = document.getElementById('sidebar-panel');
+      const vp = document.getElementById('viewport-panel');
+
+      ['list', '3d', '2d'].forEach(k => {
+        const b = document.getElementById(`mob-btn-${k}`);
+        b.className = `px-3.5 py-1.5 rounded-full text-xs font-bold transition ${
+          k === view ? 'bg-white text-beppuDark' : 'text-slate-200'
+        }`;
+      });
+
+      if (window.innerWidth < 1024) {
+        if (view === 'list') {
+          sidebar.classList.remove('hidden');
+          vp.classList.add('hidden');
+        } else {
+          sidebar.classList.add('hidden');
+          vp.classList.remove('hidden');
+          setCanvasMode(view);
+          setTimeout(handleResize, 120);
+        }
+      } else if (view === '3d' || view === '2d') {
+        setCanvasMode(view);
+      }
+    }
+
+    function openWinterTipsModal() { document.getElementById('winter-modal').classList.remove('hidden'); }
+    function closeWinterTipsModal() { document.getElementById('winter-modal').classList.add('hidden'); }
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'bg-[#0B192C]/95 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-xl border border-white/15 pop-animate';
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => el.remove(), 300);
+      }, 2800);
+    }
+
+    function handleResize() {
+      if (window.innerWidth >= 1024) {
+        document.getElementById('sidebar-panel').classList.remove('hidden');
+        document.getElementById('viewport-panel').classList.remove('hidden');
+      }
+      if (renderer && camera) {
+        const wrap = document.getElementById('view-3d');
+        const w = wrap.clientWidth;
+        const h = wrap.clientHeight;
+        if (w > 0 && h > 0) {
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h);
+        }
+      }
+      if (map2d) map2d.invalidateSize();
+    }
+
+    // =========================================================================
+    // 8. INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCategoryFilters();
+      renderPOIList();
+      setCabinWindow('right', false);
+      setCanvasMode('3d');
+      init3DScene();
+      setViewStage('overview');
+      updateGondolaPositions(0, true);
+
+      if (window.innerWidth < 1024) {
+        setMobileView('3d');
+      }
+
+      window.addEventListener('resize', handleResize);
+      window.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          closeWinterTipsModal();
+          closeDetailCard();
+          const nm = document.getElementById('nav-dropdown-menu');
+          if (nm) nm.classList.add('hidden');
+        }
+      });
+
+      document.addEventListener('click', e => {
+        const nm = document.getElementById('nav-dropdown-menu');
+        const btn = document.getElementById('btn-nav-menu');
+        if (nm && btn && !nm.contains(e.target) && !btn.contains(e.target)) nm.classList.add('hidden');
+      });
+    });
+  </script>
+</body>
+</html>

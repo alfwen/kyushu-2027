@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>福岡機場國際線離境導覽圖｜必逛商店・美食街・2026/11 退稅全攻略</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            washi: '#FAF8F5',
+            beppu: '#1B4D7A',
+            beppuDark: '#123657',
+            onsen: '#C85A32',
+            onsenLight: '#F6E7E0',
+            tax: '#DC2626',
+            duty: '#059669',
+            food: '#D97706',
+            lux: '#7C3AED',
+            ink: '#1E242B',
+            mist: '#E8E3DC'
+          },
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans TC"', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      background-color: #FAF8F5;
+      color: #1E242B;
+      font-family: "Inter", "Noto Sans TC", sans-serif;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .thin-scroll::-webkit-scrollbar { width: 6px; }
+    .thin-scroll::-webkit-scrollbar-track { background: transparent; }
+    .thin-scroll::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+
+    .svg-zone {
+      cursor: pointer;
+      transition: filter 0.18s ease, transform 0.18s ease, opacity 0.18s ease;
+    }
+    .svg-zone:hover {
+      filter: drop-shadow(0 4px 10px rgba(27, 77, 122, 0.32));
+    }
+    .svg-zone.is-active rect.zone-box,
+    .svg-zone.is-active circle.zone-box {
+      stroke: #123657 !important;
+      stroke-width: 3.5px !important;
+    }
+
+    @keyframes pulseBorder {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+    .tax-pulse {
+      animation: pulseBorder 1.8s ease-in-out infinite;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .pop-animate { animation: popIn 0.22s ease-out forwards; }
+
+    @media print {
+      body { height: auto !important; overflow: visible !important; background: #ffffff !important; }
+      .no-print { display: none !important; }
+      #main-grid { display: block !important; height: auto !important; overflow: visible !important; }
+      #sidebar-panel, #map-stage { width: 100% !important; height: auto !important; display: block !important; overflow: visible !important; }
+      #shop-list { overflow: visible !important; height: auto !important; }
+    }
+  </style>
+</head>
+<body class="flex flex-col h-screen w-screen overflow-hidden">
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[3000] flex flex-col gap-2 pointer-events-none no-print"></div>
+
+  <!-- ==================== HEADER BAR ==================== -->
+  <header class="shrink-0 bg-gradient-to-r from-beppuDark via-beppu to-[#225C8E] text-white px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2 z-30 shadow-md">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <div class="w-9 h-9 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center text-lg shadow-sm shrink-0">
+        ✈️
+      </div>
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <h1 class="text-sm sm:text-base font-bold truncate leading-tight">
+            福岡機場國際線離境導覽圖
+          </h1>
+          <span class="hidden xl:inline-flex items-center px-2 py-0.5 rounded-full bg-rose-500/30 text-rose-100 border border-rose-300/40 text-[11px] font-bold shrink-0">
+            Day 5｜2027/01/12・2026/11 免稅新制 × 2025 翻新 4 倍大免稅區
+          </span>
+        </div>
+        <p id="header-flight-summary" class="text-[11px] text-blue-100 truncate mt-0.5">
+          <!-- Updated by JS -->
+        </p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 no-print">
+      <!-- CI / BR Flight Batch Switcher -->
+      <div class="flex items-center bg-black/25 p-1 rounded-xl border border-white/15" role="group" aria-label="回程航班分梯切換">
+        <button id="btn-flight-CI" onclick="setFlight('CI')" class="px-2 sm:px-2.5 py-1 rounded-lg text-[11px] font-bold transition">華航 CI117</button>
+        <button id="btn-flight-BR" onclick="setFlight('BR')" class="px-2 sm:px-2.5 py-1 rounded-lg text-[11px] font-bold transition">長榮 BR103</button>
+      </div>
+
+      <button onclick="openTaxGuideModal()" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-white text-xs font-bold transition flex items-center gap-1 shadow-sm" title="開啟 2026/11 日本免稅新制退稅 4 步驟與 VJW 專用 Wi-Fi">
+        <span>🧾</span>
+        <span>退稅攻略</span>
+      </button>
+
+      <a href="./index.html" class="hidden sm:flex px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs font-semibold transition items-center gap-1 whitespace-nowrap" title="返回九州旅遊指南">
+        <span>📖</span>
+        <span class="hidden md:inline">旅遊指南</span>
+      </a>
+      <div class="relative">
+        <button id="btn-nav-menu" onclick="document.getElementById('nav-dropdown-menu').classList.toggle('hidden')" class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs font-semibold transition flex items-center gap-1 whitespace-nowrap">
+          <span>🗺️</span>
+          <span class="hidden sm:inline">其他地圖</span>
+          <span class="text-[10px] opacity-75">▾</span>
+        </button>
+        <div id="nav-dropdown-menu" class="hidden absolute right-0 mt-2 w-52 bg-white text-ink rounded-2xl shadow-2xl border border-mist p-1.5 z-[1500] space-y-0.5">
+          <a href="./index.html" class="flex items-center gap-2 px-2.5 py-2 rounded-xl hover:bg-blue-50 text-xs font-bold transition sm:hidden"><span>📖</span> 九州旅遊指南</a>
+          <a href="./map.html" class="flex items-center gap-2 px-2.5 py-2 rounded-xl hover:bg-amber-50 text-xs font-bold transition"><span>🗺️</span> 九州 5 日互動地圖</a>
+          <a href="./yufuin.html" class="flex items-center gap-2 px-2.5 py-2 rounded-xl hover:bg-emerald-50 text-xs font-bold transition"><span>🌿</span> 湯布院不迷路街圖</a>
+          <a href="./ropeway3d.html" class="flex items-center gap-2 px-2.5 py-2 rounded-xl hover:bg-sky-50 text-xs font-bold transition"><span>🚡</span> 別府纜車 3D 地形圖</a>
+          <a href="./tosu.html" class="flex items-center gap-2 px-2.5 py-2 rounded-xl hover:bg-purple-50 text-xs font-bold transition"><span>🛍️</span> 鳥栖 Outlet 購物攻略</a>
+        </div>
+      </div>
+      <button onclick="window.print()" class="hidden sm:flex px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs font-semibold transition items-center gap-1" title="列印或存成 PDF">
+        <span>🖨️</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <div id="main-grid" class="flex-1 flex relative overflow-hidden">
+
+    <!-- ==================== LEFT SIDEBAR (395px Desktop): SHOPS & CHECKLIST ==================== -->
+    <aside id="sidebar-panel" class="w-full lg:w-[395px] shrink-0 bg-washi border-r border-mist flex flex-col h-full z-20">
+
+      <!-- Critical 2026/11 Tax Refund Quick Banner -->
+      <div class="shrink-0 bg-rose-50 border-b border-rose-200 px-3.5 py-2.5 space-y-1.5 no-print">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-extrabold text-rose-800 flex items-center gap-1">
+            <span>🚨</span> 2026/11 退稅鐵則：先海關確認、再托運！
+          </span>
+          <button onclick="openTaxGuideModal()" class="text-[11px] font-bold text-rose-700 underline shrink-0">完整步驟 →</button>
+        </div>
+        <div class="flex items-center justify-between gap-2 bg-white rounded-xl border border-rose-200 px-2.5 py-1.5 text-[11px]">
+          <div class="min-w-0">
+            <div class="font-bold text-ink truncate">📶 VJW 退稅專用 Wi-Fi（免排機台！）</div>
+            <div class="text-gray-600 font-mono text-[10.5px] truncate">SSID: Customs_WiFi_For_TaxRefund｜密碼: jcustoms</div>
+          </div>
+          <button onclick="copyWifiCreds()" class="shrink-0 px-2 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[10.5px] font-bold transition">複製</button>
+        </div>
+      </div>
+
+      <!-- Category Filter Chips -->
+      <div class="shrink-0 bg-white border-b border-mist px-3 py-2 no-print">
+        <div id="cat-filters" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Wishlist Progress Strip -->
+      <div class="shrink-0 bg-white border-b border-mist px-3.5 py-2 flex items-center justify-between gap-2 text-xs no-print">
+        <span class="font-bold text-beppu">🛍️ 必逛商店＆必經節點清單</span>
+        <span id="wishlist-count" class="px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold">已加入必買 0 項</span>
+      </div>
+
+      <!-- Scrollable List of Zones & Shops -->
+      <div id="shop-list" class="flex-1 overflow-y-auto thin-scroll p-3 space-y-2 pb-20 lg:pb-6">
+        <!-- Rendered by JS -->
+      </div>
+    </aside>
+
+    <!-- ==================== RIGHT STAGE: INTERACTIVE TERMINAL MAP & TIMELINE ==================== -->
+    <main id="map-stage" class="flex-1 relative h-full w-full overflow-y-auto thin-scroll bg-gradient-to-br from-[#FAF8F5] via-[#F6F3EC] to-[#EEF3F8] p-3 sm:p-5 pb-20 lg:pb-8 hidden lg:block">
+      <div class="max-w-5xl mx-auto space-y-4">
+
+        <!-- 1. Flight-Synced Departure Countdown Strip -->
+        <div class="bg-white rounded-2xl border border-mist shadow-sm p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-beppu text-white text-xs font-bold" id="timeline-flight-pill">中華航空 CI117</span>
+              <h2 class="text-sm sm:text-base font-bold text-ink">Day 5 (1/12 週二) 機場離境黃金時間軸</h2>
+            </div>
+            <span class="text-[11px] text-onsen font-bold">⚠️ 博多搭地鐵 6 分抵國內線 → 1F 免費接駁巴士約 15 分抵國際線</span>
+          </div>
+          <div id="flight-timeline-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- 2. Interactive Terminal Floor Map Card -->
+        <div class="bg-white rounded-2xl border border-mist shadow-md p-3.5 sm:p-5 space-y-3.5">
+          <!-- Floor Switcher & Legend Header -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-1.5 bg-washi p-1 rounded-xl border border-mist no-print">
+              <button onclick="setFloor('3F')" data-floor="3F" class="floor-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">⭐ 3F 離境＆免稅全圖</button>
+              <button onclick="setFloor('1F')" data-floor="1F" class="floor-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">🚌 1F 接駁車＆扭蛋區</button>
+              <button onclick="setFloor('4F')" data-floor="4F" class="floor-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">✈️ 4F 觀景台＆休憩</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold">
+              <span class="inline-flex items-center gap-1 text-rose-700"><span class="w-2.5 h-2.5 rounded-full bg-rose-600 inline-block"></span> 退稅與通關</span>
+              <span class="inline-flex items-center gap-1 text-emerald-700"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block"></span> 伴手禮免稅</span>
+              <span class="inline-flex items-center gap-1 text-purple-700"><span class="w-2.5 h-2.5 rounded-full bg-purple-600 inline-block"></span> 精品電器</span>
+              <span class="inline-flex items-center gap-1 text-amber-700"><span class="w-2.5 h-2.5 rounded-full bg-amber-600 inline-block"></span> 美食街</span>
+            </div>
+          </div>
+
+          <!-- Interactive SVG Floor Blueprint -->
+          <div class="overflow-x-auto rounded-2xl border border-mist bg-[#FBF9F6] p-2">
+            <div id="terminal-svg-container" class="min-w-[780px]">
+              <!-- Rendered dynamically by JS -->
+            </div>
+          </div>
+
+          <!-- Active Zone Detail Inspector (Syncs with SVG clicks & Sidebar clicks!) -->
+          <div id="zone-detail-panel" class="rounded-2xl border border-mist bg-washi p-4 transition">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- 3. 2026/11 New Tax-Free Refund Strategy & Traffic Light Simulator -->
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-4">
+          <!-- Left 3 cols: 4-Step Flow + Red/Green Simulator -->
+          <div class="lg:col-span-3 bg-white rounded-2xl border border-mist shadow-sm p-5 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-extrabold text-rose-600 uppercase tracking-wider">2026/11/01 日本免稅新制實戰</span>
+                <h3 class="text-base font-bold text-ink mt-0.5">🧾 福岡機場「先付後退」退稅 4 步驟與紅綠燈對策</h3>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-rose-50/70 border border-rose-200 space-y-1">
+                <div class="font-extrabold text-rose-800">Step 1｜抵達 3F 先找退稅區（別托運！）</div>
+                <p class="text-gray-700 leading-relaxed">一上 3F 出境大廳，先拖著行李到<strong>海關 KIOSK 機台</strong>，或連專用 Wi-Fi 開 <strong>Visit Japan Web</strong> 掃描護照。</p>
+              </div>
+              <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-1">
+                <div class="font-extrabold text-emerald-800">Step 2｜看螢幕燈號（綠燈直接過關！）</div>
+                <p class="text-gray-700 leading-relaxed">顯示<strong>🟢 綠燈（Approved）</strong>即完成確認，直接去航空公司報到托運！系統將自動把稅金退回登記之信用卡。</p>
+              </div>
+              <div class="p-3 rounded-xl bg-amber-50/80 border border-amber-200 space-y-1">
+                <div class="font-extrabold text-amber-900">Step 3｜若亮 🔴 紅燈（人工抽檢）</div>
+                <p class="text-gray-700 leading-relaxed">別緊張！帶著護照與<strong>未拆封免稅商品</strong>至旁側海關人工查驗櫃台受檢，確認無誤蓋章後再去托運即可。</p>
+              </div>
+              <div class="p-3 rounded-xl bg-blue-50/70 border border-beppu/20 space-y-1">
+                <div class="font-extrabold text-beppu">Step 4｜過智慧安檢 ➔ 4 倍大免稅區血拚！</div>
+                <p class="text-gray-700 leading-relaxed">福岡 3F 已升級 <strong>Smart Lane CT 安檢</strong>（筆電平板免掏出！），過海關後免稅店購物直接免稅價，無須再跑退稅！</p>
+              </div>
+            </div>
+
+            <!-- Interactive Green / Red Light Toggle -->
+            <div class="rounded-xl bg-washi border border-mist p-3.5 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold text-ink">🚦 點選模擬海關螢幕顯示結果：</span>
+                <div class="flex gap-1.5">
+                  <button onclick="setLightSim('green')" id="btn-sim-green" class="px-3 py-1 rounded-lg text-xs font-bold border transition">🟢 綠燈 (Approved)</button>
+                  <button onclick="setLightSim('red')" id="btn-sim-red" class="px-3 py-1 rounded-lg text-xs font-bold border transition">🔴 紅燈 (需人工抽檢)</button>
+                </div>
+              </div>
+              <div id="light-sim-output" class="text-xs leading-relaxed rounded-lg p-3 border">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 2 cols: Interactive Tax-Free Pre-Flight Checklist -->
+          <div class="lg:col-span-2 bg-beppuDark text-white rounded-2xl p-5 shadow-sm flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div>
+                <div class="text-[11px] font-bold text-amber-300 uppercase tracking-wider">✅ 打包不踩雷檢查表</div>
+                <h3 class="text-base font-bold mt-0.5">退稅＆登機前 6 大必確認項目</h3>
+              </div>
+              <div id="tax-checklist-box" class="space-y-2 text-xs">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+            <div class="pt-3 border-t border-white/15 text-[11px] text-blue-200 leading-relaxed">
+              💡 <strong>連坐避雷必看：</strong>同張收據只要有 1 件商品先拆吃或遺失，<strong>整張收據都無法退稅！</strong>想在日本吃喝的零食請結帳時與免稅品分開結！
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. HAKATA FOOD HALL 8-Store Quick Menu Grid -->
+        <div class="bg-white rounded-2xl border border-mist shadow-sm p-5 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold text-amber-700 uppercase tracking-wider">3F 出境安檢後・全新 300 席美食廣場</span>
+              <h3 class="text-base font-bold text-ink mt-0.5">🍜 HAKATA FOOD HALL（8 大九州名店・登機前最後一餐！）</h3>
+            </div>
+            <button onclick="selectZone('z_foodhall')" class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold transition no-print">
+              📍 在 3F 地圖上標出位置
+            </button>
+          </div>
+          <div id="foodhall-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- ==================== MOBILE BOTTOM SWITCHER ==================== -->
+    <div class="lg:hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-[700] bg-ink/92 backdrop-blur-md text-white p-1 rounded-full shadow-xl border border-white/15 flex items-center gap-1 no-print">
+      <button id="mob-btn-map" onclick="setMobileView('map')" class="px-4 py-1.5 rounded-full text-xs font-bold transition bg-white text-ink">
+        🗺️ 離境地圖＆攻略
+      </button>
+      <button id="mob-btn-list" onclick="setMobileView('list')" class="px-4 py-1.5 rounded-full text-xs font-bold transition text-slate-200">
+        🛍️ 必逛商店清單
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== FULL TAX-REFUND STRATEGY MODAL ==================== -->
+  <div id="tax-modal" class="hidden fixed inset-0 z-[2000] bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 no-print" onclick="if(event.target === this) closeTaxGuideModal()">
+    <div class="bg-white rounded-2xl shadow-2xl border border-mist w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden pop-animate">
+      <div class="shrink-0 bg-gradient-to-r from-rose-700 to-onsen text-white px-5 py-4 flex items-start justify-between gap-3">
+        <div>
+          <span class="inline-flex px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-bold">2026/11/01 正式上路｜福岡機場實戰版</span>
+          <h2 class="text-base sm:text-lg font-bold mt-1">日本免稅新制「先付後退」機場操作全攻略</h2>
+        </div>
+        <button onclick="closeTaxGuideModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-sm font-bold shrink-0">✕</button>
+      </div>
+      <div class="flex-1 overflow-y-auto thin-scroll p-5 space-y-4 text-xs sm:text-sm">
+        <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 space-y-1.5">
+          <div class="font-bold text-rose-800">⚠️ 絕對記住這句話：「先海關確認、才能辦托運！」</div>
+          <p class="text-gray-700 leading-relaxed">
+            新制採「出境查驗後才退稅」，市區商店（如鳥栖 Outlet、天神藥妝、唐吉訶德、博多阪急）結帳時先付含稅價。到了福岡機場 3F，<strong>一定要先完成海關確認（機台或 VJW 專用 Wi-Fi）再排隊托運行李</strong>！若先托運又被抽中紅燈人工檢查，商品在行李輸送帶拿不出來就會直接退稅失敗！
+          </p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-blue-50 border border-beppu/20 space-y-2">
+          <div class="font-bold text-beppu">📶 免排隊神招：Visit Japan Web 專用 Wi-Fi 線上確認</div>
+          <p class="text-gray-700 leading-relaxed">福岡機場國際線 3F 出發大廳支援手機直接線上核驗，不用跟人排 KIOSK 機台：</p>
+          <div class="bg-white rounded-xl p-3 border border-beppu/20 flex items-center justify-between gap-2 text-xs">
+            <div class="font-mono">
+              <div><strong>Wi-Fi SSID：</strong>Customs_WiFi_For_TaxRefund</div>
+              <div><strong>連線密碼：</strong>jcustoms</div>
+            </div>
+            <button onclick="copyWifiCreds()" class="px-3 py-1.5 rounded-lg bg-beppu hover:bg-beppuDark text-white font-bold transition shrink-0">一鍵複製</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div class="p-3.5 rounded-xl bg-washi border border-mist space-y-1">
+            <div class="font-bold text-ink">📦 取消透明密封袋，但不可拆封！</div>
+            <p class="text-gray-700 leading-relaxed">新制不再強制將藥妝零食封進透明塑膠袋，整理行李更省空間；但離境前仍嚴禁拆封食用，並須留意「同一收據連坐制」。</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1">
+            <div class="font-bold text-emerald-900">🛍️ 管制區內免稅店直接免稅！</div>
+            <p class="text-gray-700 leading-relaxed">過了安檢與出境審查後，在 3F 管制區內免稅店（伴手禮、菸酒、香氛、Air BicCamera）結帳皆為<strong>直接免稅價</strong>，且液體／酒類可直接提上機！</p>
+          </div>
+        </div>
+      </div>
+      <div class="shrink-0 bg-washi border-t border-mist px-5 py-3 flex items-center justify-between gap-2 text-xs">
+        <span class="text-gray-600">📌 建議預留起飛前 2.5–3 小時抵達國際線 3F</span>
+        <button onclick="closeTaxGuideModal()" class="px-4 py-1.5 rounded-xl bg-beppu hover:bg-beppuDark text-white font-bold transition">了解，看機場平面圖！</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. FLIGHT BATCH DATA (Synced with Day 5: 2027/01/12 CI117 & BR103)
+    // =========================================================================
+    const FLIGHTS = {
+      CI: {
+        name: '中華航空',
+        code: 'CI117',
+        depart: '20:35 福岡起飛 → 22:20 桃園',
+        steps: [
+          { time: '16:45', title: '博多站最晚出發', desc: '地鐵機場線 6 分抵國內線 → 1F 轉免費接駁車約 15 分至國際線 1F。', tone: 'neutral' },
+          { time: '17:20', title: '① 3F 海關退稅確認', desc: '先連 VJW 專用 Wi-Fi 或刷 KIOSK 機台，綠燈過關（紅燈則受檢）！', tone: 'tax' },
+          { time: '17:45', title: '② 華航報到＆托運', desc: '辦理 CI117 托運後過 Smart Lane 智慧安檢（筆電免拿出）。', tone: 'beppu' },
+          { time: '18:20–19:45', title: '③ 4倍大免稅＆晚餐', desc: '逛 YAGURA 伴手禮、Air BicCamera，於 HAKATA FOOD HALL 吃晚餐！', tone: 'duty' },
+          { time: '20:00', title: '④ 抵達登機口登機', desc: '預留 10 分鐘步行至登機門（20:35 準時起飛返台）。', tone: 'neutral' }
+        ]
+      },
+      BR: {
+        name: '長榮航空',
+        code: 'BR103',
+        depart: '19:00 福岡起飛 → 20:40 桃園',
+        steps: [
+          { time: '15:15', title: '博多站最晚出發', desc: '地鐵機場線 6 分抵國內線 → 1F 轉免費接駁車約 15 分至國際線 1F。', tone: 'neutral' },
+          { time: '15:50', title: '① 3F 海關退稅確認', desc: '先連 VJW 專用 Wi-Fi 或刷 KIOSK 機台，綠燈過關（紅燈則受檢）！', tone: 'tax' },
+          { time: '16:15', title: '② 長榮報到＆托運', desc: '辦理 BR103 托運後過 Smart Lane 智慧安檢（筆電免拿出）。', tone: 'beppu' },
+          { time: '16:50–18:10', title: '③ 4倍大免稅＆輕食', desc: '搶買 ButterButler、博多通饅頭、Le Labo，並於美食街吃拉麵／雞皮！', tone: 'duty' },
+          { time: '18:25', title: '④ 抵達登機口登機', desc: '預留 10 分鐘步行至登機門（19:00 準時起飛返台）。', tone: 'neutral' }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 2. TERMINAL ZONES & MUST-VISIT SHOPS DATABASE (2025 Renewal + 2026/11 Tax)
+    // =========================================================================
+    const CATS = {
+      all:     { label: '全部精選 (11)', color: '#1B4D7A' },
+      tax:     { label: '🧾 退稅與通關', color: '#DC2626' },
+      souvenir:{ label: '🎁 必買伴手禮', color: '#059669' },
+      luxury:  { label: '💄 精品香氛電器', color: '#7C3AED' },
+      food:    { label: '🍜 美食街', color: '#D97706' },
+      outside: { label: '🚌 管制區外/1F/4F', color: '#0284C7' }
+    };
+
+    const ZONES = [
+      // --- 3F BEFORE SECURITY (LANDSIDE) ---
+      {
+        id: 'z_tax_kiosk', floor: '3F', cat: 'tax', step: '①', icon: '🧾',
+        name: '海關退稅查驗區（KIOSK 機台＋人工櫃台）',
+        area: '3F 出發大廳・托運櫃檯旁【托運前必經！】',
+        hours: '配合國際線首末班機運行',
+        desc: '【離境最優先第一站！】配合 2026/11 日本免稅新制，所有在市區免稅購買（先付含稅）之商品，務必在「辦理行李托運之前」先來此完成海關電子確認。',
+        mustBuy: ['VJW 專用 Wi-Fi 線上秒確認', 'KIOSK 護照掃描機台', '紅燈人工查驗專用櫃台'],
+        tip: '大廳直接連 Wi-Fi「Customs_WiFi_For_TaxRefund」(密碼 jcustoms) 用 Visit Japan Web 操作最快，免排機台！免稅品建議放行李箱最上層備查。',
+        shoppable: false
+      },
+      {
+        id: 'z_checkin', floor: '3F', cat: 'tax', step: '②', icon: '🧳',
+        name: '航空公司報到＆行李托運櫃檯',
+        area: '3F 出發大廳中央（華航 CI117 / 長榮 BR103）',
+        hours: '通常起飛前 2.5–3 小時開櫃',
+        desc: '確認海關退稅亮「🟢 綠燈」或完成人工受檢後，即可至此辦理登機證與託運行李。大件液體（明太子軟管超過 100ml、九州燒酒、藥妝乳液）務必放托運！',
+        mustBuy: ['確認行動電源＆鋰電池隨身登機', '免稅退稅核驗通過再托運', '大廳旁設有 7-Eleven 可補貨'],
+        tip: '大廳設有自助行李秤重區；若行李超重可現場調整至隨身提袋，或把伴手禮留到管制區內再買（不計入托運重量！）。',
+        shoppable: false
+      },
+      {
+        id: 'z_security', floor: '3F', cat: 'tax', step: '③', icon: '🛂',
+        name: 'Smart Lane 智慧安檢＆自動化出境審查',
+        area: '3F 出發大廳中央北側入口',
+        hours: '依航班時段開放',
+        desc: '2025 年全面升級的高效率安檢通道！導入最新 3D CT X 光檢查設備，安檢時「筆電、平板與充電線不需從包包取出」，大幅縮短排隊時間，過完臉部辨識自動通關即直抵 4 倍大免稅天堂！',
+        mustBuy: ['液體每瓶須 ≤100ml 且裝 1L 夾鏈袋', '空保溫瓶可過安檢進內裝水', '筆電平板免掏出超省時'],
+        tip: '1/12 雖非假日但晚間台韓航班集中，建議預留 20–30 分鐘過安檢與護照查驗。',
+        shoppable: false
+      },
+
+      // --- 3F AFTER SECURITY (AIRSIDE — 2025 4x EXPANDED DUTY-FREE PARADISE!) ---
+      {
+        id: 'z_yagura', floor: '3F', cat: 'luxury', step: '④', icon: '🏮',
+        name: 'YAGURA 巨型地標＆國際精品香氛大道',
+        area: '3F 管制區內核心（Walk-through 環狀入口）',
+        hours: '約 07:30–21:00（依航班調整）',
+        desc: '過海關映入眼簾的就是高達 8.7 公尺的福岡傳統工藝地標「YAGURA」（融合八女提燈、博多織與酒樽）！周圍環繞 128 個免稅品牌，含日本機場罕見獨立大店！',
+        mustBuy: ['Le Labo / Aesop 文青香氛必搶', 'Onitsuka Tiger（鬼塚虎）＆ PORTER', 'ISSEY MIYAKE（三宅一生）＆ KENZO', 'SK-II / SHISEIDO / CPB 日系保養'],
+        tip: '管制區內免稅店全部直接免稅價結帳，不用再辦退稅手續！Le Labo 熱門香水常缺貨，進管制區先逛！',
+        shoppable: true
+      },
+      {
+        id: 'z_souvenir', floor: '3F', cat: 'souvenir', step: '⑤', icon: '🎁',
+        name: '必買伴手禮大道（お土産小町＆限定甜點區）',
+        area: '3F 管制區內中央～北區（近 50–54 登機口）',
+        hours: '約 07:30–21:00',
+        desc: '全九州＆全日本最強伴手禮一站免稅買齊！包含福岡排隊名產、機場限定西點，連北海道 ROYCE\' 生巧與白色戀人都有，還能上機前最後掃貨完全免占托運額度！',
+        mustBuy: ['明月堂 博多通饅頭 / 福太郎 明太子仙貝', 'ButterButler（機場限定草莓奶油千層酥）', '福砂屋長崎蛋糕 / 如水庵筑紫麻糬 / 一蘭拉麵', 'ROYCE\' 生巧克力 / 白色戀人 / 薯條三兄弟', 'XXOCOA / BUTTER&bee / 宗家源吉兆庵'],
+        tip: '強烈建議先上「福岡機場免税店官網」線上預購熱門商品，當天走專屬取貨櫃台免排結帳人龍！',
+        shoppable: true
+      },
+      {
+        id: 'z_sake', floor: '3F', cat: 'souvenir', step: '⑤+', icon: '🍶',
+        name: '九州清酒＆燒酎免稅試飲專區',
+        area: '3F 管制區內 YAGURA 旁酒類專區',
+        hours: '約 08:00–21:00',
+        desc: '愛酒人士的天堂！集結九州各地限定清酒、大分麥燒酎、鹿兒島芋燒酎與日本威士忌，設有專屬「免費試飲吧台」讓您先喝喜歡再買！',
+        mustBuy: ['九州限定清酒＆大分麥燒酎', '日本威士忌（響／山崎／白州視當日庫存）', '獺祭／梅酒禮盒（免稅價超划算）'],
+        tip: '在安檢「後」購買的免稅酒類會封入 STEBs 防拆袋，可直接手提上飛機，不占托運重量也不怕摔破！（台灣入境每人免稅酒額度 1.5 公升）。',
+        shoppable: true
+      },
+      {
+        id: 'z_foodhall', floor: '3F', cat: 'food', step: '⑥', icon: '🍜',
+        name: 'HAKATA FOOD HALL（全新 300 席美食廣場）',
+        area: '3F 管制區內中央南側（2025 新開幕！）',
+        hours: '約 08:00–21:00（L.O. 約 20:30）',
+        desc: '以「博多屋台街」為靈感打造的全新大型美食街，進駐 8 大排隊九州名店！無論是 CI117 吃晚餐或 BR103 吃傍晚輕食，登機前最後一刻還能再吃一次牛腸鍋、拉麵與螺旋雞皮！',
+        mustBuy: ['元祖牛腸鍋 樂天地（單人也能吃！）', '博多拉麵 幸ちゃん（小幸拉麵）', '竹乃屋（招牌螺旋雞皮串燒＋啤酒）', '海之食堂（長濱直送海鮮丼）＆ 釜喜利烏龍麵'],
+        tip: '晚間 18:00–19:30 為用餐尖峰，建議一進管制區先分頭找位或掃 QR Code 點餐，吃飽再逛旁邊電器與伴手禮！',
+        shoppable: true
+      },
+      {
+        id: 'z_biccamera', floor: '3F', cat: 'luxury', step: '⑦', icon: '⚡',
+        name: 'Air BicCamera / UNIQLO / 伊東屋 / 動漫區',
+        area: '3F 候機室全新商業區（近登機口動線）',
+        hours: '約 08:00–21:00',
+        desc: '九州機場首間 Air BicCamera 進駐！市區漏買的日本吹風機、電動刮鬍刀、耳機、行動電源與相機配件這裡直接免稅補齊；旁邊還有 UNIQLO、銀座百年文具「伊東屋」與 ENSKY 動漫周邊！',
+        mustBuy: ['Air BicCamera（吹風機／刮鬍刀／耳機免稅）', 'UNIQLO（日本價＋免稅最後補貨）', '伊東屋 Itoya（質感文具＆皮件）', 'ENSKY / MOOOSH（吉卜力／寶可夢小物）'],
+        tip: 'Air BicCamera 價格與市區幾乎同步且免去退稅麻煩，記得先準備好優惠券條碼（若有適用）並留意手提行李空間！',
+        shoppable: true
+      },
+      {
+        id: 'z_gates', floor: '3F', cat: 'tax', step: '⑧', icon: '🛫',
+        name: '登機口候機區（Gates 50–58）＆飲水充電區',
+        area: '3F 管制區內北翼～南翼長廊',
+        hours: '依航班登機時間',
+        desc: '翻新後候機座椅全面增設 USB / AC 插座、寬敞全景落地窗與免費冷熱飲水機。請務必於起飛前 35–40 分鐘抵達指定登機口（華航／長榮常停靠 52–57 號門一帶，以當日登機證為準）。',
+        mustBuy: ['免費飲水機裝滿溫開水上機', '座位附插座幫手機充飽電', '確認隨身免稅提袋不遺漏'],
+        tip: '從免稅核心區走到最遠端登機門約需 6–8 分鐘，買伴手禮結帳請抓好餘裕時間！',
+        shoppable: false
+      },
+
+      // --- 1F & 4F LANDSIDE ---
+      {
+        id: 'z_1f_gacha', floor: '1F', cat: 'outside', step: '1F', icon: '🎰',
+        name: '1F 接駁車抵達口＆「Gacha World」500 台扭蛋區',
+        area: '1F 抵達大廳＆室內巴士轉運站（管制區外）',
+        hours: '扭蛋區約 07:00–21:30',
+        desc: '從國內線搭免費接駁巴士抵國際線就在 1F 下車！大廳翻新後設有以「和風」為主題、多達 500 台以上機台的「Gacha World 扭蛋世界」，口袋剩下幾百圓銅板在這裡花光最療癒！',
+        mustBuy: ['500+ 台最新日本扭蛋（消滅日圓硬幣！）', '免費連絡巴士上下客處', '7-Eleven / 行李宅配櫃台'],
+        tip: '下車後若時間緊迫，請直接搭大型電梯直衝 3F 先辦海關退稅確認，切勿在 1F 扭蛋忘記時間喔！',
+        shoppable: true
+      },
+      {
+        id: 'z_4f_deck', floor: '4F', cat: 'outside', step: '4F', icon: '🔭',
+        name: '4F 免費送迎觀景台＆管制區外休憩區',
+        area: '4F 頂樓（管制區外・免費入場）',
+        hours: '07:00–21:30',
+        desc: '若提早超過 3 小時抵達機場、航空公司尚未開櫃時的最佳放空去處！可近距離觀賞國際線客機起降與跑道夕陽（1 月 17:25 日落超美！），樓層亦設有祈禱室與休憩座位。',
+        mustBuy: ['免費近距離拍飛機起降', '1 月黃昏跑道夕陽景緻', '提早到開櫃前吹暖氣休息'],
+        tip: '1 月室外觀景台海風偏冷，拍照請穿好外套；一旦接近開櫃時間就立刻下 3F 搶先辦退稅！',
+        shoppable: false
+      }
+    ];
+
+    const FOODHALL_SHOPS = [
+      { name: '元祖牛腸鍋 樂天地', icon: '🍲', tag: '福岡靈魂鍋物', desc: '登機前也能大啖熱呼呼韭菜牛腸鍋！提供 1 人份定食超貼心。' },
+      { name: '博多拉麵 幸ちゃん', icon: '🍜', tag: '正統豚骨拉麵', desc: '博多一幸舍直系品牌，濃郁順口豚骨湯頭配細麵，5 分鐘快速上桌。' },
+      { name: '竹乃屋 雞皮＆鰻魚', icon: '🍢', tag: '必點螺旋雞皮', desc: '烤得酥香彈牙的博多ぐるぐる雞皮串燒＋香烤鰻魚飯，配生啤絕讚！' },
+      { name: '海之食堂 海鮮丼', icon: '🍣', tag: '長濱魚市直送', desc: '滿碗鮮甜生魚片與炙燒海鮮丼，收服離境前最後一口海味。' },
+      { name: '釜喜利烏龍麵', icon: '🥢', tag: '糸島小麥名店', desc: '福岡超人氣排隊烏龍麵進駐機場，Q 彈滑順、清湯暖胃好消化。' },
+      { name: '屋台 〇まるに', icon: '🥟', tag: '博多屋台風味', desc: '重現屋台氣氛！招牌酥脆天婦羅丼、肉汁煎餃與暖心飯糰。' },
+      { name: '和心炸豬排 杏子', icon: '🍱', tag: '酥脆國產豬排', desc: '嚴選九州產豬肉現炸多汁厚切豬排，附高麗菜絲超飽足。' },
+      { name: 'Reilly (レイリー)', icon: '☕', tag: '漢堡排＆咖啡', desc: '想輕鬆喝杯咖啡配多汁漢堡排或甜點歇腳的首選！' }
+    ];
+
+    const TAX_CHECKLIST_DEFAULT = [
+      { id: 'tc1', text: '護照放隨身外套／小包（海關退稅＋報到＋免稅店都會一直用到）', checked: false },
+      { id: 'tc2', text: '所有市區免稅商品保持「完全未拆封／未食用」（防整張收據連坐不退！）', checked: false },
+      { id: 'tc3', text: '免稅商品集中放行李箱最上層或獨立袋（萬一紅燈抽檢 10 秒開箱）', checked: false },
+      { id: 'tc4', text: '抵達 3F「先完成 VJW 專用 Wi-Fi 或 KIOSK 海關確認」，亮綠燈再去托運！', checked: false },
+      { id: 'tc5', text: '行動電源／鋰電池全部改放隨身背包；>100ml 液體＆明太子軟管放托運', checked: false },
+      { id: 'tc6', text: '確認信用卡／日圓現金備妥，衝 3F 管制區內 4 倍大免稅區與美食街！', checked: false }
+    ];
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT
+    // =========================================================================
+    const STORAGE_KEY = 'junwei_fukuoka_airport_v1';
+    let state = {
+      flight: 'CI',
+      floor: '3F',
+      category: 'all',
+      selectedZoneId: 'z_tax_kiosk',
+      lightSim: 'green',
+      wishlistIds: [],
+      taxChecklist: JSON.parse(JSON.stringify(TAX_CHECKLIST_DEFAULT)),
+      mobileView: 'map'
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed };
+          if (!Array.isArray(state.taxChecklist) || state.taxChecklist.length !== TAX_CHECKLIST_DEFAULT.length) {
+            state.taxChecklist = JSON.parse(JSON.stringify(TAX_CHECKLIST_DEFAULT));
+          }
+        }
+      } catch (e) { console.warn('Load state failed:', e); }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          flight: state.flight,
+          wishlistIds: state.wishlistIds,
+          taxChecklist: state.taxChecklist
+        }));
+      } catch (e) { console.warn('Save state failed:', e); }
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'bg-ink/95 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-xl border border-white/15 pop-animate';
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => el.remove(), 300);
+      }, 2600);
+    }
+
+    function copyWifiCreds() {
+      const text = 'SSID: Customs_WiFi_For_TaxRefund / 密碼: jcustoms';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('已複製 VJW 退稅專用 Wi-Fi 資訊 📶'));
+      } else {
+        showToast('SSID: Customs_WiFi_For_TaxRefund｜密碼: jcustoms');
+      }
+    }
+
+    // =========================================================================
+    // 4. FLIGHT TIMELINE & HEADER RENDERING
+    // =========================================================================
+    function setFlight(code) {
+      state.flight = code;
+      saveState();
+      renderFlightUI();
+      showToast(`已切換為 ${FLIGHTS[code].name} ${FLIGHTS[code].code} 離境時間軸 ✈️`);
+    }
+
+    function renderFlightUI() {
+      const f = FLIGHTS[state.flight];
+      document.getElementById('header-flight-summary').textContent =
+        `${f.name} ${f.code}｜${f.depart}・先辦海關退稅確認 ➔ 托運 ➔ 4 倍大免稅血拚！`;
+      document.getElementById('timeline-flight-pill').textContent = `✈️ ${f.name} ${f.code}`;
+
+      ['CI', 'BR'].forEach(c => {
+        const b = document.getElementById(`btn-flight-${c}`);
+        b.className = `px-2 sm:px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${
+          state.flight === c ? 'bg-amber-400 text-beppuDark shadow-sm' : 'text-blue-100 hover:text-white'
+        }`;
+      });
+
+      const toneStyle = {
+        tax: 'bg-rose-50 border-rose-300 text-rose-900',
+        beppu: 'bg-blue-50 border-beppu/30 text-beppuDark',
+        duty: 'bg-emerald-50 border-emerald-300 text-emerald-950',
+        neutral: 'bg-washi border-mist text-ink'
+      };
+
+      document.getElementById('flight-timeline-grid').innerHTML = f.steps.map(s => `
+        <div class="rounded-xl p-3 border ${toneStyle[s.tone]} space-y-1">
+          <div class="text-xs font-extrabold">${s.time}</div>
+          <div class="text-xs font-bold leading-snug">${s.title}</div>
+          <p class="text-[11px] opacity-85 leading-relaxed">${s.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 5. INTERACTIVE SVG FLOOR MAPS (3F MAIN / 1F ARRIVAL & GACHA / 4F DECK)
+    // =========================================================================
+    function setFloor(floor) {
+      state.floor = floor;
+      document.querySelectorAll('.floor-btn').forEach(btn => {
+        const active = btn.dataset.floor === floor;
+        btn.className = `floor-btn px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+          active ? 'bg-beppu text-white shadow-sm' : 'text-gray-600 hover:text-beppu'
+        }`;
+      });
+      renderTerminalSVG();
+    }
+
+    function renderTerminalSVG() {
+      const el = document.getElementById('terminal-svg-container');
+      const sel = state.selectedZoneId;
+
+      if (state.floor === '3F') {
+        el.innerHTML = `
+          <svg viewBox="0 0 920 440" class="w-full h-auto select-none">
+            <defs>
+              <linearGradient id="airsideBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#F0FDF4" />
+                <stop offset="100%" stop-color="#EFF6FF" />
+              </linearGradient>
+              <linearGradient id="landsideBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FFF7ED" />
+                <stop offset="100%" stop-color="#FEF2F2" />
+              </linearGradient>
+            </defs>
+
+            <!-- TOP HALF: AIRSIDE (AFTER SECURITY — 4x EXPANDED DUTY FREE & GATES) -->
+            <rect x="14" y="14" width="892" height="236" rx="18" fill="url(#airsideBg)" stroke="#86EFAC" stroke-width="2" />
+            <text x="30" y="36" fill="#047857" font-size="12" font-weight="800">✈️ 3F 管制區內（安檢＆出境審查後｜2025 擴大 4 倍免稅購物＆美食天堂・結帳直接免稅！）</text>
+
+            <!-- Gate Strip (Top Edge) -->
+            <g class="svg-zone ${sel === 'z_gates' ? 'is-active' : ''}" onclick="selectZone('z_gates')">
+              <rect class="zone-box" x="30" y="46" width="860" height="36" rx="10" fill="#1B4D7A" stroke="#FFFFFF" stroke-width="2" />
+              <text x="460" y="69" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">🛫 ⑧ 登機口長廊 Gates 50 ～ 58（全面增設插座＆免費飲水機・起飛前 35–40 分抵達）</text>
+            </g>
+
+            <!-- Airside Zone 1: Souvenir Boulevard (Top-Left) -->
+            <g class="svg-zone ${sel === 'z_souvenir' ? 'is-active' : ''}" onclick="selectZone('z_souvenir')">
+              <rect class="zone-box" x="30" y="96" width="230" height="138" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2.2" />
+              <text x="44" y="118" fill="#047857" font-size="12.5" font-weight="800">🎁 ⑤ 必買伴手禮大道</text>
+              <text x="44" y="135" fill="#065F46" font-size="10.5" font-weight="700">（お土産小町＆限定甜點區）</text>
+              <text x="44" y="156" fill="#334155" font-size="10.5">• 博多通饅頭 / 明太子仙貝</text>
+              <text x="44" y="173" fill="#334155" font-size="10.5">• ButterButler 限定千層酥</text>
+              <text x="44" y="190" fill="#334155" font-size="10.5">• 福砂屋 / 筑紫麻糬 / 一蘭</text>
+              <text x="44" y="207" fill="#334155" font-size="10.5">• ROYCE' / 白色戀人 / 薯條三兄弟</text>
+              <text x="44" y="224" fill="#059669" font-size="10" font-weight="700">💡 官網先預購走取貨口免排隊！</text>
+            </g>
+
+            <!-- Airside Zone 2: YAGURA Centerpiece & Luxury/Fragrance -->
+            <g class="svg-zone ${sel === 'z_yagura' ? 'is-active' : ''}" onclick="selectZone('z_yagura')">
+              <rect class="zone-box" x="276" y="96" width="214" height="84" rx="14" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2.2" />
+              <text x="383" y="117" text-anchor="middle" fill="#6D28D9" font-size="12" font-weight="800">🏮 ④ YAGURA 地標＆精品香氛</text>
+              <text x="383" y="136" text-anchor="middle" fill="#334155" font-size="10.5">Le Labo・Aesop・鬼塚虎</text>
+              <text x="383" y="153" text-anchor="middle" fill="#334155" font-size="10.5">PORTER・三宅一生・SK-II / CPB</text>
+              <text x="383" y="170" text-anchor="middle" fill="#7C3AED" font-size="10" font-weight="700">Walk-through 環狀超好逛！</text>
+            </g>
+
+            <!-- Airside Zone 2B: Sake Tasting -->
+            <g class="svg-zone ${sel === 'z_sake' ? 'is-active' : ''}" onclick="selectZone('z_sake')">
+              <rect class="zone-box" x="276" y="188" width="214" height="46" rx="12" fill="#FFFBEB" stroke="#059669" stroke-width="2" />
+              <text x="383" y="208" text-anchor="middle" fill="#047857" font-size="11.5" font-weight="800">🍶 ⑤+ 九州清酒＆燒酎試飲區</text>
+              <text x="383" y="224" text-anchor="middle" fill="#475569" font-size="10">免費試喝！免稅瓶裝可直接帶上機</text>
+            </g>
+
+            <!-- Airside Zone 3: HAKATA FOOD HALL -->
+            <g class="svg-zone ${sel === 'z_foodhall' ? 'is-active' : ''}" onclick="selectZone('z_foodhall')">
+              <rect class="zone-box" x="506" y="96" width="196" height="138" rx="14" fill="#FFFBEB" stroke="#D97706" stroke-width="2.2" />
+              <text x="604" y="118" text-anchor="middle" fill="#B45309" font-size="12" font-weight="800">🍜 ⑥ HAKATA FOOD HALL</text>
+              <text x="604" y="135" text-anchor="middle" fill="#92400E" font-size="10.5" font-weight="700">全新 300 席九州 8 大名店</text>
+              <text x="520" y="156" fill="#334155" font-size="10.5">• 元祖牛腸鍋 樂天地</text>
+              <text x="520" y="173" fill="#334155" font-size="10.5">• 幸ちゃん拉麵 / 釜喜利烏龍</text>
+              <text x="520" y="190" fill="#334155" font-size="10.5">• 竹乃屋螺旋雞皮 / 海之食堂</text>
+              <text x="520" y="207" fill="#334155" font-size="10.5">• 屋台まるに / 杏子 / Reilly</text>
+              <text x="604" y="224" text-anchor="middle" fill="#D97706" font-size="10" font-weight="700">登機前吃飽喝足！</text>
+            </g>
+
+            <!-- Airside Zone 4: Air BicCamera & UNIQLO -->
+            <g class="svg-zone ${sel === 'z_biccamera' ? 'is-active' : ''}" onclick="selectZone('z_biccamera')">
+              <rect class="zone-box" x="716" y="96" width="174" height="138" rx="14" fill="#EEF2FF" stroke="#7C3AED" stroke-width="2.2" />
+              <text x="803" y="118" text-anchor="middle" fill="#5B21B6" font-size="12" font-weight="800">⚡ ⑦ 電器＆潮流商區</text>
+              <text x="803" y="135" text-anchor="middle" fill="#6D28D9" font-size="10.5" font-weight="700">九州機場首間進駐！</text>
+              <text x="728" y="157" fill="#334155" font-size="10.5">• Air BicCamera 電器</text>
+              <text x="728" y="174" fill="#334155" font-size="10.5">• UNIQLO 服飾補給</text>
+              <text x="728" y="191" fill="#334155" font-size="10.5">• 伊東屋 Itoya 文具</text>
+              <text x="728" y="208" fill="#334155" font-size="10.5">• ENSKY 動漫周邊</text>
+              <text x="803" y="224" text-anchor="middle" fill="#5B21B6" font-size="10" font-weight="700">直接免稅價補齊漏買</text>
+            </g>
+
+            <!-- SECURITY BARRIER LINE -->
+            <line x1="18" y1="262" x2="902" y2="262" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="8 6" />
+            <g class="svg-zone ${sel === 'z_security' ? 'is-active' : ''}" onclick="selectZone('z_security')">
+              <rect class="zone-box" x="285" y="244" width="350" height="36" rx="18" fill="#DC2626" stroke="#FFFFFF" stroke-width="2.5" />
+              <text x="460" y="267" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">🛂 ③ Smart Lane 智慧安檢＆出境審查（筆電免掏出！）▲</text>
+            </g>
+
+            <!-- BOTTOM HALF: LANDSIDE (BEFORE SECURITY — TAX REFUND FIRST, THEN CHECK-IN!) -->
+            <rect x="14" y="288" width="892" height="138" rx="18" fill="url(#landsideBg)" stroke="#FDBA74" stroke-width="2" />
+            <text x="30" y="310" fill="#9A3412" font-size="12" font-weight="800">🧳 3F 出發報到大廳（管制區外｜⚠️ 請務必依 ① ➔ ② ➔ ③ 順序辦理！）</text>
+
+            <!-- STEP 1: TAX REFUND KIOSK & CUSTOMS (HIGHLIGHTED PULSE!) -->
+            <g class="svg-zone ${sel === 'z_tax_kiosk' ? 'is-active' : ''}" onclick="selectZone('z_tax_kiosk')">
+              <rect class="zone-box tax-pulse" x="30" y="322" width="355" height="90" rx="14" fill="#FEF2F2" stroke="#DC2626" stroke-width="3" />
+              <text x="46" y="345" fill="#B91C1C" font-size="13" font-weight="800">🚨 ① 海關退稅查驗區【托運前最先辦！】</text>
+              <text x="46" y="365" fill="#1E242B" font-size="11" font-weight="700">方法 A：連 VJW 專用 Wi-Fi 手機線上秒確認（免排隊）</text>
+              <text x="46" y="383" fill="#1E242B" font-size="11" font-weight="700">方法 B：KIOSK 機台掃護照（🟢綠燈去托運 / 🔴紅燈旁側抽檢）</text>
+              <text x="46" y="401" fill="#DC2626" font-size="10.5" font-weight="800">※ 切記不可先托運行李，以免紅燈抽檢拿不出商品！</text>
+            </g>
+
+            <!-- Flow Arrow 1 -> 2 -->
+            <text x="410" y="373" text-anchor="middle" fill="#DC2626" font-size="24" font-weight="900">➔</text>
+
+            <!-- STEP 2: AIRLINE CHECK-IN COUNTERS -->
+            <g class="svg-zone ${sel === 'z_checkin' ? 'is-active' : ''}" onclick="selectZone('z_checkin')">
+              <rect class="zone-box" x="435" y="322" width="325" height="90" rx="14" fill="#EFF6FF" stroke="#1B4D7A" stroke-width="2.2" />
+              <text x="451" y="346" fill="#1B4D7A" font-size="13" font-weight="800">🧳 ② 華航 CI117 / 長榮 BR103 報到托運</text>
+              <text x="451" y="367" fill="#334155" font-size="11">• 確認退稅完成後，辦理登機證＆行李托運</text>
+              <text x="451" y="385" fill="#334155" font-size="11">• &gt;100ml 液體/軟管明太子放托運、行動電源隨身</text>
+              <text x="451" y="403" fill="#1B4D7A" font-size="10.5" font-weight="700">▲ 辦完後直接向上進入中央「③ 智慧安檢口」！</text>
+            </g>
+
+            <!-- Elevator / Escalator Entrance from 1F & to 4F -->
+            <g class="svg-zone" onclick="setFloor('1F'); selectZone('z_1f_gacha');">
+              <rect x="778" y="322" width="112" height="41" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.8" />
+              <text x="834" y="341" text-anchor="middle" fill="#0369A1" font-size="10.5" font-weight="800">🛗 往 1F 接駁車</text>
+              <text x="834" y="355" text-anchor="middle" fill="#0369A1" font-size="9.5">＆ 500 台扭蛋區</text>
+            </g>
+            <g class="svg-zone" onclick="setFloor('4F'); selectZone('z_4f_deck');">
+              <rect x="778" y="371" width="112" height="41" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.8" />
+              <text x="834" y="390" text-anchor="middle" fill="#0369A1" font-size="10.5" font-weight="800">🔭 往 4F 觀景台</text>
+              <text x="834" y="404" text-anchor="middle" fill="#0369A1" font-size="9.5">免費看飛機休憩</text>
+            </g>
+          </svg>
+        `;
+      } else if (state.floor === '1F') {
+        el.innerHTML = `
+          <svg viewBox="0 0 920 280" class="w-full h-auto select-none">
+            <rect x="14" y="14" width="892" height="252" rx="18" fill="#F0F9FF" stroke="#7DD3FC" stroke-width="2" />
+            <text x="32" y="40" fill="#0369A1" font-size="13" font-weight="800">🚌 1F 抵達大廳＆交通轉運層（從博多／國內線免費接駁車抵此下車！）</text>
+
+            <rect x="34" y="64" width="250" height="176" rx="14" fill="#FFFFFF" stroke="#0284C7" stroke-width="2" />
+            <text x="159" y="96" text-anchor="middle" fill="#0369A1" font-size="13" font-weight="800">🚌 免費連絡巴士下客站</text>
+            <text x="159" y="122" text-anchor="middle" fill="#334155" font-size="11">博多站搭地鐵機場線 (6分)</text>
+            <text x="159" y="140" text-anchor="middle" fill="#334155" font-size="11">➔ 福岡機場國內線 1F</text>
+            <text x="159" y="158" text-anchor="middle" fill="#334155" font-size="11">➔ 轉乘免費連絡巴士 (約15分)</text>
+            <text x="159" y="184" text-anchor="middle" fill="#C85A32" font-size="11" font-weight="800">直達國際線 1F 門口！</text>
+            <text x="159" y="214" text-anchor="middle" fill="#64748B" font-size="10">※ 也可從博多直接搭直達公車或計程車</text>
+
+            <text x="312" y="158" text-anchor="middle" fill="#0284C7" font-size="24" font-weight="900">➔</text>
+
+            <g class="svg-zone ${sel === 'z_1f_gacha' ? 'is-active' : ''}" onclick="selectZone('z_1f_gacha')">
+              <rect class="zone-box" x="340" y="64" width="280" height="176" rx="14" fill="#FFFBEB" stroke="#D97706" stroke-width="2.5" />
+              <text x="480" y="96" text-anchor="middle" fill="#B45309" font-size="13.5" font-weight="800">🎰 Gacha World 扭蛋世界</text>
+              <text x="480" y="122" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="700">2025 全新登場・超過 500 台機台！</text>
+              <text x="480" y="148" text-anchor="middle" fill="#475569" font-size="11">口袋還有一堆 ¥100 日圓硬幣嗎？</text>
+              <text x="480" y="168" text-anchor="middle" fill="#475569" font-size="11">這裡是花光銅板帶回療癒紀念品的最後神地！</text>
+              <text x="480" y="206" text-anchor="middle" fill="#D97706" font-size="10.5" font-weight="800">旁有 7-Eleven ＆ 行李宅配服務櫃台</text>
+            </g>
+
+            <text x="648" y="158" text-anchor="middle" fill="#1B4D7A" font-size="24" font-weight="900">➔</text>
+
+            <g class="svg-zone" onclick="setFloor('3F'); selectZone('z_tax_kiosk');">
+              <rect x="676" y="64" width="210" height="176" rx="14" fill="#1B4D7A" stroke="#FFFFFF" stroke-width="2" />
+              <text x="781" y="106" text-anchor="middle" fill="#FDE047" font-size="14" font-weight="800">🛗 搭大型電梯直衝 3F</text>
+              <text x="781" y="136" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="700">（2F 為入境專用層，免停！）</text>
+              <text x="781" y="168" text-anchor="middle" fill="#BAE6FD" font-size="11">一到 3F 先去 ① 海關退稅查驗</text>
+              <text x="781" y="190" text-anchor="middle" fill="#BAE6FD" font-size="11">再辦華航 / 長榮行李托運！</text>
+              <rect x="711" y="204" width="140" height="24" rx="8" fill="#F59E0B" />
+              <text x="781" y="220" text-anchor="middle" fill="#123657" font-size="11" font-weight="800">點此回到 3F 主圖 ➔</text>
+            </g>
+          </svg>
+        `;
+      } else {
+        el.innerHTML = `
+          <svg viewBox="0 0 920 260" class="w-full h-auto select-none">
+            <rect x="14" y="14" width="892" height="232" rx="18" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2" />
+            <text x="32" y="40" fill="#1B4D7A" font-size="13" font-weight="800">✈️ 4F 免費送迎觀景台＆管制區外休憩層（提早抵達未開櫃時首選！）</text>
+
+            <g class="svg-zone ${sel === 'z_4f_deck' ? 'is-active' : ''}" onclick="selectZone('z_4f_deck')">
+              <rect class="zone-box" x="34" y="62" width="560" height="162" rx="14" fill="#FFFFFF" stroke="#1B4D7A" stroke-width="2.2" />
+              <text x="56" y="92" fill="#1B4D7A" font-size="14" font-weight="800">🔭 4F 免費送迎觀景台（眺望國際線跑道與飛機起降）</text>
+              <text x="56" y="118" fill="#334155" font-size="11.5">• 免費開放！視野開闊可拍客機滑行起飛，1 月約 17:25 日落晚霞絕美。</text>
+              <text x="56" y="140" fill="#334155" font-size="11.5">• 室內暖氣休息區與祈禱室，適合過早到機場還不能托運行李時歇腳。</text>
+              <text x="56" y="166" fill="#C85A32" font-size="11" font-weight="700">⚠️ 提醒：此層位在「管制區外」，熱鬧的免稅店與 HAKATA FOOD HALL 都在 3F 安檢過後喔！</text>
+              <text x="56" y="196" fill="#059669" font-size="11" font-weight="700">💡 建議開櫃前 15 分鐘就先搭電梯回 3F 辦完退稅確認，提早進 3F 管制區大逛特逛！</text>
+            </g>
+
+            <g class="svg-zone" onclick="setFloor('3F'); selectZone('z_tax_kiosk');">
+              <rect x="620" y="62" width="266" height="162" rx="14" fill="#1B4D7A" stroke="#FFFFFF" stroke-width="2" />
+              <text x="753" y="112" text-anchor="middle" fill="#FDE047" font-size="14" font-weight="800">⬇ 返回 3F 出發大廳</text>
+              <text x="753" y="142" text-anchor="middle" fill="#FFFFFF" font-size="11.5">辦理 ① 退稅查驗 ➔ ② 托運</text>
+              <text x="753" y="164" text-anchor="middle" fill="#BAE6FD" font-size="11">➔ ③ 安檢 ➔ 4 倍大免稅天堂</text>
+              <rect x="678" y="184" width="150" height="26" rx="8" fill="#F59E0B" />
+              <text x="753" y="201" text-anchor="middle" fill="#123657" font-size="11" font-weight="800">切回 3F 離境主圖 ➔</text>
+            </g>
+          </svg>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 6. SIDEBAR LIST, CATEGORY FILTER & ZONE DETAIL PANEL
+    // =========================================================================
+    function setCategory(cat) {
+      state.category = cat;
+      renderCategoryFilters();
+      renderShopList();
+    }
+
+    function renderCategoryFilters() {
+      document.getElementById('cat-filters').innerHTML = Object.entries(CATS).map(([k, cfg]) => {
+        const active = state.category === k;
+        return `
+          <button onclick="setCategory('${k}')" class="shrink-0 px-2.5 py-1 rounded-xl text-[11px] font-bold border transition ${
+            active ? 'text-white border-transparent shadow-sm' : 'bg-washi text-gray-600 border-mist hover:border-beppu'
+          }" style="${active ? `background:${cfg.color};` : ''}">${cfg.label}</button>
+        `;
+      }).join('');
+    }
+
+    function toggleWishlist(zoneId) {
+      const idx = state.wishlistIds.indexOf(zoneId);
+      if (idx >= 0) {
+        state.wishlistIds.splice(idx, 1);
+      } else {
+        state.wishlistIds.push(zoneId);
+        showToast('已加入「我的機場必逛清單」🛍️');
+      }
+      saveState();
+      renderShopList();
+      renderZoneDetail();
+    }
+
+    function renderShopList() {
+      const list = ZONES.filter(z => state.category === 'all' || z.cat === state.category);
+      document.getElementById('wishlist-count').textContent = `已加入必逛 ${state.wishlistIds.length} 區`;
+
+      document.getElementById('shop-list').innerHTML = list.map(z => {
+        const cfg = CATS[z.cat];
+        const isSel = state.selectedZoneId === z.id;
+        const isWish = state.wishlistIds.includes(z.id);
+        return `
+          <div id="zcard-${z.id}" onclick="selectZone('${z.id}')"
+            class="bg-white rounded-2xl p-2.5 border transition cursor-pointer flex items-center gap-2.5 ${
+              isSel ? 'border-beppu ring-2 ring-beppu/20 shadow-md' : 'border-mist hover:border-gray-300 shadow-sm'
+            }">
+            <div class="w-9 h-9 rounded-xl shrink-0 flex items-center justify-center text-white text-xs font-extrabold shadow-sm" style="background:${cfg.color}">
+              ${z.step}
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-1">
+                <h3 class="font-bold text-xs sm:text-sm text-ink truncate">${z.icon} ${z.name}</h3>
+                ${z.shoppable ? `
+                  <button onclick="event.stopPropagation(); toggleWishlist('${z.id}')" class="shrink-0 text-sm p-1 rounded-lg hover:bg-washi transition" title="加入我的必逛清單">
+                    ${isWish ? '⭐' : '☆'}
+                  </button>
+                ` : `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-washi border border-mist text-gray-600 shrink-0">${z.floor}</span>`}
+              </div>
+              <div class="text-[11px] text-gray-500 truncate mt-0.5">${z.area}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectZone(zoneId) {
+      const z = ZONES.find(x => x.id === zoneId);
+      if (!z) return;
+      state.selectedZoneId = zoneId;
+      if (state.floor !== z.floor) {
+        setFloor(z.floor);
+      } else {
+        renderTerminalSVG();
+      }
+      renderShopList();
+      renderZoneDetail();
+
+      if (window.innerWidth < 1024 && state.mobileView === 'list') {
+        setMobileView('map');
+      }
+    }
+
+    function renderZoneDetail() {
+      const z = ZONES.find(x => x.id === state.selectedZoneId) || ZONES[0];
+      const cfg = CATS[z.cat];
+      const isWish = state.wishlistIds.includes(z.id);
+
+      document.getElementById('zone-detail-panel').innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+          <div class="space-y-1.5 flex-1">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded-lg text-white text-[11px] font-bold" style="background:${cfg.color}">${z.floor}｜步驟 ${z.step}</span>
+              <span class="text-xs font-semibold text-gray-600">📍 ${z.area}</span>
+              <span class="text-[11px] text-beppu font-semibold">🕒 ${z.hours}</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-ink">${z.icon} ${z.name}</h3>
+            <p class="text-xs sm:text-sm text-gray-700 leading-relaxed">${z.desc}</p>
+          </div>
+          ${z.shoppable ? `
+            <button onclick="toggleWishlist('${z.id}')" class="shrink-0 px-3 py-2 rounded-xl border text-xs font-bold transition no-print ${
+              isWish ? 'bg-amber-50 border-amber-300 text-amber-900' : 'bg-white border-mist text-ink hover:border-beppu'
+            }">
+              ${isWish ? '⭐ 已加入必逛' : '☆ 加入我的必逛'}
+            </button>
+          ` : ''}
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3 pt-3 border-t border-mist text-xs">
+          <div class="space-y-1.5">
+            <div class="font-bold text-beppu">✨ 必買／必看重點清單</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${z.mustBuy.map(item => `<span class="px-2.5 py-1 rounded-lg bg-white border border-mist text-ink font-semibold">• ${item}</span>`).join('')}
+            </div>
+          </div>
+          <div class="p-3 rounded-xl bg-amber-50/80 border border-amber-200 text-amber-950 leading-relaxed">
+            <div class="font-bold text-amber-900 mb-0.5">💡 實戰攻略提醒</div>
+            ${z.tip}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 7. TAX TRAFFIC LIGHT SIMULATOR, CHECKLIST & FOOD HALL GRID
+    // =========================================================================
+    function setLightSim(mode) {
+      state.lightSim = mode;
+      const gBtn = document.getElementById('btn-sim-green');
+      const rBtn = document.getElementById('btn-sim-red');
+      gBtn.className = `px-3 py-1 rounded-lg text-xs font-bold border transition ${
+        mode === 'green' ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm' : 'bg-white text-gray-600 border-mist'
+      }`;
+      rBtn.className = `px-3 py-1 rounded-lg text-xs font-bold border transition ${
+        mode === 'red' ? 'bg-rose-600 text-white border-rose-600 shadow-sm' : 'bg-white text-gray-600 border-mist'
+      }`;
+
+      const out = document.getElementById('light-sim-output');
+      if (mode === 'green') {
+        out.className = 'text-xs leading-relaxed rounded-lg p-3 border bg-emerald-50 border-emerald-200 text-emerald-950';
+        out.innerHTML = '<strong>🟢 恭喜！顯示 Approved / Completed（免人工受檢）：</strong><br/>海關電子確認已完成！直接前往華航 CI117 / 長榮 BR103 櫃檯辦理報到與托運行李即可。退稅款會於數日～數週內自動退還至市區結帳時登記的信用卡／退稅管道！';
+      } else {
+        out.className = 'text-xs leading-relaxed rounded-lg p-3 border bg-rose-50 border-rose-200 text-rose-950';
+        out.innerHTML = '<strong>🔴 顯示 Not Completed（隨機抽中人工查驗）：</strong><br/>請勿先托運！直接帶著<strong>護照＋所有未拆封免稅商品</strong>走向旁側「海關人工查驗櫃台」，開箱給海關核對無誤後即可蓋章放行，接著再去航空公司托運！（這就是為什麼強烈建議免稅品先放行李箱最上層！）';
+      }
+    }
+
+    function toggleTaxCheck(id) {
+      const item = state.taxChecklist.find(x => x.id === id);
+      if (item) {
+        item.checked = !item.checked;
+        saveState();
+        renderTaxChecklist();
+      }
+    }
+
+    function renderTaxChecklist() {
+      document.getElementById('tax-checklist-box').innerHTML = state.taxChecklist.map(item => `
+        <label class="flex items-start gap-2.5 cursor-pointer p-2 rounded-xl bg-white/10 hover:bg-white/15 transition ${item.checked ? 'opacity-60 line-through' : ''}">
+          <input type="checkbox" ${item.checked ? 'checked' : ''} onchange="toggleTaxCheck('${item.id}')" class="mt-0.5 w-4 h-4 accent-amber-400 rounded shrink-0" />
+          <span class="leading-snug">${item.text}</span>
+        </label>
+      `).join('');
+    }
+
+    function renderFoodhallGrid() {
+      document.getElementById('foodhall-grid').innerHTML = FOODHALL_SHOPS.map(s => `
+        <div class="p-3 rounded-xl bg-washi border border-mist space-y-1">
+          <div class="flex items-center justify-between gap-1">
+            <span class="font-bold text-ink text-xs sm:text-sm">${s.icon} ${s.name}</span>
+          </div>
+          <div class="inline-block px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-bold">${s.tag}</div>
+          <p class="text-[11px] text-gray-600 leading-relaxed">${s.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 8. MOBILE VIEW SWITCHER & MODAL
+    // =========================================================================
+    function setMobileView(view) {
+      state.mobileView = view;
+      const side = document.getElementById('sidebar-panel');
+      const stage = document.getElementById('map-stage');
+      const bm = document.getElementById('mob-btn-map');
+      const bl = document.getElementById('mob-btn-list');
+
+      bm.className = `px-4 py-1.5 rounded-full text-xs font-bold transition ${view === 'map' ? 'bg-white text-ink' : 'text-slate-200'}`;
+      bl.className = `px-4 py-1.5 rounded-full text-xs font-bold transition ${view === 'list' ? 'bg-white text-ink' : 'text-slate-200'}`;
+
+      if (window.innerWidth < 1024) {
+        if (view === 'map') {
+          side.classList.add('hidden');
+          stage.classList.remove('hidden');
+        } else {
+          side.classList.remove('hidden');
+          stage.classList.add('hidden');
+        }
+      }
+    }
+
+    function openTaxGuideModal() { document.getElementById('tax-modal').classList.remove('hidden'); }
+    function closeTaxGuideModal() { document.getElementById('tax-modal').classList.add('hidden'); }
+
+    // =========================================================================
+    // 9. INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderFlightUI();
+      renderCategoryFilters();
+      renderShopList();
+      setFloor('3F');
+      renderZoneDetail();
+      setLightSim('green');
+      renderTaxChecklist();
+      renderFoodhallGrid();
+
+      if (window.innerWidth < 1024) {
+        setMobileView('map');
+      }
+
+      window.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          closeTaxGuideModal();
+          const nm = document.getElementById('nav-dropdown-menu');
+          if (nm) nm.classList.add('hidden');
+        }
+      });
+
+      document.addEventListener('click', e => {
+        const nm = document.getElementById('nav-dropdown-menu');
+        const btn = document.getElementById('btn-nav-menu');
+        if (nm && btn && !nm.contains(e.target) && !btn.contains(e.target)) nm.classList.add('hidden');
+      });
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth >= 1024) {
+          document.getElementById('sidebar-panel').classList.remove('hidden');
+          document.getElementById('map-stage').classList.remove('hidden');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>鳥栖 PREMIUM OUTLETS 購物攻略＆官方地圖導覽｜九州 5 天 4 夜 Day 3</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            washi: '#FAF8F5',
+            beppu: '#1B4D7A',
+            beppuDark: '#123657',
+            onsen: '#C85A32',
+            onsenLight: '#F6E7E0',
+            cali: '#0284C7',
+            sport: '#059669',
+            lux: '#7C3AED',
+            food: '#D97706',
+            ink: '#1E242B',
+            mist: '#E8E3DC'
+          },
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans TC"', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #FAF8F5;
+      color: #1E242B;
+      font-family: "Inter", "Noto Sans TC", sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .thin-scroll::-webkit-scrollbar { width: 6px; }
+    .thin-scroll::-webkit-scrollbar-track { background: transparent; }
+    .thin-scroll::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+
+    .svg-zone {
+      cursor: pointer;
+      transition: filter 0.18s ease, opacity 0.18s ease;
+    }
+    .svg-zone:hover {
+      filter: drop-shadow(0 4px 8px rgba(27, 77, 122, 0.3));
+    }
+    .svg-zone.is-selected rect.z-box {
+      stroke: #123657 !important;
+      stroke-width: 3.5px !important;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .pop-animate { animation: popIn 0.22s ease-out forwards; }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-onsen/20 selection:text-beppu">
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[3000] flex flex-col gap-2 pointer-events-none no-print"></div>
+
+  <!-- ==================== HERO HEADER ==================== -->
+  <header class="relative z-50 bg-gradient-to-br from-[#0F2C4C] via-beppu to-[#0369A1] text-white shadow-md">
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+      <svg class="w-full h-full opacity-10" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="caliGrid" width="48" height="48" patternUnits="userSpaceOnUse">
+            <path d="M 48 0 L 0 0 0 48" fill="none" stroke="white" stroke-width="0.9" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#caliGrid)" />
+      </svg>
+    </div>
+
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+        <div class="space-y-2.5">
+          <div class="inline-flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-bold">
+              🛍️ Day 3｜2027/01/10 (週日) 下午・九州最大美式 Outlet
+            </span>
+            <span class="px-2.5 py-1 rounded-full bg-amber-400/25 border border-amber-300/40 text-amber-100 text-xs font-bold">
+              🔥 1 月冬季新年折扣季
+            </span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+            鳥栖 PREMIUM OUTLETS 購物攻略＆官方地圖導覽
+          </h1>
+          <p class="text-xs sm:text-sm text-sky-100 leading-relaxed max-w-2xl">
+            依官方最新（2026.12.18 版）約 170 間櫃位平面圖彙整！單層南加州風情開放式園區，內建<strong>官方 PDF 平面圖、官方互動數位地圖、3 大不繞路血拚路線</strong>與個人必買排序清單。
+          </p>
+        </div>
+
+        <!-- Right Quick Nav & Free Wi-Fi Card -->
+        <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-3.5 sm:p-4 space-y-2.5 lg:w-[350px] shrink-0 no-print">
+          <div class="flex items-center justify-between gap-2">
+            <a href="./index.html" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold transition whitespace-nowrap">📖 回到旅遊指南</a>
+            <div class="flex items-center gap-1.5">
+              <div class="relative">
+                <button id="btn-nav-menu" onclick="document.getElementById('nav-dropdown-menu').classList.toggle('hidden')" class="px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold transition whitespace-nowrap flex items-center gap-1">
+                  <span>🧭 切換專題</span>
+                  <span class="text-[10px] opacity-75">▾</span>
+                </button>
+                <div id="nav-dropdown-menu" class="hidden absolute right-0 mt-2 w-52 bg-white text-ink rounded-2xl shadow-2xl border border-mist p-1.5 z-[1500] space-y-0.5">
+                  <a href="./map.html" class="flex items-center gap-2 px-2.5 py-2 rounded-xl hover:bg-amber-50 text-xs font-bold transition"><span>🗺️</span> 九州 5 日互動地圖</a>
+                  <a href="./yufuin.html" class="flex items-center gap-2 px-2.5 py-2 rounded-xl hover:bg-emerald-50 text-xs font-bold transition"><span>🌿</span> 湯布院不迷路街圖</a>
+                  <a href="./ropeway3d.html" class="flex items-center gap-2 px-2.5 py-2 rounded-xl hover:bg-sky-50 text-xs font-bold transition"><span>🚡</span> 別府纜車 3D 地形圖</a>
+                  <a href="./airport.html" class="flex items-center gap-2 px-2.5 py-2 rounded-xl hover:bg-rose-50 text-xs font-bold transition"><span>✈️</span> 福岡機場離境導覽</a>
+                </div>
+              </div>
+              <button onclick="window.print()" class="px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold transition" title="列印/PDF">🖨️</button>
+            </div>
+          </div>
+          <div class="bg-black/20 rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-xs">
+            <div class="min-w-0">
+              <div class="text-[10.5px] text-amber-200 font-bold">📶 園區免費 Wi-Fi（領電子優惠券必連！）</div>
+              <div class="font-mono text-[11px] text-white truncate">SSID: PO_Wi-Fi｜密碼: PremiumOutlets</div>
+            </div>
+            <button onclick="copyOutletWifi()" class="shrink-0 px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-beppuDark font-bold text-[11px] transition">複製</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== STICKY SECTION NAV ==================== -->
+  <nav class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-mist shadow-sm no-print">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6">
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-2.5 text-xs sm:text-sm font-bold">
+        <a href="#sec-overview" class="shrink-0 px-3 py-1.5 rounded-xl bg-washi hover:bg-beppu hover:text-white text-ink transition">⚡ 營業與攻略重點</a>
+        <a href="#sec-maps" class="shrink-0 px-3 py-1.5 rounded-xl bg-beppu text-white shadow-sm transition">🗺️ 官方 PDF＆互動數位地圖</a>
+        <a href="#sec-brands" class="shrink-0 px-3 py-1.5 rounded-xl bg-washi hover:bg-beppu hover:text-white text-ink transition">🛍️ 必逛品牌＆櫃位編號</a>
+        <a href="#sec-myplan" class="shrink-0 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 hover:bg-emerald-600 hover:text-white transition">
+          ⭐ 我的必買動線 (<span id="nav-wish-count">0</span>)
+        </a>
+        <a href="#sec-food" class="shrink-0 px-3 py-1.5 rounded-xl bg-washi hover:bg-beppu hover:text-white text-ink transition">🍜 美食街與甜點</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
+
+    <!-- ==================== SECTION 1: ESSENTIAL INFO & STRATEGY ==================== -->
+    <section id="sec-overview" class="space-y-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div class="bg-white rounded-2xl p-4 border border-mist shadow-sm border-l-4 border-l-beppu">
+          <div class="text-xs font-extrabold text-beppu uppercase tracking-wider">🕒 營業時間＆規模</div>
+          <div class="text-sm font-bold mt-1">商店＆美食街 10:00–20:00</div>
+          <p class="text-xs text-gray-600 mt-1 leading-relaxed">獨立餐廳 11:00–21:00｜單層開放式約 170 店，1/10 (日) 正常營業（僅 2 月公休 1 天）。</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-mist shadow-sm border-l-4 border-l-amber-500">
+          <div class="text-xs font-extrabold text-amber-700 uppercase tracking-wider">🎟️ 外國人優惠券先領！</div>
+          <div class="text-sm font-bold mt-1">中央服務中心「i」掃 QR</div>
+          <p class="text-xs text-gray-600 mt-1 leading-relaxed">從 P3 巴士橋進場直走即達中央服務中心 <strong>i</strong>，出示護照／掃描 QR Code 領額外 95 折起優惠！</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-mist shadow-sm border-l-4 border-l-rose-500">
+          <div class="text-xs font-extrabold text-rose-700 uppercase tracking-wider">🧾 2026/11 免稅新制</div>
+          <div class="text-sm font-bold mt-1">先付含稅・機場退稅</div>
+          <p class="text-xs text-gray-600 mt-1 leading-relaxed">同店同日未稅滿 ¥5,000 出示護照登錄，收據務必留存，Day 5 福岡機場<strong>托運前過海關確認</strong>！</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-mist shadow-sm border-l-4 border-l-emerald-600">
+          <div class="text-xs font-extrabold text-emerald-700 uppercase tracking-wider">🥩 Day 3 團體實戰提醒</div>
+          <div class="text-sm font-bold mt-1">停留 2.5–3 hr｜晚餐燒肉！</div>
+          <p class="text-xs text-gray-600 mt-1 leading-relaxed">1 月中旬正值冬季折扣＋週日人多，先衝目標大牌再逛小店；晚間還有<strong>福岡燒肉放題</strong>，下午點心別吃太撐！</p>
+        </div>
+      </div>
+
+      <!-- 4-Step Golden Shopping Strategy Strip -->
+      <div class="bg-white rounded-2xl border border-mist shadow-sm p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base sm:text-lg font-bold text-beppu flex items-center gap-2">
+            <span>🎯</span> 團體 2.5–3 小時「不迷路・最高效率」血拚 4 步驟
+          </h2>
+          <span class="text-xs font-semibold text-onsen bg-onsenLight px-2.5 py-1 rounded-full">📍 遊覽車通常停靠西側 P3 巴士區</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+          <div class="p-3.5 rounded-xl bg-washi border border-mist space-y-1">
+            <div class="font-extrabold text-beppu">00:00–00:10｜下車領券＋連 Wi-Fi</div>
+            <p class="text-gray-600 leading-relaxed">由 P3 連絡橋進園區，先直奔中央 <strong>Information Center「i」</strong>領外國人電子優惠券，順便確認公廁與集合點！</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-washi border border-mist space-y-1">
+            <div class="font-extrabold text-sport">00:10–01:20｜先掃北側或南側主力大牌</div>
+            <p class="text-gray-600 leading-relaxed">買鞋衝最北 <strong>Nike (#1810) / UA / Adidas</strong>；買包衝最南 <strong>Coach (#2210) / MK / 鬼塚虎</strong>，避免尺碼被搶光！</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-washi border border-mist space-y-1">
+            <div class="font-extrabold text-lux">01:20–02:15｜中段日系選品＋居家廚具</div>
+            <p class="text-gray-600 leading-relaxed">順路掃 <strong>Beams / United Arrows / The North Face / ReFa / Anker / 久世福 / 雙人牌</strong>，順向走絕不折返！</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-washi border border-mist space-y-1">
+            <div class="font-extrabold text-food">02:15–02:45｜喝咖啡買伴手禮準時集合</div>
+            <p class="text-gray-600 leading-relaxed">結帳預留 15 分排隊（週日免稅櫃台人較多），最後買杯 <strong>Starbucks / Lindt / Godiva</strong> 從容走回巴士！</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: INTEGRATED OFFICIAL MAPS HUB ==================== -->
+    <section id="sec-maps" class="bg-white rounded-2xl border border-mist shadow-md p-4 sm:p-6 space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-extrabold text-cali uppercase tracking-wider">Official Floor Maps & Interactive Digital Guide</span>
+          <h2 class="text-lg sm:text-xl font-bold text-ink mt-0.5">🗺️ 鳥栖 Outlet 官方最新 PDF 平面圖 × 互動數位地圖整合中心</h2>
+        </div>
+
+        <!-- 3 Map View Tabs -->
+        <div class="flex flex-wrap items-center gap-1.5 bg-washi p-1 rounded-xl border border-mist no-print">
+          <button onclick="setMapTab('pdf')" data-mtab="pdf" class="mtab-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">📄 官方最新 PDF 平面圖</button>
+          <button onclick="setMapTab('digital')" data-mtab="digital" class="mtab-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">📱 官方互動數位地圖</button>
+          <button onclick="setMapTab('routes')" data-mtab="routes" class="mtab-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">🧭 3 大不繞路動線圖</button>
+        </div>
+      </div>
+
+      <!-- ===== TAB A: OFFICIAL LATEST PDF FLOOR MAP (EMBEDDED LOCAL MIRROR + OFFICIAL LINK) ===== -->
+      <div id="map-panel-pdf" class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-blue-50/70 border border-beppu/20 rounded-xl px-4 py-2.5 text-xs">
+          <div class="text-beppu font-semibold">
+            📄 <strong>官方最新原版平面圖（2026.12.18 更新）</strong>：已內嵌離線副本，可直接縮放查每一間店的精確櫃位編號！
+          </div>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <a href="./tosu_floormap.pdf" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-beppu hover:bg-beppuDark text-white font-bold transition shadow-sm">
+              🔍 全螢幕開啟 PDF
+            </a>
+            <a href="./tosu_floormap.pdf" download="Tosu_Premium_Outlets_Floormap_202612.pdf" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition shadow-sm">
+              📥 下載離線 PDF
+            </a>
+            <a href="https://www.premiumoutlets.co.jp/tosu/brands/pdf/tosu.pdf" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-white hover:bg-gray-100 border border-beppu/30 text-beppu font-bold transition">
+              🌐 官網原始 PDF ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Embedded Native PDF Viewer (Same-Origin -> Zero X-Frame-Options Block!) -->
+        <div class="rounded-2xl border border-mist overflow-hidden bg-slate-100 shadow-inner">
+          <object data="./tosu_floormap.pdf#view=FitH" type="application/pdf" class="w-full h-[560px] sm:h-[680px]">
+            <iframe src="./tosu_floormap.pdf" class="w-full h-[560px] sm:h-[680px] border-0" title="鳥栖 PREMIUM OUTLETS 官方最新 PDF 平面圖"></iframe>
+            <div class="p-8 text-center space-y-3 bg-white">
+              <p class="text-sm font-bold text-ink">您的手機瀏覽器不支援直接內嵌預覽 PDF，請點擊下方按鈕直接開啟高清官方平面圖：</p>
+              <div class="flex justify-center gap-2">
+                <a href="./tosu_floormap.pdf" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-beppu text-white text-xs font-bold">📄 直接開啟官方 PDF 平面圖</a>
+                <a href="https://platinumaps.jp/d/premiumoutlets-tosu" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-cali text-white text-xs font-bold">📱 開啟官方互動數位地圖</a>
+              </div>
+            </div>
+          </object>
+        </div>
+      </div>
+
+      <!-- ===== TAB B: OFFICIAL INTERACTIVE DIGITAL MAP (PLATINUMAPS + OFFICIAL GOOGLE MAP EMBED) ===== -->
+      <div id="map-panel-digital" class="hidden space-y-4">
+        <!-- Prominent Official Digital Map Launch Banner (Platinumaps uses SAMEORIGIN protection) -->
+        <div class="bg-gradient-to-r from-[#0F2C4C] via-beppu to-[#0284C7] text-white rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-md">
+          <div class="space-y-1.5">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 text-[11px] font-bold">
+              ✨ 三菱地所 PREMIUM OUTLETS 官方 Platinumaps 數位地圖
+            </div>
+            <h3 class="text-base sm:text-lg font-bold">📱 官方互動式數位地圖（支援即時品牌搜尋、分類篩選與園區內 GPS 定位！）</h3>
+            <p class="text-xs text-sky-100 leading-relaxed max-w-2xl">
+              因官方 Platinumaps 系統設有瀏覽器安全保護（防 iframe 跨站嵌載），點擊右側按鈕即可直接以全螢幕啟動官方互動地圖，逛街現場開啟手機 GPS 就能即時看到「您目前正站在哪間店門口」！
+            </p>
+          </div>
+          <div class="flex flex-wrap lg:flex-col gap-2 shrink-0">
+            <a href="https://platinumaps.jp/d/premiumoutlets-tosu" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-beppuDark text-xs sm:text-sm font-extrabold transition shadow-md text-center flex items-center justify-center gap-1.5">
+              <span>📱</span> 開啟官方互動數位地圖 ↗
+            </a>
+            <div class="flex gap-2">
+              <a href="https://www.premiumoutlets.co.jp/cht/tosu/brands/?tab=1" target="_blank" rel="noopener noreferrer" class="flex-1 px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-bold transition text-center">
+                🇹🇼 繁中品牌搜尋 ↗
+              </a>
+              <a href="https://www.premiumoutlets.co.jp/cht/tosu/events/" target="_blank" rel="noopener noreferrer" class="flex-1 px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-bold transition text-center">
+                🔥 最新折扣活動 ↗
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Embedded Official Google Maps Satellite/Street View of Tosu Premium Outlets -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold text-beppu">🛰️ 鳥栖 PREMIUM OUTLETS 官方 Google 實景位置地圖（佐賀縣鳥栖市彌生が丘 8-1）</span>
+            <a href="https://www.google.com/maps/search/?api=1&query=33.4065,130.5116" target="_blank" rel="noopener noreferrer" class="text-cali font-bold hover:underline">在 Google 地圖開啟 ↗</a>
+          </div>
+          <div class="rounded-2xl border border-mist overflow-hidden shadow-sm h-[420px] bg-slate-100">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3330.647727651459!2d130.508696561511!3d33.406353573296116!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3541a28aff0f9491%3A0xd49843e65ca05ddd!2z6bOl5qCW44OX44Os44Of44Ki44Og44O744Ki44Km44OI44Os44OD44OI77yI44OQ44K577yJ!5e0!3m2!1szh-TW!2sjp"
+              class="w-full h-full border-0"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="鳥栖 PREMIUM OUTLETS Google 實景地圖">
+            </iframe>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== TAB C: INTERACTIVE SVG 3-ROUTE ZERO-BACKTRACK STRATEGY MAP ===== -->
+      <div id="map-panel-routes" class="hidden space-y-4">
+        <!-- Route Preset Switcher -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="setRoutePreset('sport')" data-rpreset="sport" class="rpreset-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition">👟 路線 A：運動戶外高 CP 線</button>
+            <button onclick="setRoutePreset('luxury')" data-rpreset="luxury" class="rpreset-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition">👜 路線 B：精品美妝廚具線</button>
+            <button onclick="setRoutePreset('lifestyle')" data-rpreset="lifestyle" class="rpreset-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition">🏡 路線 C：日系選品美食線</button>
+          </div>
+          <span class="text-xs text-gray-500">點擊圖中任一區域即可篩選該區必逛商店！</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="lg:col-span-2 overflow-x-auto rounded-2xl border border-mist bg-[#FBF9F6] p-3">
+            <div id="tosu-svg-map" class="min-w-[540px]">
+              <!-- Rendered dynamically by JS -->
+            </div>
+          </div>
+          <div id="route-preset-detail" class="bg-washi rounded-2xl border border-mist p-4 flex flex-col justify-between space-y-3 text-xs">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: VERIFIED MUST-VISIT & MUST-BUY BRANDS ==================== -->
+    <section id="sec-brands" class="space-y-4">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
+        <div>
+          <span class="text-xs font-extrabold text-onsen uppercase tracking-wider">Verified Against 2026.12.18 Official Map</span>
+          <h2 class="text-lg sm:text-xl font-bold text-ink mt-0.5">🛍️ 鳥栖 Outlet 必逛＆必買品牌全清單（附官方真實櫃位編號）</h2>
+          <p class="text-xs sm:text-sm text-gray-600 mt-0.5">點擊卡片右上角「☆ 加入必買」即可自動匯入下方個人血拚動線，由北到南排好順序絕不繞路！</p>
+        </div>
+
+        <!-- Live Brand Search -->
+        <div class="w-full md:w-72 no-print">
+          <input id="brand-search" type="text" oninput="renderBrands()" placeholder="🔍 搜尋品牌、商品或櫃位（例：Nike、鍋）" class="w-full px-3.5 py-2 rounded-xl border border-mist bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-beppu shadow-sm" />
+        </div>
+      </div>
+
+      <!-- Category & Zone Filters -->
+      <div class="flex flex-wrap items-center justify-between gap-2 no-print">
+        <div id="brand-cat-filters" class="flex flex-wrap gap-1.5">
+          <!-- Rendered by JS -->
+        </div>
+        <div id="brand-zone-filters" class="flex flex-wrap gap-1">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Brands Grid -->
+      <div id="brands-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 4: PERSONAL SMART SHOPPING ROUTE (NORTH -> SOUTH) ==================== -->
+    <section id="sec-myplan" class="bg-beppuDark text-white rounded-2xl p-5 sm:p-6 shadow-md space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold text-amber-300 uppercase tracking-wider">Smart Zero-Backtrack Planner</span>
+          <h2 class="text-lg sm:text-xl font-bold mt-0.5">⭐ 我的鳥栖必逛採買清單（自動依北 ➔ 中 ➔ 南順路排序！）</h2>
+          <p class="text-xs text-blue-200 mt-0.5">系統會把您收藏的品牌自動依地理位置排列，現場照編號逛完全不走回頭路。</p>
+        </div>
+        <div class="flex items-center gap-2 no-print">
+          <button onclick="applyQuickPack('popular')" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-beppuDark text-xs font-bold transition">⚡ 一鍵加入人氣 TOP 8</button>
+          <button onclick="clearWishlist()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold transition">清空</button>
+        </div>
+      </div>
+
+      <div id="myplan-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 5: FOOD COURT & RESTAURANTS ==================== -->
+    <section id="sec-food" class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="text-xs font-extrabold text-food uppercase tracking-wider">Food Court (10:00–20:00) & Restaurants (11:00–21:00)</span>
+          <h2 class="text-lg sm:text-xl font-bold text-ink mt-0.5">🍜 園區美食街、排隊餐廳與歇腳甜點攻略</h2>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold">
+          💡 提醒：Day 3 晚餐有福岡「日式燒肉放題 5000」，下午建議輕食共享留胃口！
+        </span>
+      </div>
+
+      <div id="food-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-white border-t border-mist mt-10 py-6 text-center text-xs text-gray-500">
+    <div class="max-w-6xl mx-auto px-4 space-y-1">
+      <p class="font-semibold text-beppu">竣為國際 2026 海外尾牙｜鳥栖 PREMIUM OUTLETS 互動購物導覽</p>
+      <p>櫃位編號與地圖依據官方 2026.12.18 版平面圖彙整・實際進駐品牌與折扣請以現場及 <a href="https://www.premiumoutlets.co.jp/cht/tosu/" target="_blank" rel="noopener noreferrer" class="underline text-cali">鳥栖 Outlet 官網</a> 為準</p>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. VERIFIED BRANDS DATABASE (Directly from 2026.12.18 Official PDF Map!)
+    //    zoneOrder: 1=North, 2=West, 3=Central/Palm, 4=East, 5=Water, 6=South
+    // =========================================================================
+    const ZONES_INFO = {
+      all:     { label: '全園區', color: '#1B4D7A' },
+      north:   { label: '北側 North Ave', color: '#059669' },
+      west:    { label: '西街 West St (巴士入口)', color: '#0284C7' },
+      central: { label: '中央 Palm / 美食街', color: '#D97706' },
+      east:    { label: '東街 East St', color: '#C85A32' },
+      water:   { label: '中南 Water Ave', color: '#0D9488' },
+      south:   { label: '南端 South Ave', color: '#7C3AED' }
+    };
+
+    const CATS_INFO = {
+      all:       { label: '全部品牌', color: '#1B4D7A' },
+      sport:     { label: '👟 運動＆戶外', color: '#059669' },
+      luxury:    { label: '👜 輕奢＆精品', color: '#7C3AED' },
+      fashion:   { label: '🧥 日系選品＆潮流', color: '#C85A32' },
+      lifestyle: { label: '🍳 廚具・3C・美妝・箱包', color: '#0284C7' }
+    };
+
+    const BRANDS = [
+      // --- 1. NORTH AVENUE (Sport & Outdoor Powerhouse) ---
+      {
+        id: 'nike', storeNo: '1810', zone: 'north', zoneOrder: 1, cat: 'sport', hot: true,
+        name: 'Nike（耐吉）', mustBuy: '氣墊慢跑鞋、Air Force、冬季連帽運動服',
+        tip: '全場排隊人氣王！鞋牆常有「再打 7 折」紅標清倉區，建議一到鳥栖先衝這間搶黃金尺碼。'
+      },
+      {
+        id: 'ua', storeNo: '1800', zone: 'north', zoneOrder: 1, cat: 'sport', hot: false,
+        name: 'Under Armour', mustBuy: '運動緊身衣、冬季保暖刷毛外套、訓練鞋',
+        tip: '就在 Nike 正隔壁，男裝運動服飾折扣幅度大，一次買滿件數常有折上折。'
+      },
+      {
+        id: 'arcteryx', storeNo: '1715', zone: 'north', zoneOrder: 1, cat: 'sport', hot: true,
+        name: 'Arc\'teryx 始祖鳥（期間限定）', mustBuy: 'Gore-Tex 機能風衣、羽絨中層、防潑水背包',
+        tip: '超稀有的日本 Outlet 期間限定店！戶外發燒友務必先去朝聖挖寶，熱門尺寸極易秒殺。'
+      },
+      {
+        id: 'columbia', storeNo: '1620', zone: 'north', zoneOrder: 1, cat: 'sport', hot: false,
+        name: 'Columbia 哥倫比亞', mustBuy: 'Omni-Heat 鋁點保暖外套、防滑雪靴、登山帽',
+        tip: 'CP 值極高的冬季保暖裝備，價差常達台灣專櫃 5–6 折！'
+      },
+      {
+        id: 'thermos', storeNo: '1630b', zone: 'north', zoneOrder: 1, cat: 'lifestyle', hot: false,
+        name: 'Thermos 膳魔師', mustBuy: '超輕量真空保溫瓶、悶燒罐、運動水壺',
+        tip: '日本定價本就親民，Outlet 價格往往不到台幣 500 元，送禮自用超划算。'
+      },
+      {
+        id: 'casio', storeNo: '1505', zone: 'north', zoneOrder: 1, cat: 'lifestyle', hot: false,
+        name: 'Casio Watch（G-Shock）', mustBuy: 'G-Shock 經典款、Baby-G、光動能商務錶',
+        tip: '北側東角，常有日本限定配色與農曆新年套組優惠！'
+      },
+      {
+        id: 'tommy', storeNo: '1700', zone: 'north', zoneOrder: 1, cat: 'fashion', hot: false,
+        name: 'Tommy Hilfiger', mustBuy: '經典針織毛衣、Polo 衫、輕羽絨背心',
+        tip: '美式休閒經典款尺碼齊全，搭配外國人優惠券再享折上折。'
+      },
+
+      // --- 2. WEST STREET (Bus Entrance Side) ---
+      {
+        id: 'nb', storeNo: '530', zone: 'west', zoneOrder: 2, cat: 'sport', hot: true,
+        name: 'New Balance', mustBuy: '日系復古跑鞋（574/2002R/996 等）、童鞋',
+        tip: '就在 P3 巴士入口南側不遠處！日本 NB 配色比台灣豐富，看到合腳碼數別猶豫。'
+      },
+      {
+        id: 'bape', storeNo: '130', zone: 'west', zoneOrder: 2, cat: 'fashion', hot: true,
+        name: 'A Bathing Ape Pirate Store (BAPE)', mustBuy: '猿人頭潮 T、鯊魚連帽外套、迷彩托特包',
+        tip: '九州潮人必逛！專售過季經典猿人服飾與限定包款，價格親民許多。'
+      },
+      {
+        id: 'toryburch', storeNo: '115', zone: 'west', zoneOrder: 2, cat: 'luxury', hot: true,
+        name: 'Tory Burch', mustBuy: 'Logo 經典芭蕾舞鞋、鏈條肩背包、短夾',
+        tip: '女性同仁最愛輕奢品牌之一，皮夾與托特包常有驚喜折扣價。'
+      },
+      {
+        id: 'armani', storeNo: '110', zone: 'west', zoneOrder: 2, cat: 'luxury', hot: false,
+        name: 'Armani（亞曼尼）', mustBuy: '質感西裝外套、皮帶、EA7 運動休閒服',
+        tip: '鄰近 Marni (#105) 與 Kenzo (#125)，西街北段精品一條街一次逛完。'
+      },
+      {
+        id: 'urbanresearch', storeNo: '525', zone: 'west', zoneOrder: 2, cat: 'fashion', hot: false,
+        name: 'Urban Research', mustBuy: '日系簡約冬季大衣、針織毛衣、質感包袋',
+        tip: '就在 New Balance 旁，1 月冬裝清倉常下殺 3–5 折，上班穿搭絕佳選擇。'
+      },
+      {
+        id: 'furla', storeNo: '550', zone: 'west', zoneOrder: 2, cat: 'luxury', hot: false,
+        name: 'Furla（芙拉）', mustBuy: '義大利真皮迷你斜背包、多色名片夾與零錢包',
+        tip: '皮革質感好、重量輕，送禮預算 NT$3,000–6,000 內的超值之選。'
+      },
+
+      // --- 3. CENTRAL / PALM AVENUE (Information Center & Food Court Hub) ---
+      {
+        id: 'unitedarrows', storeNo: '450', zone: 'central', zoneOrder: 3, cat: 'fashion', hot: true,
+        name: 'United Arrows', mustBuy: '日系大人感大衣、喀什米爾圍巾、男女裝選品',
+        tip: '位於美食街北側黃金位置，質感出眾，日本冬季折扣季 CP 值爆表！'
+      },
+      {
+        id: 'katespade', storeNo: '200', zone: 'central', zoneOrder: 3, cat: 'luxury', hot: false,
+        name: 'Kate Spade New York', mustBuy: '甜美撞色長短夾、通勤托特包、耳環飾品',
+        tip: '店門口常發送額外折扣券，與隔壁 Marc Jacobs (#205) 順路一起逛！'
+      },
+      {
+        id: 'refa', storeNo: '600', zone: 'central', zoneOrder: 3, cat: 'lifestyle', hot: true,
+        name: 'ReFa（美容儀＆蓮蓬頭）', mustBuy: '人氣離子夾／電棒、美容滾輪、微氣泡蓮蓬頭',
+        tip: '就在服務中心「i」旁邊！日本美髮美容神器，免稅後比台灣專櫃便宜非常多！'
+      },
+      {
+        id: 'anker', storeNo: '625', zone: 'central', zoneOrder: 3, cat: 'lifestyle', hot: true,
+        name: 'Anker Store（3C 配件）', mustBuy: '氮化鎵快充頭、MagSafe 行動電源、藍牙耳機',
+        tip: '就在美食街南側！旅遊途中想補超小巧快充頭或磁吸行充必逛（記得行動電源隨身登機）。'
+      },
+      {
+        id: 'seiko', storeNo: '630', zone: 'central', zoneOrder: 3, cat: 'lifestyle', hot: false,
+        name: 'Seiko（精工錶）', mustBuy: 'Presage 機械錶、Prospex 潛水錶、日本限定款',
+        tip: '與隔壁 Citizen (#610) 都是買日本國產腕錶的絕佳去處，免稅超划算。'
+      },
+      {
+        id: 'samsonite', storeNo: '830', zone: 'central', zoneOrder: 3, cat: 'lifestyle', hot: true,
+        name: 'Samsonite（新秀麗）', mustBuy: '輕量硬殼行李箱、商務後背包',
+        tip: '戰利品爆箱救星！買新行李箱直接裝戰利品回福岡飯店，價格常為台灣 5–6 折。'
+      },
+      {
+        id: 'gelatopique', storeNo: '420c', zone: 'central', zoneOrder: 3, cat: 'fashion', hot: false,
+        name: 'Gelato Pique', mustBuy: '雲朵般柔軟居家睡衣、保暖毛絨襪、聯名小物',
+        tip: '冬天穿超級療癒！西街還有 Gelato Pique Café (#500) 可買可麗餅。'
+      },
+
+      // --- 4. EAST STREET ---
+      {
+        id: 'adidas', storeNo: '700b', zone: 'east', zoneOrder: 4, cat: 'sport', hot: true,
+        name: 'Adidas ＆ Adidas Golf', mustBuy: 'Ultraboost / Samba / Stan Smith、高爾夫球服',
+        tip: '東街雙店面超寬敞！運動服飾與高爾夫裝備款式多，常有滿額再折優惠。'
+      },
+      {
+        id: 'beams', storeNo: '920', zone: 'east', zoneOrder: 4, cat: 'fashion', hot: true,
+        name: 'BEAMS', mustBuy: '日系人氣寬鬆工裝、冬季針織、托特包與配件',
+        tip: '日本國民級選品店！男女裝與聯名小物都超好買，幾乎是每次來鳥栖必進店家。'
+      },
+      {
+        id: 'francfranc', storeNo: '940', zone: 'east', zoneOrder: 4, cat: 'lifestyle', hot: false,
+        name: 'Francfranc', mustBuy: '香氛擴香、日系質感馬克杯、冬季毛毯與餐具',
+        tip: '就在 Beams 與 Vans (#935) 旁，女孩們挑送禮小物的天堂。'
+      },
+      {
+        id: 'lego', storeNo: '320', zone: 'east', zoneOrder: 4, cat: 'lifestyle', hot: false,
+        name: 'LEGO 樂高', mustBuy: '經典盒組、花藝系列、小朋友伴手禮小盒組',
+        tip: '家有小朋友必停！常有日本門市限定贈品或特價盒組。'
+      },
+
+      // --- 5. WATER AVENUE (Outdoor, Kitchen & Gourmet Souvenirs) ---
+      {
+        id: 'tnf', storeNo: '1100b', zone: 'water', zoneOrder: 5, cat: 'sport', hot: true,
+        name: 'The North Face / Helly Hansen', mustBuy: '日本版型羽絨外套、防風衝鋒衣、機能側背包',
+        tip: '日版剪裁超顯瘦且做工精緻！冬季來鳥栖最搶手戶外店，務必留時間細逛。'
+      },
+      {
+        id: 'polo', storeNo: '1000', zone: 'water', zoneOrder: 5, cat: 'fashion', hot: true,
+        name: 'Polo Ralph Lauren', mustBuy: '麻花針織毛衣、經典牛津襯衫、小熊系列服飾',
+        tip: '佔地超大、款式齊全！搭配 1 月冬季折扣與外國人優惠，價格遠勝台灣專櫃。'
+      },
+      {
+        id: 'kuzefuku', storeNo: '1130', zone: 'water', zoneOrder: 5, cat: 'lifestyle', hot: true,
+        name: '久世福商店（Kuzefuku）', mustBuy: '萬能野菜高湯包、海苔奶油醬、草莓牛奶果醬',
+        tip: '主婦與美食控必掃伴手禮店！萬能高湯包輕巧好帶，煮火鍋煮湯一包就變日本味。'
+      },
+      {
+        id: 'zwilling', storeNo: '1230a', zone: 'water', zoneOrder: 5, cat: 'lifestyle', hot: false,
+        name: 'Zwilling / Staub 雙人牌', mustBuy: '德國雙人牌廚刀、Staub 鑄鐵鍋、指甲剪',
+        tip: '廚具控必挖寶！旁邊不遠就是 T-fal (#1125) 不沾鍋，免稅價極度誘人（留意托運重量）。'
+      },
+      {
+        id: 'asics', storeNo: '1240', zone: 'water', zoneOrder: 5, cat: 'sport', hot: false,
+        name: 'Asics（亞瑟士）＆ Puma (#1210)', mustBuy: 'Kayano / Nimbus 緩震慢跑鞋、日本版寬楦跑鞋',
+        tip: '日本國產慢跑鞋定價與匯率雙重優勢，幫長輩買好走健走鞋首選！'
+      },
+
+      // --- 6. SOUTH AVENUE (Flagship Luxury & Finale) ---
+      {
+        id: 'coach', storeNo: '2210', zone: 'south', zoneOrder: 6, cat: 'luxury', hot: true,
+        name: 'Coach（南端超大型旗艦店）', mustBuy: '經典老花托特包、防刮皮革長短夾、男女斜背包',
+        tip: '鳥栖最大人氣精品店！門口發放折上折神券，常能以原價 3–4 折入手經典皮件（男裝另有西街 #150）。'
+      },
+      {
+        id: 'onitsuka', storeNo: '2200', zone: 'south', zoneOrder: 6, cat: 'sport', hot: true,
+        name: 'Onitsuka Tiger（鬼塚虎）', mustBuy: 'Mexico 66 復古休閒鞋、厚底潮鞋、潮襪',
+        tip: '就在 Coach 旁！日本買鬼塚虎免稅價差超有感，熱門配色尺寸跑很快建議先看！'
+      },
+      {
+        id: 'mk', storeNo: '1915', zone: 'south', zoneOrder: 6, cat: 'luxury', hot: false,
+        name: 'Michael Kors', mustBuy: '防刮鏈條包、實用商務托特包、手錶',
+        tip: '南端東側，與 Coach、Tory Burch 並列三大輕奢必逛店，全場折扣力道很猛。'
+      },
+      {
+        id: 'cosmetics', storeNo: '2110', zone: 'south', zoneOrder: 6, cat: 'lifestyle', hot: true,
+        name: 'The Cosmetics Company Store', mustBuy: '雅詩蘭黛、MAC、Jo Malone、Bobbi Brown 專櫃彩妝',
+        tip: '就在南端星巴克 (#2105) 旁邊！雅詩蘭黛集團官方 Outlet，香水與彩妝常打 5–7 折！'
+      },
+      {
+        id: 'drmartens', storeNo: '2020', zone: 'south', zoneOrder: 6, cat: 'fashion', hot: false,
+        name: 'Dr. Martens（馬汀鞋・期間限定）', mustBuy: '經典 8 孔靴、3 孔牛津皮鞋',
+        tip: '南端中庭！喜歡英倫靴款的同仁千萬別錯過期間限定特惠價。'
+      }
+    ];
+
+    const FOOD_SPOTS = [
+      { name: '極味や（KIWAMIYA）', loc: '中央 FOOD COURT', icon: '🥩', tag: '超人氣排隊', desc: '福岡最強伊萬里和牛漢堡排！自烤熱石板香氣逼人，想吃建議避開 12:30–13:30 尖峰。' },
+      { name: '麵屋兼虎（Menya Kanetora）', loc: '中央 FOOD COURT', icon: '🍜', tag: '濃厚魚介沾麵', desc: '博多排隊神級沾麵！濃郁醇厚湯頭配 Q 彈粗麵，愛吃重口味拉麵控大推。' },
+      { name: '一風堂（Ippudo）', loc: '中央 FOOD COURT', icon: '🍥', tag: '經典博多豚骨', desc: '出餐速度快、口味穩定不踩雷，白丸原味／赤丸辛香拉麵寒冬吃超暖胃。' },
+      { name: 'みつせ鶏本舗 いちわ', loc: '中央 FOOD COURT', icon: '🍗', tag: '佐賀在地名雞', desc: '使用佐賀特產「三瀨雞」製作的滑嫩親子丼與多汁唐揚炸雞，份量剛好不油膩。' },
+      { name: '能古うどん製造所＆銀だこ', loc: '中央 FOOD COURT', icon: '🐙', tag: '輕食快速充飢', desc: '晚上還要吃燒肉放題！買份現烤章魚燒或滑溜能古烏龍麵墊胃最聰明。' },
+      { name: '博多天婦羅 揚げてんや', loc: '東街餐廳 #300', icon: '🍤', tag: '現炸天婦羅', desc: '獨立餐廳區（11:00–21:00），酥脆九州時蔬海鮮天婦羅配白飯，超道地。' },
+      { name: 'Eggs \'n Things / Gelato Pique', loc: '西街 #505 / #500', icon: '🥞', tag: '鬆餅＆可麗餅', desc: '就在 P3 巴士入口旁！超澎湃鮮奶油鬆餅與奶油砂糖可麗餅，逛街配咖啡超療癒。' },
+      { name: 'Lindt / Godiva / Starbucks', loc: '南端 #1140 / #1510 / #2105', icon: '🍫', tag: '巧克力伴手禮', desc: '瑞士蓮 Lindt 散裝軟心巧克力球 Outlet 價超甜，買幾包回車上分大家吃超受歡迎！' }
+    ];
+
+    const ROUTE_PRESETS = {
+      sport: {
+        title: '👟 路線 A：運動戶外＆高 CP 值搶鞋線',
+        color: '#059669',
+        time: '建議 2.5 小時｜專攻運動鞋與機能外套',
+        steps: [
+          'P3 巴士下車 ➔ 中央服務中心「i」掃 QR 領優惠券',
+          '直衝最北 North Ave：Nike (#1810) ➔ UA (#1800) ➔ Arc\'teryx (#1715) ➔ Columbia (#1620)',
+          '順東街往下：Adidas (#700b) ➔ Beams (#920)',
+          '切進 Water Ave：The North Face (#1100b) ➔ Puma (#1210) ➔ Asics (#1240)',
+          '壓軸南端：Onitsuka Tiger (#2200) ➔ 回西街補 New Balance (#530) 輕鬆上車！'
+        ],
+        pathD: 'M 95 200 L 245 200 L 285 68 L 445 68 L 445 210 L 385 305 L 185 305 L 275 395 L 125 265 L 95 200'
+      },
+      luxury: {
+        title: '👜 路線 B：輕奢精品＋美妝廚具掃貨線',
+        color: '#7C3AED',
+        time: '建議 2.5 小時｜專攻折上折皮件與美容廚具',
+        steps: [
+          'P3 巴士下車 ➔ 中央服務中心「i」領優惠券',
+          '西街北上：Coach Men\'s (#150) ➔ BAPE (#130) ➔ Tory Burch (#115) ➔ Armani (#110)',
+          '轉進中央區：Kate Spade (#200) ➔ ReFa (#600) ➔ Samsonite (#830)',
+          '水街補伴手禮：T-fal (#1125) ➔ 久世福 (#1130) ➔ Zwilling 雙人牌 (#1230a)',
+          '終點南端大滿貫：Coach (#2210) ➔ Michael Kors (#1915) ➔ 雅詩蘭黛集團美妝 (#2110)！'
+        ],
+        pathD: 'M 95 200 L 245 200 L 115 110 L 275 150 L 275 245 L 275 315 L 275 395 L 405 395'
+      },
+      lifestyle: {
+        title: '🏡 路線 C：日系選品＋居家雜貨＋美食悠閒線',
+        color: '#C85A32',
+        time: '建議 2.5 小時｜輕鬆不趕路、美食雜貨全收',
+        steps: [
+          'P3 巴士下車 ➔ 先在西街逛 Urban Research (#525) ＆ 服務中心「i」領券',
+          '中央美食街先吃輕食：極味や / 兼虎 / 一風堂 / 築地銀だこ',
+          '順逛中央＋東街：United Arrows (#450) ➔ LEGO (#320) ➔ Beams (#920) ➔ Francfranc (#940)',
+          '中南區逛 Polo (#1000) ➔ 久世福商店 (#1130) ➔ Lindt 巧克力 (#1140)',
+          '南端買杯 Starbucks (#2105) 慢慢散步回 P3 集合點！'
+        ],
+        pathD: 'M 95 200 L 115 240 L 285 200 L 445 140 L 445 245 L 285 310 L 210 385'
+      }
+    };
+
+    // =========================================================================
+    // 2. STATE MANAGEMENT
+    // =========================================================================
+    const STORAGE_KEY = 'junwei_tosu_outlet_v1';
+    let state = {
+      mapTab: 'pdf',        // 'pdf' | 'digital' | 'routes'
+      routePreset: 'sport',
+      brandCat: 'all',
+      brandZone: 'all',
+      wishlist: []          // array of brand ids
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed };
+        }
+      } catch (e) { console.warn('Load failed:', e); }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          wishlist: state.wishlist
+        }));
+      } catch (e) { console.warn('Save failed:', e); }
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'bg-ink/95 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-xl border border-white/15 pop-animate';
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => el.remove(), 300);
+      }, 2600);
+    }
+
+    function copyOutletWifi() {
+      const text = 'SSID: PO_Wi-Fi / Password: PremiumOutlets';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('已複製鳥栖 Outlet 免費 Wi-Fi 資訊 📶'));
+      } else {
+        showToast(text);
+      }
+    }
+
+    // =========================================================================
+    // 3. MAP HUB TABS & INTERACTIVE SVG 3-ROUTE MAP
+    // =========================================================================
+    function setMapTab(tab) {
+      state.mapTab = tab;
+      document.querySelectorAll('.mtab-btn').forEach(btn => {
+        const active = btn.dataset.mtab === tab;
+        btn.className = `mtab-btn px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+          active ? 'bg-beppu text-white shadow-sm' : 'text-gray-600 hover:text-beppu'
+        }`;
+      });
+      ['pdf', 'digital', 'routes'].forEach(k => {
+        document.getElementById(`map-panel-${k}`).classList.toggle('hidden', k !== tab);
+      });
+      if (tab === 'routes') renderTosuSVGMap();
+    }
+
+    function setRoutePreset(preset) {
+      state.routePreset = preset;
+      document.querySelectorAll('.rpreset-btn').forEach(btn => {
+        const active = btn.dataset.rpreset === preset;
+        btn.className = `rpreset-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition ${
+          active ? 'bg-beppu text-white border-beppu shadow-sm' : 'bg-washi text-gray-600 border-mist hover:border-beppu'
+        }`;
+      });
+      renderTosuSVGMap();
+    }
+
+    function jumpToZoneFilter(zoneKey) {
+      state.brandZone = zoneKey;
+      renderBrandFilters();
+      renderBrands();
+      document.getElementById('sec-brands').scrollIntoView({ behavior: 'smooth' });
+      showToast(`已篩選「${ZONES_INFO[zoneKey].label}」必逛品牌！`);
+    }
+
+    function renderTosuSVGMap() {
+      const rp = ROUTE_PRESETS[state.routePreset];
+      document.getElementById('tosu-svg-map').innerHTML = `
+        <svg viewBox="0 0 560 440" class="w-full h-auto select-none">
+          <rect x="8" y="8" width="544" height="424" rx="18" fill="#FAF8F5" stroke="#E8E3DC" stroke-width="2" />
+          <text x="280" y="30" text-anchor="middle" fill="#1B4D7A" font-size="12.5" font-weight="800">鳥栖 PREMIUM OUTLETS 空間分區示意（單層北 ➔ 南走向）</text>
+
+          <!-- NORTH AVENUE -->
+          <g class="svg-zone" onclick="jumpToZoneFilter('north')">
+            <rect class="z-box" x="150" y="42" width="340" height="58" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2" />
+            <text x="320" y="64" text-anchor="middle" fill="#047857" font-size="12" font-weight="800">北側 North Avenue（運動＆戶外區）</text>
+            <text x="320" y="84" text-anchor="middle" fill="#334155" font-size="10.5">Nike #1810・UA #1800・Arc'teryx #1715・Columbia・Casio</text>
+          </g>
+
+          <!-- WEST STREET -->
+          <g class="svg-zone" onclick="jumpToZoneFilter('west')">
+            <rect class="z-box" x="28" y="112" width="128" height="175" rx="12" fill="#F0F9FF" stroke="#0284C7" stroke-width="2" />
+            <text x="92" y="135" text-anchor="middle" fill="#0369A1" font-size="11.5" font-weight="800">西街 West St</text>
+            <text x="92" y="153" text-anchor="middle" fill="#334155" font-size="10">Armani / Tory Burch</text>
+            <text x="92" y="169" text-anchor="middle" fill="#334155" font-size="10">BAPE / Coach Men</text>
+            <rect x="38" y="182" width="108" height="32" rx="8" fill="#0284C7" />
+            <text x="92" y="196" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="800">🚌 P3 巴士入口橋</text>
+            <text x="92" y="209" text-anchor="middle" fill="#E0F2FE" font-size="9">團客下車起點！</text>
+            <text x="92" y="232" text-anchor="middle" fill="#334155" font-size="10">Eggs 'n Things #505</text>
+            <text x="92" y="248" text-anchor="middle" fill="#334155" font-size="10">Urban Research</text>
+            <text x="92" y="264" text-anchor="middle" fill="#334155" font-size="10">New Balance #530</text>
+            <text x="92" y="279" text-anchor="middle" fill="#334155" font-size="10">Furla #550</text>
+          </g>
+
+          <!-- CENTRAL PALM / FOOD COURT / INFO -->
+          <g class="svg-zone" onclick="jumpToZoneFilter('central')">
+            <rect class="z-box" x="172" y="112" width="212" height="152" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="2" />
+            <text x="278" y="134" text-anchor="middle" fill="#B45309" font-size="12" font-weight="800">中央 Palm Ave ＆ 服務美食核心</text>
+            <rect x="186" y="145" width="184" height="32" rx="8" fill="#1B4D7A" />
+            <text x="278" y="160" text-anchor="middle" fill="#FDE047" font-size="10.5" font-weight="800">ℹ️ 服務中心 i（先領優惠券！）</text>
+            <text x="278" y="172" text-anchor="middle" fill="#FFFFFF" font-size="9">ATM・公廁・寄物櫃・外幣兌換</text>
+            <rect x="186" y="184" width="184" height="28" rx="8" fill="#D97706" />
+            <text x="278" y="202" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800">🍜 FOOD COURT（極味屋/兼虎/一風堂）</text>
+            <text x="278" y="230" text-anchor="middle" fill="#334155" font-size="10">United Arrows・Kate Spade・ReFa #600</text>
+            <text x="278" y="247" text-anchor="middle" fill="#334155" font-size="10">Anker #625・Seiko・Samsonite #830</text>
+          </g>
+
+          <!-- EAST STREET -->
+          <g class="svg-zone" onclick="jumpToZoneFilter('east')">
+            <rect class="z-box" x="400" y="112" width="132" height="152" rx="12" fill="#FFF7ED" stroke="#C85A32" stroke-width="2" />
+            <text x="466" y="135" text-anchor="middle" fill="#9A3412" font-size="11.5" font-weight="800">東街 East St</text>
+            <text x="466" y="156" text-anchor="middle" fill="#334155" font-size="10">博多天婦羅 #300</text>
+            <text x="466" y="173" text-anchor="middle" fill="#334155" font-size="10">LEGO 樂高 #320</text>
+            <text x="466" y="190" text-anchor="middle" fill="#334155" font-size="10">Calvin Klein #345</text>
+            <text x="466" y="209" text-anchor="middle" fill="#C85A32" font-size="10.5" font-weight="800">Adidas #700b</text>
+            <text x="466" y="227" text-anchor="middle" fill="#C85A32" font-size="10.5" font-weight="800">BEAMS #920</text>
+            <text x="466" y="245" text-anchor="middle" fill="#334155" font-size="10">Francfranc #940</text>
+          </g>
+
+          <!-- WATER AVENUE -->
+          <g class="svg-zone" onclick="jumpToZoneFilter('water')">
+            <rect class="z-box" x="150" y="278" width="340" height="62" rx="12" fill="#F0FDFA" stroke="#0D9488" stroke-width="2" />
+            <text x="320" y="300" text-anchor="middle" fill="#0F766E" font-size="12" font-weight="800">中南 Water Avenue（戶外＆廚具伴手禮區）</text>
+            <text x="320" y="320" text-anchor="middle" fill="#334155" font-size="10.5">The North Face #1100b・Polo #1000・久世福 #1130・雙人牌・Asics</text>
+          </g>
+
+          <!-- SOUTH AVENUE -->
+          <g class="svg-zone" onclick="jumpToZoneFilter('south')">
+            <rect class="z-box" x="150" y="354" width="340" height="64" rx="12" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2" />
+            <text x="320" y="376" text-anchor="middle" fill="#6D28D9" font-size="12" font-weight="800">南端 South Avenue（精品大店＆星巴克壓軸）</text>
+            <text x="320" y="396" text-anchor="middle" fill="#334155" font-size="10.5">Coach #2210・鬼塚虎 #2200・MK #1915・雅詩蘭黛美妝 #2110・星巴克</text>
+          </g>
+
+          <!-- RECOMMENDED ROUTE OVERLAY PATH -->
+          <path d="${rp.pathD}" fill="none" stroke="${rp.color}" stroke-width="4.5" stroke-dasharray="8 6" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" pointer-events="none" />
+          <circle cx="95" cy="200" r="7" fill="${rp.color}" stroke="#FFFFFF" stroke-width="2.5" pointer-events="none" />
+        </svg>
+      `;
+
+      document.getElementById('route-preset-detail').innerHTML = `
+        <div class="space-y-3">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full text-white text-[11px] font-bold" style="background:${rp.color}">${rp.time}</span>
+            <h3 class="text-sm sm:text-base font-bold text-ink mt-1.5">${rp.title}</h3>
+          </div>
+          <ol class="space-y-2 list-decimal list-inside text-gray-700 leading-relaxed">
+            ${rp.steps.map(s => `<li class="bg-white p-2 rounded-xl border border-mist">${s}</li>`).join('')}
+          </ol>
+        </div>
+        <button onclick="setMapTab('pdf')" class="w-full py-2 rounded-xl bg-beppu hover:bg-beppuDark text-white font-bold transition text-center">
+          📄 對照官方 PDF 平面圖找櫃位 →
+        </button>
+      `;
+    }
+
+    // =========================================================================
+    // 4. BRANDS DIRECTORY & SMART NORTH-TO-SOUTH PERSONAL WISHLIST
+    // =========================================================================
+    function setBrandCat(cat) {
+      state.brandCat = cat;
+      renderBrandFilters();
+      renderBrands();
+    }
+
+    function setBrandZone(zone) {
+      state.brandZone = zone;
+      renderBrandFilters();
+      renderBrands();
+    }
+
+    function renderBrandFilters() {
+      document.getElementById('brand-cat-filters').innerHTML = Object.entries(CATS_INFO).map(([k, cfg]) => {
+        const active = state.brandCat === k;
+        return `
+          <button onclick="setBrandCat('${k}')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${
+            active ? 'text-white border-transparent shadow-sm' : 'bg-white text-gray-600 border-mist hover:border-beppu'
+          }" style="${active ? `background:${cfg.color};` : ''}">${cfg.label}</button>
+        `;
+      }).join('');
+
+      document.getElementById('brand-zone-filters').innerHTML = Object.entries(ZONES_INFO).map(([k, cfg]) => {
+        const active = state.brandZone === k;
+        return `
+          <button onclick="setBrandZone('${k}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition ${
+            active ? 'bg-beppuDark text-white border-beppuDark' : 'bg-washi text-gray-600 border-mist hover:border-beppu'
+          }">${cfg.label}</button>
+        `;
+      }).join('');
+    }
+
+    function toggleWish(id) {
+      const idx = state.wishlist.indexOf(id);
+      if (idx >= 0) {
+        state.wishlist.splice(idx, 1);
+      } else {
+        state.wishlist.push(id);
+        const b = BRANDS.find(x => x.id === id);
+        if (b) showToast(`已將「${b.name} (#${b.storeNo})」加入順路清單 ⭐`);
+      }
+      saveState();
+      renderBrands();
+      renderMyPlan();
+    }
+
+    function applyQuickPack(type) {
+      const topIds = ['nike', 'arcteryx', 'nb', 'unitedarrows', 'refa', 'beams', 'tnf', 'coach', 'onitsuka', 'kuzefuku'];
+      state.wishlist = [...new Set([...state.wishlist, ...topIds])];
+      saveState();
+      renderBrands();
+      renderMyPlan();
+      showToast('已匯入人氣必逛 TOP 10 並自動依北 ➔ 南順路排序！⚡');
+    }
+
+    function clearWishlist() {
+      state.wishlist = [];
+      saveState();
+      renderBrands();
+      renderMyPlan();
+      showToast('已清空我的必買清單');
+    }
+
+    function renderBrands() {
+      const q = (document.getElementById('brand-search').value || '').trim().toLowerCase();
+      const filtered = BRANDS.filter(b => {
+        if (state.brandCat !== 'all' && b.cat !== state.brandCat) return false;
+        if (state.brandZone !== 'all' && b.zone !== state.brandZone) return false;
+        if (q) {
+          const hay = `${b.name} ${b.storeNo} ${b.mustBuy} ${b.tip} ${ZONES_INFO[b.zone].label}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const grid = document.getElementById('brands-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-mist p-8 text-center text-sm text-gray-500">找不到符合條件的品牌，可試著清空搜尋框或改看「全園區」！</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(b => {
+        const zInfo = ZONES_INFO[b.zone];
+        const cInfo = CATS_INFO[b.cat];
+        const isWish = state.wishlist.includes(b.id);
+        return `
+          <div class="bg-white rounded-2xl border ${isWish ? 'border-emerald-400 ring-1 ring-emerald-400/30' : 'border-mist'} shadow-sm p-4 flex flex-col justify-between space-y-3 transition hover:shadow-md">
+            <div class="space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-md bg-beppu text-white text-[11px] font-extrabold font-mono">#${b.storeNo}</span>
+                  <span class="px-2 py-0.5 rounded-md text-[10.5px] font-bold text-white" style="background:${zInfo.color}">${zInfo.label}</span>
+                  ${b.hot ? `<span class="px-1.5 py-0.5 rounded-md bg-rose-100 text-rose-700 text-[10px] font-extrabold">🔥 必逛</span>` : ''}
+                </div>
+                <button onclick="toggleWish('${b.id}')" class="shrink-0 px-2 py-1 rounded-lg border text-xs font-bold transition no-print ${
+                  isWish ? 'bg-amber-50 border-amber-300 text-amber-900' : 'bg-washi border-mist text-gray-600 hover:border-beppu'
+                }">
+                  ${isWish ? '⭐ 已加入' : '☆ 必買'}
+                </button>
+              </div>
+              <h3 class="font-bold text-sm sm:text-base text-ink">${b.name}</h3>
+              <div class="text-xs text-beppu font-semibold">🛒 必買：${b.mustBuy}</div>
+              <p class="text-xs text-gray-600 leading-relaxed">${b.tip}</p>
+            </div>
+            <div class="pt-2 border-t border-mist/70 flex items-center justify-between text-[11px] text-gray-500">
+              <span class="font-semibold" style="color:${cInfo.color}">${cInfo.label}</span>
+              <span>官方平面圖編號：<strong>${b.storeNo}</strong></span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderMyPlan() {
+      document.getElementById('nav-wish-count').textContent = state.wishlist.length;
+      const box = document.getElementById('myplan-list');
+
+      const items = BRANDS
+        .filter(b => state.wishlist.includes(b.id))
+        .sort((a, b) => a.zoneOrder - b.zoneOrder || a.storeNo.localeCompare(b.storeNo));
+
+      if (items.length === 0) {
+        box.innerHTML = `
+          <div class="col-span-full bg-white/10 border border-white/15 rounded-2xl p-5 text-center text-xs sm:text-sm text-blue-100 space-y-2">
+            <div>目前還沒有加入任何必逛品牌！點選上方品牌卡的「☆ 必買」，或按右上角「⚡ 一鍵加入人氣 TOP 8」立即生成不繞路順序。</div>
+          </div>
+        `;
+        return;
+      }
+
+      box.innerHTML = items.map((b, idx) => `
+        <div class="bg-white/10 border border-white/15 rounded-xl p-3 flex items-start justify-between gap-2 text-xs">
+          <div class="space-y-1 min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="w-5 h-5 rounded-full bg-amber-400 text-beppuDark font-extrabold text-[11px] flex items-center justify-center shrink-0">${idx + 1}</span>
+              <span class="font-mono font-bold text-sky-200">#${b.storeNo}</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-black/25 text-blue-100 truncate">${ZONES_INFO[b.zone].label}</span>
+            </div>
+            <div class="font-bold text-white truncate">${b.name}</div>
+            <div class="text-[11px] text-blue-200 truncate">${b.mustBuy}</div>
+          </div>
+          <button onclick="toggleWish('${b.id}')" class="text-blue-200 hover:text-rose-300 text-xs p-1 shrink-0 no-print" title="移除">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function renderFood() {
+      document.getElementById('food-grid').innerHTML = FOOD_SPOTS.map(f => `
+        <div class="bg-white rounded-2xl border border-mist shadow-sm p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 text-[10.5px] font-bold">${f.tag}</span>
+            <span class="text-[11px] font-semibold text-beppu">${f.loc}</span>
+          </div>
+          <h3 class="font-bold text-sm text-ink">${f.icon} ${f.name}</h3>
+          <p class="text-xs text-gray-600 leading-relaxed">${f.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 5. INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      setMapTab('pdf');
+      setRoutePreset('sport');
+      renderBrandFilters();
+      renderBrands();
+      renderMyPlan();
+      renderFood();
+
+      document.addEventListener('click', e => {
+        const nm = document.getElementById('nav-dropdown-menu');
+        const btn = document.getElementById('btn-nav-menu');
+        if (nm && btn && !nm.contains(e.target) && !btn.contains(e.target)) nm.classList.add('hidden');
+      });
+    });
+  </script>
+</body>
+</html>

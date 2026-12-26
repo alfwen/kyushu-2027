@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027/01/11（週一）福岡市區一日自由行互動指南</title>
+
+  <!-- Google Fonts: Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            bgBase: '#F8FAFC',
+            indigoMain: '#1E3A5F',
+            crimsonAccent: '#D94E4E',
+            amberWarm: '#D97706',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Leaflet 1.9.4 CSS & JS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+  <style>
+    body {
+      background-color: #F8FAFC;
+      color: #1E293B;
+      font-family: 'Noto Sans TC', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* 自訂捲軸 */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+
+    /* Leaflet 地圖樣式微調 */
+    #map {
+      width: 100%;
+      height: 460px;
+      z-index: 10;
+    }
+    @media (min-width: 1024px) {
+      #map {
+        height: 620px;
+      }
+    }
+    .leaflet-popup-content-wrapper {
+      border-radius: 14px;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.18);
+      padding: 0;
+      overflow: hidden;
+    }
+    .leaflet-popup-content {
+      margin: 0;
+      width: 260px !important;
+      font-family: 'Noto Sans TC', sans-serif;
+    }
+    .custom-marker-pin {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 9999px;
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 13px;
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.35);
+      transition: transform 0.2s ease;
+    }
+    .custom-marker-pin:hover {
+      transform: scale(1.15);
+    }
+
+    /* 隱藏橫向捲軸但保留滑動 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="pb-20 md:pb-10">
+
+  <!-- ==================== 頂部資訊列 Header ==================== -->
+  <header class="bg-[#1E3A5F] text-white shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-6">
+      <div class="flex flex-col gap-3">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <span class="inline-block text-xs font-bold tracking-wider uppercase bg-[#D94E4E] text-white px-2.5 py-0.5 rounded-full mb-2">
+              FUKUOKA DAY 4 GUIDE
+            </span>
+            <h1 class="text-xl sm:text-2xl lg:text-3xl font-black tracking-tight leading-snug">
+              2027/01/11（週一）福岡市區一日自由行互動指南
+            </h1>
+            <p class="text-slate-200 text-xs sm:text-sm mt-1.5 leading-relaxed">
+              2026 年度海外尾牙旅遊 Day 4｜渡邊通出發 × 1/11 最終日限定祭典＆燈飾 × 家人小孩伴手禮
+            </p>
+          </div>
+        </div>
+
+        <!-- 關鍵快訊標籤 -->
+        <div class="flex flex-wrap gap-2 pt-1">
+          <span class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-sm border border-white/20 text-xs font-medium px-3 py-1.5 rounded-full">
+            📅 1/11 日本成人之日國定假日
+          </span>
+          <span class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-sm border border-white/20 text-xs font-medium px-3 py-1.5 rounded-full">
+            🌡️ 冬季氣溫 3°C～10°C
+          </span>
+          <span class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-sm border border-white/20 text-xs font-medium px-3 py-1.5 rounded-full">
+            💳 地鐵感應信用卡每日上限 ¥640
+          </span>
+          <span class="inline-flex items-center gap-1.5 bg-[#D97706]/90 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-sm">
+            🧾 2026/11 退稅新制提醒
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 桌面版主分頁導覽列 ==================== -->
+  <nav class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm hidden md:block">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-4 gap-2 py-2" id="desktop-tabs">
+        <button onclick="switchTab('map')" data-tab="map" class="tab-btn flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-bold transition-all bg-[#1E3A5F] text-white shadow-sm">
+          <span>🗺️</span><span>路線地圖＆行程</span>
+        </button>
+        <button onclick="switchTab('souvenirs')" data-tab="souvenirs" class="tab-btn flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-bold transition-all text-slate-600 hover:bg-slate-100">
+          <span>🎁</span><span>伴手禮採購清單</span>
+        </button>
+        <button onclick="switchTab('food')" data-tab="food" class="tab-btn flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-bold transition-all text-slate-600 hover:bg-slate-100">
+          <span>🍜</span><span>美食＆購物樓層</span>
+        </button>
+        <button onclick="switchTab('tools')" data-tab="tools" class="tab-btn flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-bold transition-all text-slate-600 hover:bg-slate-100">
+          <span>🧰</span><span>實用小工具箱</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== 主內容容器 ==================== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-6">
+
+    <!-- ========================================================
+         分頁 1：互動路線地圖 ＆ 時間軸行程
+    ======================================================== -->
+    <section id="tab-map" class="tab-panel space-y-5">
+      <!-- 互動方案切換列 -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+          <h2 class="text-base font-bold text-[#1E3A5F] flex items-center gap-2">
+            <span>🔀</span> 互動行程方案切換（即時更新地圖路線與時間軸）
+          </h2>
+          <span class="text-xs text-slate-500">實線深藍＝地鐵｜虛線橘紅＝步行</span>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- 下午支線 -->
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/70">
+            <div class="text-xs font-bold text-slate-500 mb-2">☀️ 下午支線（13:15–15:15）二選一</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <button id="btn-afternoon-A" onclick="setPlan('afternoon', 'A')" class="text-left p-2.5 rounded-xl border-2 transition-all bg-[#D94E4E]/10 border-[#D94E4E] text-[#1E3A5F]">
+                <div class="text-xs font-black text-[#D94E4E]">方案 A（1/11 限定）</div>
+                <div class="text-xs font-bold mt-0.5">十日惠比須神社正月大祭</div>
+                <div class="text-[11px] text-slate-600 mt-0.5">至 16:00，300 攤屋台＋福引抽獎</div>
+              </button>
+              <button id="btn-afternoon-B" onclick="setPlan('afternoon', 'B')" class="text-left p-2.5 rounded-xl border-2 transition-all bg-white border-slate-200 text-slate-600 hover:border-slate-300">
+                <div class="text-xs font-black text-[#1E3A5F]">方案 B（經典免轉車）</div>
+                <div class="text-xs font-bold mt-0.5">櫛田神社 ＋ 博多運河城</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">整點水舞＋吉卜力/三麗鷗/Zone8</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- 晚間收尾 -->
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/70">
+            <div class="text-xs font-bold text-slate-500 mb-2">🌙 晚間收尾（18:30–21:00）二選一</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <button id="btn-evening-A" onclick="setPlan('evening', 'A')" class="text-left p-2.5 rounded-xl border-2 transition-all bg-[#1E3A5F]/10 border-[#1E3A5F] text-[#1E3A5F]">
+                <div class="text-xs font-black text-[#1E3A5F]">收尾 A（免費最順路）</div>
+                <div class="text-xs font-bold mt-0.5">光之街・博多最終夜＋MING</div>
+                <div class="text-[11px] text-slate-600 mt-0.5">80萬顆燈泡免費看＋伴手禮掃貨</div>
+              </button>
+              <button id="btn-evening-B" onclick="setPlan('evening', 'B')" class="text-left p-2.5 rounded-xl border-2 transition-all bg-white border-slate-200 text-slate-600 hover:border-slate-300">
+                <div class="text-xs font-black text-[#D97706]">收尾 B（須提前預約）</div>
+                <div class="text-xs font-bold mt-0.5">teamLab 福岡城跡光之祭</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">1/11 最終夜 18:30–22:00 指定時段票</div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 地圖 ＋ 時間軸 桌面左右並排 / 手機上下 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- 左側：互動地圖區 (7 cols) -->
+        <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+          <!-- 地圖工具列：圖層快捷 & 分類篩選 -->
+          <div class="p-3 sm:p-4 border-b border-slate-100 space-y-2.5">
+            <!-- 分類篩選 + 重置視野 -->
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="map-category-filters">
+                <button onclick="filterMapCategory('all')" data-cat="all" class="map-cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-[#1E3A5F] text-white whitespace-nowrap">全部 (13)</button>
+                <button onclick="filterMapCategory('住宿')" data-cat="住宿" class="map-cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 whitespace-nowrap">🏨 住宿</button>
+                <button onclick="filterMapCategory('購物伴手禮')" data-cat="購物伴手禮" class="map-cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 whitespace-nowrap">🛍️ 購物伴手禮</button>
+                <button onclick="filterMapCategory('景點祭典')" data-cat="景點祭典" class="map-cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 whitespace-nowrap">⛩️ 景點祭典</button>
+                <button onclick="filterMapCategory('美食甜點')" data-cat="美食甜點" class="map-cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 whitespace-nowrap">🍜 美食甜點</button>
+              </div>
+              <button onclick="resetMapView()" class="px-3 py-1.5 rounded-full text-xs font-bold bg-amber-50 text-[#D97706] border border-amber-200 hover:bg-amber-100 transition whitespace-nowrap">
+                🎯 重置全覽視野
+              </button>
+            </div>
+
+            <!-- 圖層快捷切換按鈕 -->
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar text-xs">
+              <span class="text-slate-400 font-medium whitespace-nowrap">圖層：</span>
+              <button onclick="switchBaseLayer('google')" id="layer-btn-google" class="layer-btn px-2.5 py-1 rounded-lg font-bold bg-[#1E3A5F]/10 text-[#1E3A5F] border border-[#1E3A5F]/30 whitespace-nowrap">Google 街道圖</button>
+              <button onclick="switchBaseLayer('carto')" id="layer-btn-carto" class="layer-btn px-2.5 py-1 rounded-lg font-medium bg-slate-50 text-slate-600 border border-slate-200 hover:bg-slate-100 whitespace-nowrap">CARTO 彩色</button>
+              <button onclick="switchBaseLayer('gsi')" id="layer-btn-gsi" class="layer-btn px-2.5 py-1 rounded-lg font-medium bg-slate-50 text-slate-600 border border-slate-200 hover:bg-slate-100 whitespace-nowrap">日本國土地理院</button>
+              <button onclick="switchBaseLayer('osm')" id="layer-btn-osm" class="layer-btn px-2.5 py-1 rounded-lg font-medium bg-slate-50 text-slate-600 border border-slate-200 hover:bg-slate-100 whitespace-nowrap">OpenStreetMap</button>
+            </div>
+          </div>
+
+          <!-- Leaflet 地圖容器 -->
+          <div id="map"></div>
+
+          <!-- 圖例說明 -->
+          <div class="px-4 py-2.5 bg-slate-50 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#1E3A5F] inline-block"></span>住宿</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#0284C7] inline-block"></span>購物伴手禮</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#D94E4E] inline-block"></span>景點祭典</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#D97706] inline-block"></span>美食甜點</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="flex items-center gap-1"><span class="w-5 h-0.5 bg-[#1E3A5F] inline-block"></span>地鐵</span>
+              <span class="flex items-center gap-1"><span class="w-5 border-t-2 border-dashed border-[#D94E4E] inline-block"></span>步行</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右側：互動時間軸卡片 (5 cols) -->
+        <div class="lg:col-span-5 space-y-3">
+          <div class="flex items-center justify-between px-1">
+            <h2 class="text-base font-bold text-[#1E3A5F]">🕒 09:00–22:00 互動時間軸</h2>
+            <span class="text-xs text-slate-500">點擊卡片可於地圖定位</span>
+          </div>
+          <div id="timeline-container" class="space-y-3 lg:max-h-[680px] lg:overflow-y-auto lg:pr-1.5">
+            <!-- JS 動態渲染時間軸卡片 -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         分頁 2：伴手禮採購互動清單
+    ======================================================== -->
+    <section id="tab-souvenirs" class="tab-panel hidden space-y-5">
+      <!-- 進度條與篩選 -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-black text-[#1E3A5F]">🎁 伴手禮採購互動清單</h2>
+            <p class="text-xs text-slate-500 mt-0.5">勾選進度自動儲存在您的裝置（localStorage），隨時核對不遺漏</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="souvenir-progress-text" class="text-sm font-black text-[#1E3A5F] bg-slate-100 px-3 py-1.5 rounded-xl">已買齊 0 / 0 項</span>
+            <button onclick="openResetConfirm()" class="text-xs font-bold text-slate-500 hover:text-[#D94E4E] px-3 py-1.5 rounded-xl border border-slate-200 hover:border-red-200 transition">
+              🔄 重置勾選
+            </button>
+          </div>
+        </div>
+
+        <!-- 進度條 -->
+        <div class="w-full bg-slate-100 h-3 rounded-full overflow-hidden">
+          <div id="souvenir-progress-bar" class="bg-gradient-to-r from-[#1E3A5F] to-[#D94E4E] h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <!-- 分類篩選 -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="souvenir-filters">
+          <button onclick="filterSouvenirs('all')" data-scat="all" class="scat-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#1E3A5F] text-white whitespace-nowrap">全部</button>
+          <button onclick="filterSouvenirs('family')" data-scat="family" class="scat-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 whitespace-nowrap">👨‍👩‍👧 給家人</button>
+          <button onclick="filterSouvenirs('kids')" data-scat="kids" class="scat-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 whitespace-nowrap">👧 給小孩</button>
+          <button onclick="filterSouvenirs('airport')" data-scat="airport" class="scat-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 whitespace-nowrap">✈️ 1/12 機場補貨</button>
+          <button onclick="filterSouvenirs('warning')" data-scat="warning" class="scat-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-50 text-[#D97706] border border-amber-200 hover:bg-amber-100 whitespace-nowrap">⚠️ 注意事項</button>
+        </div>
+      </div>
+
+      <!-- 新增自訂商品表單 -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
+        <h3 class="text-sm font-bold text-[#1E3A5F] mb-3">➕ 新增自訂想買商品</h3>
+        <form id="custom-souvenir-form" onsubmit="addCustomSouvenir(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+          <input type="text" id="cs-name" required placeholder="商品名稱（例如：一蘭杯麵）" class="sm:col-span-4 px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:border-[#1E3A5F]" />
+          <select id="cs-cat" class="sm:col-span-2 px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-[#1E3A5F]">
+            <option value="family">👨‍👩‍👧 給家人</option>
+            <option value="kids">👧 給小孩</option>
+            <option value="airport">✈️ 機場補貨</option>
+          </select>
+          <input type="text" id="cs-place" placeholder="購買地點（選填）" class="sm:col-span-2 px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:border-[#1E3A5F]" />
+          <input type="text" id="cs-note" placeholder="備註（選填）" class="sm:col-span-2 px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:border-[#1E3A5F]" />
+          <button type="submit" class="sm:col-span-2 bg-[#1E3A5F] hover:bg-[#162d4a] text-white text-sm font-bold py-2 px-4 rounded-xl transition">
+            加入清單
+          </button>
+        </form>
+      </div>
+
+      <!-- 伴手禮清單卡片區 -->
+      <div id="souvenir-list" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        <!-- JS 動態渲染 -->
+      </div>
+    </section>
+
+    <!-- ========================================================
+         分頁 3：美食＆購物樓層速查
+    ======================================================== -->
+    <section id="tab-food" class="tab-panel hidden space-y-6">
+      <!-- 美食推薦區 -->
+      <div class="space-y-4">
+        <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
+          <h2 class="text-lg font-black text-[#1E3A5F] mb-3">🍜 福岡必吃美食速查</h2>
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="food-filters">
+            <button onclick="filterFood('all')" data-fcat="all" class="fcat-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#1E3A5F] text-white whitespace-nowrap">全部</button>
+            <button onclick="filterFood('拉麵')" data-fcat="拉麵" class="fcat-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 whitespace-nowrap">🍜 拉麵</button>
+            <button onclick="filterFood('鍋物正餐')" data-fcat="鍋物正餐" class="fcat-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 whitespace-nowrap">🍲 鍋物正餐</button>
+            <button onclick="filterFood('不吃牛友善')" data-fcat="不吃牛友善" class="fcat-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 whitespace-nowrap">🐔 不吃牛友善</button>
+            <button onclick="filterFood('甜點咖啡')" data-fcat="甜點咖啡" class="fcat-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 whitespace-nowrap">🍩 甜點咖啡</button>
+            <button onclick="filterFood('屋台宵夜')" data-fcat="屋台宵夜" class="fcat-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 whitespace-nowrap">🏮 屋台宵夜</button>
+          </div>
+        </div>
+        <div id="food-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- JS 動態渲染 -->
+        </div>
+      </div>
+
+      <!-- 熱門商場樓層攻略 -->
+      <div class="space-y-4">
+        <h2 class="text-lg font-black text-[#1E3A5F] px-1">🏬 熱門商場快速樓層攻略</h2>
+        <div id="mall-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- JS 動態渲染 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         分頁 4：實用小工具箱
+    ======================================================== -->
+    <section id="tab-tools" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+
+        <!-- 1. 日圓 ↔ 台幣即時換算 ＆ 退稅試算機 -->
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-black text-[#1E3A5F]">💱 日圓 ↔ 台幣即時換算 ＆ 退稅試算機</h2>
+            <span class="text-[11px] font-bold bg-amber-100 text-[#D97706] px-2.5 py-0.5 rounded-full">2026/11 新制</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-500 mb-1">匯率設定 (1 JPY = ? TWD)</label>
+              <input type="number" step="0.001" id="calc-rate" value="0.215" oninput="updateCalculator()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-bold text-[#1E3A5F] focus:outline-none focus:border-[#1E3A5F]" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-500 mb-1">商品稅率類別</label>
+              <select id="calc-tax-type" onchange="updateCalculator()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-bold bg-white text-[#1E3A5F] focus:outline-none focus:border-[#1E3A5F]">
+                <option value="10">一般商品 / 藥妝服飾 (10%)</option>
+                <option value="8">外帶食品 / 伴手禮 (8%)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/70 space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-500 mb-1">輸入同店當日消費金額（含稅日圓 ¥）</label>
+              <input type="number" id="calc-jpy" value="11000" min="0" oninput="updateCalculator()" placeholder="輸入日圓金額" class="w-full px-4 py-2.5 rounded-xl border-2 border-[#1E3A5F]/30 text-xl font-black text-[#1E3A5F] focus:outline-none focus:border-[#1E3A5F]" />
+            </div>
+            <div class="grid grid-cols-2 gap-3 pt-1">
+              <div class="bg-white p-3 rounded-xl border border-slate-200">
+                <div class="text-xs text-slate-500">約合新台幣</div>
+                <div id="calc-twd" class="text-xl font-black text-[#1E3A5F] mt-0.5">NT$ 2,365</div>
+              </div>
+              <div class="bg-white p-3 rounded-xl border border-slate-200">
+                <div class="text-xs text-slate-500">預估可退消費稅</div>
+                <div id="calc-refund" class="text-xl font-black text-[#D94E4E] mt-0.5">¥1,000</div>
+              </div>
+            </div>
+            <div id="calc-status" class="text-xs font-bold p-2.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">
+              ✅ 已達退稅門檻！（未稅金額 ¥10,000 ≥ ¥5,000）
+            </div>
+          </div>
+
+          <div class="text-xs text-slate-600 bg-amber-50/80 border border-amber-200 rounded-xl p-3 leading-relaxed">
+            <strong class="text-[#D97706]">⚠️ 2026/11 日本退稅新制提醒：</strong>市區商店結帳時須<strong>先付含稅價</strong>，請集中保存收據與商品，於 <strong>1/12 離境托運行李前</strong>，在福岡機場免稅端末核對並領取退稅。
+          </div>
+        </div>
+
+        <!-- 2. 飯店日文地址卡（給計程車司機看） -->
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 space-y-4">
+          <h2 class="text-base font-black text-[#1E3A5F]">🚕 飯店日文地址卡（給計程車司機看）</h2>
+          <div class="space-y-3">
+            <!-- 蒙特利 -->
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-[#1E3A5F] bg-[#1E3A5F]/10 px-2.5 py-0.5 rounded-full">福岡蒙特利酒店</span>
+                <span class="text-xs text-slate-500">渡邊通站 2 號出口 2 分鐘</span>
+              </div>
+              <div class="text-lg font-black text-slate-900">ホテルモントレ福岡</div>
+              <div class="text-sm font-medium text-slate-700">〒810-0004 福岡市中央区渡辺通3-4-13</div>
+              <div class="flex gap-2 pt-1">
+                <button onclick="copyText('ホテルモントレ福岡 〒810-0004 福岡市中央区渡辺通3-4-13')" class="flex-1 py-2 px-3 rounded-xl bg-white border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100 transition">
+                  📋 複製日文地址
+                </button>
+                <button onclick="openFullscreenCard('ホテルモントレ福岡', '〒810-0004 福岡市中央区渡辺通3-4-13', '請載我到：福岡蒙特利酒店（渡邊通）')" class="flex-1 py-2 px-3 rounded-xl bg-[#1E3A5F] text-white text-xs font-bold hover:bg-[#162d4a] transition">
+                  🔍 放大給司機看
+                </button>
+              </div>
+            </div>
+
+            <!-- 蒙特埃馬納 -->
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-[#1E3A5F] bg-[#1E3A5F]/10 px-2.5 py-0.5 rounded-full">福岡蒙特埃馬納酒店</span>
+                <span class="text-xs text-slate-500">渡邊通站 2 號出口 2 分鐘</span>
+              </div>
+              <div class="text-lg font-black text-slate-900">ホテルモンテエルマーナ福岡</div>
+              <div class="text-sm font-medium text-slate-700">〒810-0004 福岡市中央区渡辺通3-4-24</div>
+              <div class="flex gap-2 pt-1">
+                <button onclick="copyText('ホテルモンテエルマーナ福岡 〒810-0004 福岡市中央区渡辺通3-4-24')" class="flex-1 py-2 px-3 rounded-xl bg-white border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100 transition">
+                  📋 複製日文地址
+                </button>
+                <button onclick="openFullscreenCard('ホテルモンテエルマーナ福岡', '〒810-0004 福岡市中央区渡辺通3-4-24', '請載我到：福岡蒙特埃馬納酒店（渡邊通）')" class="flex-1 py-2 px-3 rounded-xl bg-[#1E3A5F] text-white text-xs font-bold hover:bg-[#162d4a] transition">
+                  🔍 放大給司機看
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. 指差溝通卡 -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h2 class="text-base font-black text-[#1E3A5F]">🗣️ 日本旅遊必備「指差溝通卡」</h2>
+          <span class="text-xs text-slate-500">點擊任一卡片即可全螢幕放大給店員看</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3" id="phrase-cards">
+          <!-- JS 渲染 -->
+        </div>
+      </div>
+
+      <!-- 4. 交通與行前必備速查 -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 space-y-2">
+          <h3 class="text-sm font-black text-[#1E3A5F]">🚇 福岡地鐵感應信用卡 ¥640 封頂</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            支援 Visa / JCB / Amex 感應實體卡或綁定 Apple Pay / Google Pay 直接嗶閘門，當日搭超過 <strong>¥640 自動封頂</strong>（免買實體一日券）。
+          </p>
+          <p class="text-xs text-[#D94E4E] font-bold">
+            ⚠️ 全程須使用「同一張實體卡」或「同一支手機」，混用會分開計費！以凌晨 3:00 跨日。
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 space-y-2">
+          <h3 class="text-sm font-black text-[#1E3A5F]">📱 必備實用 App 清單</h3>
+          <ul class="text-xs text-slate-600 space-y-1.5 list-disc list-inside">
+            <li><strong>Google Maps</strong>：先下載福岡離線地圖，看地鐵出口編號最準。</li>
+            <li><strong>Yahoo! 乗換案内</strong>：查即時電車月台、轉乘車廂與末班車。</li>
+            <li><strong>Payke</strong>：藥妝與零食掃條碼，秒看繁體中文成分說明。</li>
+            <li><strong>Google 翻譯</strong>：開啟相機鏡頭直接翻譯屋台全日文菜單。</li>
+          </ul>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 space-y-2">
+          <h3 class="text-sm font-black text-[#1E3A5F]">🧥 1 月冬季穿搭與行李提醒</h3>
+          <ul class="text-xs text-slate-600 space-y-1.5 list-disc list-inside">
+            <li><strong>氣溫 3°C～10°C</strong>：採洋蔥式穿搭，室內商場與地鐵暖氣很強，外套要好穿脫。</li>
+            <li><strong>行動電源</strong>：務必隨身手提登機，不可托運。</li>
+            <li><strong>明太子醬 / 蛋黃醬</strong>：屬膏狀液體，務必放入<strong>托運行李</strong>。</li>
+            <li><strong>努努雞</strong>：屬肉製品，嚴禁帶回台灣，限當地享用。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 手機版底部導覽列 ==================== -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-lg md:hidden">
+    <div class="grid grid-cols-4 gap-1 px-2 py-1.5" id="mobile-tabs">
+      <button onclick="switchTab('map')" data-tab="map" class="mob-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[#1E3A5F] bg-[#1E3A5F]/10 font-bold">
+        <span class="text-lg leading-none">🗺️</span>
+        <span class="text-[10px] mt-1">路線地圖</span>
+      </button>
+      <button onclick="switchTab('souvenirs')" data-tab="souvenirs" class="mob-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 font-medium">
+        <span class="text-lg leading-none">🎁</span>
+        <span class="text-[10px] mt-1">伴手禮</span>
+      </button>
+      <button onclick="switchTab('food')" data-tab="food" class="mob-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 font-medium">
+        <span class="text-lg leading-none">🍜</span>
+        <span class="text-[10px] mt-1">美食樓層</span>
+      </button>
+      <button onclick="switchTab('tools')" data-tab="tools" class="mob-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 font-medium">
+        <span class="text-lg leading-none">🧰</span>
+        <span class="text-[10px] mt-1">小工具箱</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== 全螢幕放大檢視 Modal（司機地址 / 指差卡） ==================== -->
+  <div id="fullscreen-modal" class="fixed inset-0 z-50 bg-slate-900/90 backdrop-blur-sm hidden flex items-center justify-center p-4" onclick="closeFullscreenModal()">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-10 text-center space-y-5 shadow-2xl" onclick="event.stopPropagation()">
+      <div id="fs-badge" class="inline-block text-xs font-bold bg-[#1E3A5F]/10 text-[#1E3A5F] px-3 py-1 rounded-full">給日本人看</div>
+      <div id="fs-main" class="text-2xl sm:text-4xl font-black text-slate-900 leading-snug break-words"></div>
+      <div id="fs-sub" class="text-base sm:text-xl font-bold text-[#1E3A5F]"></div>
+      <div id="fs-desc" class="text-sm text-slate-500 border-t border-slate-100 pt-3"></div>
+      <button onclick="closeFullscreenModal()" class="mt-2 w-full sm:w-auto px-8 py-3 rounded-2xl bg-[#1E3A5F] text-white font-bold text-sm hover:bg-[#162d4a] transition">
+        關閉視窗
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== 重置勾選確認 Modal ==================== -->
+  <div id="reset-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex items-center justify-center p-4" onclick="closeResetConfirm()">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 space-y-4 shadow-xl" onclick="event.stopPropagation()">
+      <h3 class="text-base font-black text-[#1E3A5F]">確認重置所有勾選？</h3>
+      <p class="text-xs text-slate-600 leading-relaxed">這會清除目前所有伴手禮的已購買勾選狀態（自訂新增的商品仍會保留）。</p>
+      <div class="flex gap-2 justify-end pt-2">
+        <button onclick="closeResetConfirm()" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200">取消</button>
+        <button onclick="confirmResetSouvenirs()" class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-[#D94E4E] hover:bg-red-600">確認重置</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== Toast 訊息提示 ==================== -->
+  <div id="toast" class="fixed top-5 right-5 z-50 bg-[#1E3A5F] text-white text-xs font-bold px-4 py-3 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">
+    已複製到剪貼簿！
+  </div>
+
+  <!-- ==================== JavaScript 核心邏輯 ==================== -->
+  <script>
+    // =========================================================================
+    // 1. 核心資料定義：地點、時間軸、伴手禮、美食、商場、指差卡
+    // =========================================================================
+    const LOCATIONS = [
+      {
+        id: 1,
+        name: '福岡蒙特利酒店 / 蒙特埃馬納酒店',
+        shortName: '渡邊通飯店',
+        lat: 33.5844,
+        lng: 130.4043,
+        category: '住宿',
+        time: '09:00 出發 / 15:15 卸貨 / 21:00 返回',
+        address: '福岡市中央區渡邊通 3-4-13 / 3-4-24',
+        desc: '七隈線「渡邊通站」2 號出口步行 2–3 分鐘。免轉乘 1 站天神南、2 站櫛田神社前、3 站博多，下午可順路回飯店卸貨。',
+        query: 'Hotel Monterey Fukuoka'
+      },
+      {
+        id: 2,
+        name: 'JR 博多站（AMU PLAZA 8F / 博多阪急 B1 / MING）',
+        shortName: 'JR 博多站',
+        lat: 33.5897,
+        lng: 130.4207,
+        category: '購物伴手禮',
+        time: '09:45–13:00',
+        address: '福岡市博多區博多站中央街 1-1',
+        desc: '10:00 開門先搶阪急 B1 AMANBERRY 草莓餅與茅乃舍高湯，再上 AMU PLAZA 8F 逛 Nintendo FUKUOKA（無免稅、假日留意整理券）與 Pokémon Center；午餐吃 ShinShin / 博多一雙 / 華味鳥水炊鍋 / 極味や。',
+        query: 'AMU PLAZA Hakata'
+      },
+      {
+        id: 3,
+        name: '十日惠比須神社（1/11 正月大祭最終日）',
+        shortName: '十日惠比須神社',
+        lat: 33.6042,
+        lng: 130.4167,
+        category: '景點祭典',
+        time: '13:15–15:15（方案 A）',
+        address: '福岡市博多區東公園 7-1',
+        desc: '僅至 16:00！體驗博多新春福引抽獎、求福錢、逛 300 攤屋台。交通：地鐵箱崎線「千代縣廳口站」步行 5 分鐘或博多站搭計程車約 10 分鐘。',
+        query: 'Tooka Ebisu Shrine Fukuoka'
+      },
+      {
+        id: 4,
+        name: '櫛田神社（博多總鎮守）',
+        shortName: '櫛田神社',
+        lat: 33.5930,
+        lng: 130.4105,
+        category: '景點祭典',
+        time: '13:15–13:55（方案 B）',
+        address: '福岡市博多區上川端町 1-41',
+        desc: '七隈線「櫛田神社前站」步行 3 分鐘，看全年展示巨大飾山笠與博多總鎮守正殿。',
+        query: 'Kushida Shrine Fukuoka'
+      },
+      {
+        id: 5,
+        name: '博多運河城 Canal City Hakata',
+        shortName: '博多運河城',
+        lat: 33.5898,
+        lng: 130.4108,
+        category: '景點祭典',
+        time: '14:00–15:15（方案 B）',
+        address: '福岡市博多區住吉 1-2',
+        desc: '定時音樂水舞秀、B1F 橡子共和國 / Sanrio / Jump Shop / 蠟筆小新、2F Disney Store、東座動漫沉浸體驗 Zone8；步行 10 分鐘回飯店卸貨。',
+        query: 'Canal City Hakata'
+      },
+      {
+        id: 6,
+        name: "I'm donut? 福岡店",
+        shortName: "I'm donut?",
+        lat: 33.5880,
+        lng: 130.4017,
+        category: '美食甜點',
+        time: '15:45 順路',
+        address: '福岡市中央區渡邊通 5-24-30',
+        desc: '從渡邊通步行往天神途中必買超人氣生甜甜圈，口感鬆軟銷魂。',
+        query: "I'm donut Fukuoka"
+      },
+      {
+        id: 7,
+        name: '福岡 PARCO（本館 7–8F 角色大本營＆B1 美食）',
+        shortName: '福岡 PARCO',
+        lat: 33.5904,
+        lng: 130.3987,
+        category: '購物伴手禮',
+        time: '16:00–17:15',
+        address: '福岡市中央區天神 2-11-1',
+        desc: '本館 8F CHIIKAWA LAND 吉伊卡哇、KIDDY LAND（角落小夥伴 / 史努比 / 拉拉熊）、animate；B1F 有 ShinShin、大山牛腸鍋。',
+        query: 'Fukuoka PARCO'
+      },
+      {
+        id: 8,
+        name: '天神地下街',
+        shortName: '天神地下街',
+        lat: 33.5907,
+        lng: 130.3997,
+        category: '購物伴手禮',
+        time: '17:15–18:00',
+        address: '福岡市中央區天神 2 地下',
+        desc: '600 公尺 19 世紀歐風室內街不怕冬風，吃伊都 KING 草莓生銅鑼燒、BAKE 起司塔，直通大丸與三越。',
+        query: 'Tenjin Underground Shopping Center'
+      },
+      {
+        id: 9,
+        name: 'mina 天神',
+        shortName: 'mina 天神',
+        lat: 33.5934,
+        lng: 130.3991,
+        category: '購物伴手禮',
+        time: '17:30 延伸',
+        address: '福岡市中央區天神 4-3-8',
+        desc: '九州超大型 UNIQLO 與一整層 LOFT 生活雜貨，非常好逛。',
+        query: 'mina Tenjin'
+      },
+      {
+        id: 10,
+        name: '中洲屋台街',
+        shortName: '中洲屋台街',
+        lat: 33.5905,
+        lng: 130.4067,
+        category: '美食甜點',
+        time: '18:30 晚餐選配',
+        address: '福岡市博多區中洲 8',
+        desc: '18:00 起開攤，體驗河畔串燒、關東煮、豚骨拉麵，請準備日圓現金。',
+        query: 'Nakasu Yatai Fukuoka'
+      },
+      {
+        id: 11,
+        name: 'JR 博多站前廣場「光之街・博多」（1/11 最終夜）',
+        shortName: '光之街・博多',
+        lat: 33.5902,
+        lng: 130.4196,
+        category: '景點祭典',
+        time: '19:30–20:45（收尾 A）',
+        address: 'JR 博多站前廣場',
+        desc: '免費參觀，17:00–23:00，80 萬顆燈泡每 15 分鐘一場燈光秀，順路在 MING（營業至 21:00）補齊伴手禮。',
+        query: 'JR Hakata Ekimae Square'
+      },
+      {
+        id: 12,
+        name: '舞鶴公園・福岡城跡（teamLab 光之祭 1/11 最終夜）',
+        shortName: 'teamLab 光之祭',
+        lat: 33.5848,
+        lng: 130.3831,
+        category: '景點祭典',
+        time: '19:00–21:00（收尾 B）',
+        address: '福岡市中央區城內 1-4',
+        desc: '18:30–22:00（最後入場 21:30），假日務必提前預約指定時段票，地鐵空港線「赤坂站」或「大濠公園站」步行約 8 分鐘。',
+        query: 'Maizuru Park Fukuoka'
+      },
+      {
+        id: 13,
+        name: '唐吉訶德 中洲店（24H 補貨）',
+        shortName: '唐吉訶德 中洲店',
+        lat: 33.5939,
+        lng: 130.4056,
+        category: '購物伴手禮',
+        time: '21:00 後選配',
+        address: '福岡市博多區中洲 3-7-24',
+        desc: '24 小時營業，宵夜場補買藥妝零食首選，記得刷遊客免稅優惠券。',
+        query: 'Don Quijote Nakasu Fukuoka'
+      }
+    ];
+
+    const CATEGORY_COLORS = {
+      '住宿': '#1E3A5F',
+      '購物伴手禮': '#0284C7',
+      '景點祭典': '#D94E4E',
+      '美食甜點': '#D97706'
+    };
+
+    // 伴手禮預設資料
+    const DEFAULT_SOUVENIRS = [
+      // 給家人
+      { id: 's1', name: '明月堂 博多通饅頭', cat: 'family', place: '博多站 MING / 機場', desc: '連續多年金賞冠軍，奶油白豆沙入口即化，配熱茶長輩超愛。', tags: [], checked: false },
+      { id: 's2', name: '茅乃舍 高湯包（經典＋限定口味）', cat: 'family', place: '博多站 DEITOS / 博多阪急', desc: '福岡起家廚房神物，價差近台灣半價。季節限定與柚子口味務必在市區買！', tags: ['🔥 市區限定口味'], checked: false },
+      { id: 's3', name: '福砂屋 長崎蛋糕（Cube 小方盒）', cat: 'family', place: '博多阪急 B1 / 大丸 / 機場', desc: '400 年老舖底部粗砂糖顆粒，Cube 小方盒好分食（效期約 7–10 天）。', tags: [], checked: false },
+      { id: 's4', name: 'AMANBERRY 甘王草莓夾心餅', cat: 'family', place: '博多阪急 B1', desc: '超人氣草莓夾心餅乾，常於中午前完售。', tags: ['⏰ 10:00 搶購'], warning: true, checked: false },
+      { id: 's5', name: '如水庵 筑紫麻糬', cat: 'family', place: '博多站 MING / 機場', desc: '風呂敷質感包裝，Q 彈麻糬配黃豆粉與黑糖蜜，送禮體面。', tags: [], checked: false },
+      { id: 's6', name: '福太郎 明太子仙貝（MENBEI）', cat: 'family', place: '博多站 MING / 機場', desc: '鹹香微辣涮嘴下酒菜，原味、美乃滋、蔥味都熱門。', tags: [], checked: false },
+      { id: 's7', name: '島本明太子蛋黃醬 / Fukuya 軟管明太子', cat: 'family', place: '博多阪急 / 博多地下街', desc: '塗麵包烤超銷魂，主婦與愛吃鹹食家人最愛。', tags: ['⚠️ 膏狀必托運'], warning: true, checked: false },
+      // 給小孩
+      { id: 's8', name: 'Nintendo FUKUOKA 限定商品＆紅白機扭蛋', cat: 'kids', place: '博多站 AMU PLAZA 8F', desc: '福岡限定瑪利歐、動物森友會、皮克敏周邊與復古手把扭蛋。', tags: ['🚫 無免稅', '🎟️ 假日留意整理券'], warning: true, checked: false },
+      { id: 's9', name: 'Pokémon Center FUKUOKA 寶可夢周邊', cat: 'kids', place: '博多站 AMU PLAZA 8F', desc: '福岡限定娃娃、吊飾與文具，與任天堂同層一次逛完。', tags: [], checked: false },
+      { id: 's10', name: '吉伊卡哇 / 角落小夥伴 / 史努比周邊', cat: 'kids', place: '福岡 PARCO 本館 8F', desc: 'CHIIKAWA LAND 與 KIDDY LAND 角色大本營，小孩與少女心必失守。', tags: [], checked: false },
+      { id: 's11', name: '吉卜力 / 三麗鷗 / Disney Store 周邊', cat: 'kids', place: '博多運河城 B1F & 2F', desc: '橡子共和國、三麗鷗、Jump Shop 與 Disney Store 一次收集。', tags: [], checked: false },
+      { id: 's12', name: '吉野堂 小雞饅頭（小雞家族版）', cat: 'kids', place: '博多站 MING / 機場', desc: '福岡發源地限定大小尺寸「小雞家族」立體造型盒裝。', tags: [], checked: false },
+      { id: 's13', name: '千鳥屋本家 捲心酥（Tirolian）', cat: 'kids', place: '博多站 MING / 天神新天町', desc: '復古鐵盒超可愛，草莓、香草、濃厚抹茶內餡小朋友最愛。', tags: [], checked: false },
+      { id: 's14', name: 'Sugar Butter Tree 甘王草莓夾心餅', cat: 'kids', place: '博多站 MING / 機場', desc: '九州限定甘王草莓巧克力夾心，獨立包裝方便分送。', tags: [], checked: false },
+      { id: 's15', name: '東雲堂 二◯加煎餅（聯名款）', cat: 'kids', place: '博多站 MING / 機場', desc: '附趣味半面眼罩，常與哆啦A夢、三麗鷗、蠟筆小新聯名。', tags: [], checked: false },
+      // 1/12 機場補貨
+      { id: 's16', name: '一蘭拉麵禮盒（機場免稅補貨）', cat: 'airport', place: '1/12 福岡機場國際線出境後', desc: '機場免稅店擴增 4 倍大，出境後直接免稅買不用手提一整天。', tags: ['✈️ 1/12 機場買'], checked: false },
+      { id: 's17', name: '吉野堂 甘王草莓費南雪（機場限定）', cat: 'airport', place: '1/12 福岡機場國際線出境後', desc: '機場限定人氣甜點，回程最後一站補齊最省力。', tags: ['✈️ 1/12 機場買'], checked: false },
+      // 特別提醒項目
+      { id: 's18', name: '努努雞（博多冷炸雞）— 宵夜限定', cat: 'family', place: '博多站 MING / 阪急', desc: '冰冰吃超涮嘴的博多必吃名物，建議買一盒晚上回飯店配飲料享用。', tags: ['🥩 努努雞限當地吃不可帶回台'], warning: true, checked: false }
+    ];
+
+    // 美食資料
+    const FOOD_ITEMS = [
+      { name: 'ShinShin 拉麵', cats: ['拉麵'], place: '博多 DEITOS 2F / PARCO B1', desc: '博多超人氣純情豚骨拉麵，湯頭順口不油膩，觀光客接受度最高。', locId: 2 },
+      { name: '博多一雙', cats: ['拉麵'], place: '博多站周邊', desc: '傳說中的「豚骨卡布奇諾」濃郁泡系豚骨拉麵，重口味拉麵控必朝聖。', locId: 2 },
+      { name: '極味や漢堡排', cats: ['鍋物正餐'], place: '博多站 / 天神 PARCO B1', desc: '伊萬里牛鐵板自烤漢堡排，香氣逼人，尖峰時段建議提早排隊。', locId: 2 },
+      { name: '博多華味鳥（水炊雞肉鍋）', cats: ['鍋物正餐', '不吃牛友善'], place: '博多站周邊', desc: '濃郁膠原蛋白雞湯底暖胃首選，不吃牛旅伴的最佳冬季正餐！', locId: 2 },
+      { name: '天ぷらのひらお（現炸天婦羅）', cats: ['鍋物正餐', '不吃牛友善'], place: '天神 / 博多周邊', desc: '福岡在地人激推平價現炸天婦羅定食，外酥內嫩且不吃牛友善。', locId: 7 },
+      { name: '元祖牛腸鍋 樂天地 / 大山', cats: ['鍋物正餐'], place: '博多站 / 天神 PARCO B1', desc: '冬天來福岡必吃熱呼呼牛腸鍋，味噌或醬油湯底都超下飯。', locId: 7 },
+      { name: "I'm donut? 福岡店", cats: ['甜點咖啡'], place: '渡邊通往天神路上', desc: '排隊名店生甜甜圈，入口即化的獨特鬆軟口感，下午茶必買。', locId: 6 },
+      { name: '伊都 KING 甘王草莓生銅鑼燒', cats: ['甜點咖啡'], place: '天神地下街', desc: '包裹整顆九州甘王草莓與鮮奶油的生銅鑼燒，冬季限定美味。', locId: 8 },
+      { name: 'BAKE 起司塔', cats: ['甜點咖啡'], place: '天神地下街', desc: '現烤香濃半熟起司塔，逛地下街邊走邊補充熱量首選。', locId: 8 },
+      { name: 'Blue Bottle Coffee', cats: ['甜點咖啡'], place: '警固神社旁（天神）', desc: '木質調高質感空間，逛累天神商圈時來杯手沖咖啡歇腳。', locId: 8 },
+      { name: '中洲屋台街', cats: ['屋台宵夜'], place: '中洲那珂川河畔', desc: '18:00 起開攤，體驗最道地的博多河畔串燒、關東煮與拉麵（備現金）。', locId: 10 },
+      { name: '努努雞（冷炸雞）', cats: ['屋台宵夜', '不吃牛友善'], place: '博多站 MING', desc: '獨特冰涼酥脆甜辣炸雞，限飯店當宵夜享用，不可帶回台灣！', locId: 2 }
+    ];
+
+    // 商場樓層攻略
+    const MALL_ITEMS = [
+      {
+        name: 'JR 博多站（博多阪急 / AMU PLAZA / MING / DEITOS）',
+        locId: 2,
+        floors: [
+          { f: '博多阪急 B1', d: '10:00 搶 AMANBERRY 草莓餅、福砂屋長崎蛋糕、茅乃舍、島本明太子' },
+          { f: 'AMU PLAZA 8F', d: 'Nintendo FUKUOKA（無免稅）、Pokémon Center FUKUOKA' },
+          { f: 'MING 1F', d: '營業至 21:00，明月堂、小雞饅頭、筑紫麻糬、明太子仙貝一站掃齊' },
+          { f: 'DEITOS 2F', d: '博多麵街道（ShinShin 等名店）、茅乃舍專門店' }
+        ]
+      },
+      {
+        name: '福岡 PARCO（天神核心角色＆美食大本營）',
+        locId: 7,
+        floors: [
+          { f: '本館 8F', d: 'CHIIKAWA LAND 吉伊卡哇、KIDDY LAND（角落小夥伴 / 史努比 / 拉拉熊）' },
+          { f: '本館 7F', d: 'animate 動漫周邊、扭蛋與潮流選物' },
+          { f: '本館 B1F', d: '美食街：ShinShin 拉麵、大山牛腸鍋、極味や漢堡排' }
+        ]
+      },
+      {
+        name: '博多運河城 Canal City Hakata',
+        locId: 5,
+        floors: [
+          { f: 'B1F', d: '橡子共和國（吉卜力）、Sanrio Gallery、Jump Shop、蠟筆小新' },
+          { f: '2F', d: 'Disney Store 迪士尼專賣店' },
+          { f: '東座 / 中庭', d: '2026 新開幕動漫沉浸體驗 Zone8、整點音樂燈光水舞秀' }
+        ]
+      },
+      {
+        name: '天神地下街 ＆ mina 天神',
+        locId: 8,
+        floors: [
+          { f: '天神地下街', d: '600 公尺歐風室內街不怕冷，伊都 KING、BAKE 起司塔、直通大丸＆三越' },
+          { f: 'mina 天神', d: '九州超大型 UNIQLO、一整層 LOFT 生活雜貨、周邊松本清與大國藥妝' }
+        ]
+      }
+    ];
+
+    // 指差溝通卡
+    const PHRASE_CARDS = [
+      { title: '不吃牛肉確認', jp: '牛肉は入っていますか？牛肉抜きにできますか？', zh: '請問裡面有牛肉嗎？可以不要加牛肉嗎？', tag: '餐廳點餐' },
+      { title: '詢問退稅', jp: '免税（Tax-Free）の手続きをお願いします。', zh: '麻煩幫我辦理免稅手續。', tag: '購物結帳' },
+      { title: '詢問整理券', jp: '入場整理券はどこで配布していますか？', zh: '請問入場整理券在哪裡發放？', tag: '任天堂 / 排隊' },
+      { title: '詢問寄物櫃', jp: '近くにコインロッカーはありますか？', zh: '請問附近有投幣式寄物櫃嗎？', tag: '車站商場' },
+      { title: '麻煩買單', jp: 'お会計をお願いします。', zh: '麻煩結帳。', tag: '餐廳屋台' }
+    ];
+
+    // =========================================================================
+    // 2. 全域狀態管理
+    // =========================================================================
+    let state = {
+      activeTab: 'map',
+      afternoonPlan: 'A', // 'A' or 'B'
+      eveningPlan: 'A',   // 'A' or 'B'
+      mapCategory: 'all',
+      souvenirFilter: 'all',
+      foodFilter: 'all',
+      souvenirs: []
+    };
+
+    // Leaflet 相關變數
+    let map = null;
+    let baseLayers = {};
+    let currentBaseLayerKey = 'google';
+    let markersMap = {};
+    let markerGroup = null;
+    let routeGroup = null;
+
+    // =========================================================================
+    // 3. 初始化函式
+    // =========================================================================
+    window.onload = function () {
+      loadSouvenirsFromStorage();
+      initMap();
+      renderTimeline();
+      renderSouvenirs();
+      renderFood();
+      renderMalls();
+      renderPhrases();
+      updateCalculator();
+    };
+
+    // =========================================================================
+    // 4. 分頁切換邏輯
+    // =========================================================================
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+
+      // 切換內容區塊
+      document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
+      document.getElementById('tab-' + tabId).classList.remove('hidden');
+
+      // 更新桌面版按鈕樣式
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.className = 'tab-btn flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-bold transition-all bg-[#1E3A5F] text-white shadow-sm';
+        } else {
+          btn.className = 'tab-btn flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-bold transition-all text-slate-600 hover:bg-slate-100';
+        }
+      });
+
+      // 更新手機版按鈕樣式
+      document.querySelectorAll('.mob-tab-btn').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.className = 'mob-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[#1E3A5F] bg-[#1E3A5F]/10 font-bold';
+        } else {
+          btn.className = 'mob-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 font-medium';
+        }
+      });
+
+      // 切回地圖分頁時修正 Leaflet 尺寸避免破圖
+      if (tabId === 'map' && map) {
+        setTimeout(() => {
+          map.invalidateSize();
+        }, 120);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 5. Leaflet 互動地圖實作
+    // =========================================================================
+    function initMap() {
+      map = L.map('map', {
+        center: [33.5910, 130.4060],
+        zoom: 14,
+        zoomControl: true
+      });
+
+      // 4 種圖層定義
+      baseLayers = {
+        google: L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}&hl=zh-TW', {
+          maxZoom: 20,
+          attribution: '&copy; Google Maps'
+        }),
+        carto: L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+          maxZoom: 19,
+          attribution: '&copy; CARTO'
+        }),
+        gsi: L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png', {
+          maxZoom: 18,
+          attribution: '&copy; 國土地理院'
+        }),
+        osm: L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 19,
+          attribution: '&copy; OpenStreetMap'
+        })
+      };
+
+      // 預設載入 Google 街道圖
+      baseLayers.google.addTo(map);
+
+      // Leaflet 內建圖層控制
+      L.control.layers({
+        'Google 街道圖 (繁中)': baseLayers.google,
+        'CARTO 彩色地圖': baseLayers.carto,
+        '日本國土地理院 (GSI)': baseLayers.gsi,
+        'OpenStreetMap': baseLayers.osm
+      }, null, { position: 'topright' }).addTo(map);
+
+      markerGroup = L.layerGroup().addTo(map);
+      routeGroup = L.layerGroup().addTo(map);
+
+      renderMarkers();
+      drawRoutes();
+    }
+
+    function switchBaseLayer(key) {
+      if (!baseLayers[key] || currentBaseLayerKey === key) return;
+      map.removeLayer(baseLayers[currentBaseLayerKey]);
+      baseLayers[key].addTo(map);
+      currentBaseLayerKey = key;
+
+      document.querySelectorAll('.layer-btn').forEach(btn => {
+        btn.className = 'layer-btn px-2.5 py-1 rounded-lg font-medium bg-slate-50 text-slate-600 border border-slate-200 hover:bg-slate-100 whitespace-nowrap';
+      });
+      const activeBtn = document.getElementById('layer-btn-' + key);
+      if (activeBtn) {
+        activeBtn.className = 'layer-btn px-2.5 py-1 rounded-lg font-bold bg-[#1E3A5F]/10 text-[#1E3A5F] border border-[#1E3A5F]/30 whitespace-nowrap';
+      }
+    }
+
+    function renderMarkers() {
+      markerGroup.clearLayers();
+      markersMap = {};
+
+      LOCATIONS.forEach(loc => {
+        if (state.mapCategory !== 'all' && loc.category !== state.mapCategory) return;
+
+        const color = CATEGORY_COLORS[loc.category] || '#1E3A5F';
+        const icon = L.divIcon({
+          className: 'custom-div-icon',
+          html: `<div class="custom-marker-pin" style="background-color:${color};">${loc.id}</div>`,
+          iconSize: [32, 32],
+          iconAnchor: [16, 16],
+          popupAnchor: [0, -18]
+        });
+
+        const gmapSearch = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(loc.query)}`;
+        const gmapDir = `https://www.google.com/maps/dir/?api=1&destination=${loc.lat},${loc.lng}&travelmode=transit`;
+
+        const popupHtml = `
+          <div class="p-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-bold text-white px-2 py-0.5 rounded-full" style="background-color:${color};">${loc.category}</span>
+              <span class="text-[11px] font-bold text-slate-500">${loc.time}</span>
+            </div>
+            <h3 class="text-sm font-black text-[#1E3A5F] leading-snug">${loc.id}. ${loc.name}</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">${loc.desc}</p>
+            <div class="text-[11px] text-slate-400">📍 ${loc.address}</div>
+            <div class="grid grid-cols-2 gap-1.5 pt-1.5">
+              <a href="${gmapSearch}" target="_blank" rel="noopener" class="text-center py-1.5 px-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-[#1E3A5F] text-[11px] font-bold no-underline">📍 Google Maps</a>
+              <a href="${gmapDir}" target="_blank" rel="noopener" class="text-center py-1.5 px-2 rounded-lg bg-[#1E3A5F] hover:bg-[#162d4a] text-white text-[11px] font-bold no-underline">🧭 一鍵導航</a>
+            </div>
+          </div>
+        `;
+
+        const marker = L.marker([loc.lat, loc.lng], { icon }).bindPopup(popupHtml);
+        marker.addTo(markerGroup);
+        markersMap[loc.id] = marker;
+      });
+    }
+
+    function drawRoutes() {
+      routeGroup.clearLayers();
+      const getCoord = id => {
+        const l = LOCATIONS.find(x => x.id === id);
+        return [l.lat, l.lng];
+      };
+
+      const subwayStyle = { color: '#1E3A5F', weight: 4, opacity: 0.85 };
+      const walkStyle = { color: '#D94E4E', weight: 3.5, opacity: 0.85, dashArray: '7, 7' };
+
+      // 1. 飯店(1) -> JR 博多站(2) [地鐵七隈線]
+      L.polyline([getCoord(1), getCoord(2)], subwayStyle).addTo(routeGroup);
+
+      // 2. 下午支線
+      if (state.afternoonPlan === 'A') {
+        // 博多(2) -> 十日惠比須神社(3) [地鐵] -> 飯店(1) [地鐵]
+        L.polyline([getCoord(2), getCoord(3)], subwayStyle).addTo(routeGroup);
+        L.polyline([getCoord(3), getCoord(1)], subwayStyle).addTo(routeGroup);
+      } else {
+        // 博多(2) -> 櫛田神社(4) [地鐵] -> 運河城(5) [步行] -> 飯店(1) [步行]
+        L.polyline([getCoord(2), getCoord(4)], subwayStyle).addTo(routeGroup);
+        L.polyline([getCoord(4), getCoord(5)], walkStyle).addTo(routeGroup);
+        L.polyline([getCoord(5), getCoord(1)], walkStyle).addTo(routeGroup);
+      }
+
+      // 3. 飯店(1) -> I'm donut?(6) -> PARCO(7) -> 天神地下街(8) [步行]
+      L.polyline([getCoord(1), getCoord(6), getCoord(7), getCoord(8)], walkStyle).addTo(routeGroup);
+
+      // 4. 晚間收尾
+      if (state.eveningPlan === 'A') {
+        // 天神(8) -> 光之街博多(11) [地鐵] -> 飯店(1) [地鐵]
+        L.polyline([getCoord(8), getCoord(11)], subwayStyle).addTo(routeGroup);
+        L.polyline([getCoord(11), getCoord(1)], subwayStyle).addTo(routeGroup);
+      } else {
+        // 天神(8) -> teamLab 舞鶴公園(12) [地鐵] -> 飯店(1) [地鐵]
+        L.polyline([getCoord(8), getCoord(12)], subwayStyle).addTo(routeGroup);
+        L.polyline([getCoord(12), getCoord(1)], subwayStyle).addTo(routeGroup);
+      }
+    }
+
+    function filterMapCategory(cat) {
+      state.mapCategory = cat;
+      document.querySelectorAll('.map-cat-btn').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = 'map-cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-[#1E3A5F] text-white whitespace-nowrap';
+        } else {
+          btn.className = 'map-cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 whitespace-nowrap';
+        }
+      });
+      renderMarkers();
+    }
+
+    function resetMapView() {
+      map.flyTo([33.5910, 130.4060], 14, { duration: 0.7 });
+    }
+
+    function focusLocationOnMap(locId, cardIdx = null) {
+      if (state.activeTab !== 'map') {
+        switchTab('map');
+      }
+      // 若該點被分類隱藏，先切回全部
+      if (state.mapCategory !== 'all') {
+        filterMapCategory('all');
+      }
+
+      const loc = LOCATIONS.find(l => l.id === locId);
+      if (!loc || !map) return;
+
+      setTimeout(() => {
+        map.invalidateSize();
+        map.flyTo([loc.lat, loc.lng], 16, { duration: 0.8 });
+        if (markersMap[locId]) {
+          markersMap[locId].openPopup();
+        }
+      }, 150);
+
+      // 高亮時間軸卡片
+      if (cardIdx !== null) {
+        document.querySelectorAll('.timeline-card').forEach((el, i) => {
+          if (i === cardIdx) {
+            el.classList.add('ring-2', 'ring-[#D94E4E]', 'bg-red-50/30');
+          } else {
+            el.classList.remove('ring-2', 'ring-[#D94E4E]', 'bg-red-50/30');
+          }
+        });
+      }
+    }
+
+    // =========================================================================
+    // 6. 方案切換與時間軸渲染
+    // =========================================================================
+    function setPlan(type, value) {
+      if (type === 'afternoon') {
+        state.afternoonPlan = value;
+        const btnA = document.getElementById('btn-afternoon-A');
+        const btnB = document.getElementById('btn-afternoon-B');
+        if (value === 'A') {
+          btnA.className = 'text-left p-2.5 rounded-xl border-2 transition-all bg-[#D94E4E]/10 border-[#D94E4E] text-[#1E3A5F]';
+          btnB.className = 'text-left p-2.5 rounded-xl border-2 transition-all bg-white border-slate-200 text-slate-600 hover:border-slate-300';
+        } else {
+          btnB.className = 'text-left p-2.5 rounded-xl border-2 transition-all bg-[#1E3A5F]/10 border-[#1E3A5F] text-[#1E3A5F]';
+          btnA.className = 'text-left p-2.5 rounded-xl border-2 transition-all bg-white border-slate-200 text-slate-600 hover:border-slate-300';
+        }
+      } else {
+        state.eveningPlan = value;
+        const btnA = document.getElementById('btn-evening-A');
+        const btnB = document.getElementById('btn-evening-B');
+        if (value === 'A') {
+          btnA.className = 'text-left p-2.5 rounded-xl border-2 transition-all bg-[#1E3A5F]/10 border-[#1E3A5F] text-[#1E3A5F]';
+          btnB.className = 'text-left p-2.5 rounded-xl border-2 transition-all bg-white border-slate-200 text-slate-600 hover:border-slate-300';
+        } else {
+          btnB.className = 'text-left p-2.5 rounded-xl border-2 transition-all bg-[#D97706]/10 border-[#D97706] text-[#1E3A5F]';
+          btnA.className = 'text-left p-2.5 rounded-xl border-2 transition-all bg-white border-slate-200 text-slate-600 hover:border-slate-300';
+        }
+      }
+      drawRoutes();
+      renderTimeline();
+    }
+
+    function renderTimeline() {
+      const container = document.getElementById('timeline-container');
+
+      const afternoonSlot = state.afternoonPlan === 'A'
+        ? {
+            time: '13:15 – 15:15',
+            title: '【方案 A｜1/11 限定】十日惠比須神社 正月大祭',
+            badge: '1/11 最終日至 16:00',
+            badgeColor: 'bg-[#D94E4E] text-white',
+            desc: '搭地鐵箱崎線至「千代縣廳口站」步行 5 分鐘（或博多站搭計程車 10 分鐘）。體驗福引抽獎、求開運福錢與 300 攤熱鬧屋台！',
+            locId: 3
+          }
+        : {
+            time: '13:15 – 15:15',
+            title: '【方案 B｜免轉車】櫛田神社 ＋ 博多運河城',
+            badge: '經典親子動漫',
+            badgeColor: 'bg-[#1E3A5F] text-white',
+            desc: '搭七隈線 1 站至「櫛田神社前站」看巨大飾山笠，步行 3 分鐘逛運河城整點水舞、B1 吉卜力/三麗鷗/Jump Shop、2F Disney 與東座 Zone8。',
+            locId: 5
+          };
+
+      const eveningSlot = state.eveningPlan === 'A'
+        ? {
+            time: '18:30 – 20:45',
+            title: '【收尾 A｜最終夜】光之街・博多 ＋ MING 掃貨',
+            badge: '免費最終夜',
+            badgeColor: 'bg-[#1E3A5F] text-white',
+            desc: '吃完牛腸鍋或中洲屋台後，回 JR 博多站前看 80 萬顆燈泡最終夜（每 15 分鐘燈光秀），並於 MING（營業至 21:00）一次補齊伴手禮。',
+            locId: 11
+          }
+        : {
+            time: '18:30 – 21:00',
+            title: '【收尾 B｜最終夜】teamLab 福岡城跡 光之祭',
+            badge: '須提前預約票',
+            badgeColor: 'bg-[#D97706] text-white',
+            desc: '天神吃完晚餐搭空港線至赤坂站或大濠公園站步行 8 分鐘，欣賞 1/11 最終夜光影藝術（18:30–22:00，最後入場 21:30）。',
+            locId: 12
+          };
+
+      const slots = [
+        {
+          time: '09:00 – 09:40',
+          title: '飯店早餐 ＆ 渡邊通站出發',
+          badge: '七隈線直達',
+          badgeColor: 'bg-slate-200 text-slate-700',
+          desc: '步行 2–3 分鐘至七隈線「渡邊通站」2 號出口，刷感應式信用卡進站（同卡當日封頂 ¥640），3 站直達博多站。',
+          locId: 1
+        },
+        {
+          time: '09:45 – 11:45',
+          title: '博多站搶限量 ＆ 小孩夢幻逸品',
+          badge: '10:00 黃金開門',
+          badgeColor: 'bg-[#D94E4E] text-white',
+          desc: '先搶博多阪急 B1 AMANBERRY 草莓餅、茅乃舍高湯與福砂屋；再上 AMU PLAZA 8F 逛 Nintendo FUKUOKA（無免稅、留意整理券）與 Pokémon Center。',
+          locId: 2
+        },
+        {
+          time: '11:45 – 13:00',
+          title: '博多站在地美食午餐',
+          badge: '室內免吹風',
+          badgeColor: 'bg-amber-100 text-[#D97706]',
+          desc: '推薦：ShinShin 拉麵（DEITOS 2F）、博多一雙、極味や漢堡排；不吃牛首選「博多華味鳥」水炊雞肉鍋或「天ぷらのひらお」。',
+          locId: 2
+        },
+        afternoonSlot,
+        {
+          time: '15:15 – 15:45',
+          title: '順路回飯店卸貨 ＆ 短暫充電',
+          badge: '渡邊通優勢',
+          badgeColor: 'bg-emerald-100 text-emerald-700',
+          desc: '從運河城步行 10 分鐘或搭七隈線回「渡邊通站」，把上午戰利品放回房間，輕裝再戰天神！',
+          locId: 1
+        },
+        {
+          time: '15:45 – 18:15',
+          title: '天神商圈、PARCO 7–8F ＆ 天神地下街',
+          badge: '血拼＋下午茶',
+          badgeColor: 'bg-sky-100 text-sky-700',
+          desc: '步行往天神順路買 I\'m donut?；逛 PARCO 8F 吉伊卡哇與 KIDDY LAND、600 公尺歐風天神地下街（伊都 KING 草莓銅鑼燒）、mina 天神 UNIQLO/LOFT 與藥妝。',
+          locId: 7
+        },
+        eveningSlot,
+        {
+          time: '21:00 – 22:00',
+          title: '返回飯店打包泡湯（選配：唐吉訶德）',
+          badge: '整理退稅品',
+          badgeColor: 'bg-slate-200 text-slate-700',
+          desc: '回飯店泡湯舒緩雙腳；若要補藥妝零食可逛 24H 中洲唐吉訶德。整理 1/12 托運行李（膏狀明太子必托運、集中退稅收據）。',
+          locId: 13
+        }
+      ];
+
+      container.innerHTML = slots.map((slot, idx) => {
+        const loc = LOCATIONS.find(l => l.id === slot.locId);
+        const navUrl = `https://www.google.com/maps/dir/?api=1&destination=${loc.lat},${loc.lng}&travelmode=transit`;
+        return `
+          <div onclick="focusLocationOnMap(${slot.locId}, ${idx})" class="timeline-card cursor-pointer bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 hover:border-[#1E3A5F]/40 transition-all space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-black text-[#1E3A5F] tracking-wide">${slot.time}</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${slot.badgeColor}">${slot.badge}</span>
+            </div>
+            <h3 class="text-sm font-black text-slate-800">${slot.title}</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">${slot.desc}</p>
+            <div class="flex items-center gap-2 pt-1">
+              <button onclick="event.stopPropagation(); focusLocationOnMap(${slot.locId}, ${idx})" class="flex-1 py-1.5 px-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#1E3A5F] text-xs font-bold transition">
+                📍 在地圖檢視
+              </button>
+              <a href="${navUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="flex-1 text-center py-1.5 px-2.5 rounded-xl bg-[#1E3A5F] hover:bg-[#162d4a] text-white text-xs font-bold transition">
+                🧭 Google Maps 導航
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 7. 伴手禮清單（localStorage 儲存）
+    // =========================================================================
+    const STORAGE_KEY = 'fukuoka_2027_souvenirs_v1';
+
+    function loadSouvenirsFromStorage() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          state.souvenirs = JSON.parse(saved);
+        } else {
+          state.souvenirs = JSON.parse(JSON.stringify(DEFAULT_SOUVENIRS));
+        }
+      } catch (e) {
+        state.souvenirs = JSON.parse(JSON.stringify(DEFAULT_SOUVENIRS));
+      }
+    }
+
+    function saveSouvenirsToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.souvenirs));
+      } catch (e) {
+        // 忽略無痕模式儲存限制
+      }
+    }
+
+    function filterSouvenirs(cat) {
+      state.souvenirFilter = cat;
+      document.querySelectorAll('.scat-btn').forEach(btn => {
+        if (btn.dataset.scat === cat) {
+          btn.className = 'scat-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#1E3A5F] text-white whitespace-nowrap';
+        } else if (btn.dataset.scat === 'warning') {
+          btn.className = 'scat-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-50 text-[#D97706] border border-amber-200 hover:bg-amber-100 whitespace-nowrap';
+        } else {
+          btn.className = 'scat-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 whitespace-nowrap';
+        }
+      });
+      renderSouvenirs();
+    }
+
+    function toggleSouvenir(id) {
+      const item = state.souvenirs.find(s => s.id === id);
+      if (item) {
+        item.checked = !item.checked;
+        saveSouvenirsToStorage();
+        renderSouvenirs();
+      }
+    }
+
+    function addCustomSouvenir(e) {
+      e.preventDefault();
+      const name = document.getElementById('cs-name').value.trim();
+      const cat = document.getElementById('cs-cat').value;
+      const place = document.getElementById('cs-place').value.trim() || '福岡市區';
+      const note = document.getElementById('cs-note').value.trim() || '自訂採購項目';
+      if (!name) return;
+
+      state.souvenirs.unshift({
+        id: 'custom_' + Date.now(),
+        name,
+        cat,
+        place,
+        desc: note,
+        tags: ['✨ 自訂'],
+        checked: false
+      });
+      saveSouvenirsToStorage();
+      document.getElementById('custom-souvenir-form').reset();
+      renderSouvenirs();
+      showToast('已加入採購清單！');
+    }
+
+    function openResetConfirm() {
+      document.getElementById('reset-modal').classList.remove('hidden');
+    }
+    function closeResetConfirm() {
+      document.getElementById('reset-modal').classList.add('hidden');
+    }
+    function confirmResetSouvenirs() {
+      state.souvenirs.forEach(s => s.checked = false);
+      saveSouvenirsToStorage();
+      renderSouvenirs();
+      closeResetConfirm();
+      showToast('已重置所有勾選狀態');
+    }
+
+    function renderSouvenirs() {
+      const total = state.souvenirs.length;
+      const done = state.souvenirs.filter(s => s.checked).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+
+      document.getElementById('souvenir-progress-text').textContent = `已買齊 ${done} / ${total} 項 (${pct}%)`;
+      document.getElementById('souvenir-progress-bar').style.width = `${pct}%`;
+
+      const filtered = state.souvenirs.filter(item => {
+        if (state.souvenirFilter === 'all') return true;
+        if (state.souvenirFilter === 'warning') return !!item.warning;
+        return item.cat === state.souvenirFilter;
+      });
+
+      const catLabels = {
+        family: '👨‍👩‍👧 給家人',
+        kids: '👧 給小孩',
+        airport: '✈️ 1/12 機場補貨'
+      };
+
+      const listEl = document.getElementById('souvenir-list');
+      listEl.innerHTML = filtered.map(item => `
+        <div onclick="toggleSouvenir('${item.id}')" class="cursor-pointer bg-white rounded-2xl p-4 shadow-sm border transition-all flex items-start gap-3 ${item.checked ? 'border-emerald-300 bg-emerald-50/40 opacity-75' : 'border-slate-200/80 hover:border-[#1E3A5F]/40'}">
+          <div class="pt-0.5">
+            <input type="checkbox" ${item.checked ? 'checked' : ''} onclick="event.stopPropagation(); toggleSouvenir('${item.id}')" class="w-5 h-5 rounded accent-[#1E3A5F] cursor-pointer" />
+          </div>
+          <div class="flex-1 space-y-1.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <h3 class="text-sm font-black ${item.checked ? 'line-through text-slate-400' : 'text-slate-800'}">${item.name}</h3>
+              <span class="text-[10px] font-bold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">${catLabels[item.cat] || '伴手禮'}</span>
+            </div>
+            <div class="text-xs font-bold text-[#1E3A5F]">📍 ${item.place}</div>
+            <p class="text-xs text-slate-600 leading-relaxed">${item.desc}</p>
+            ${item.tags && item.tags.length ? `
+              <div class="flex flex-wrap gap-1.5 pt-0.5">
+                ${item.tags.map(t => `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-red-50 text-[#D94E4E] border border-red-200">${t}</span>`).join('')}
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 8. 美食與商場樓層渲染
+    // =========================================================================
+    function filterFood(cat) {
+      state.foodFilter = cat;
+      document.querySelectorAll('.fcat-btn').forEach(btn => {
+        if (btn.dataset.fcat === cat) {
+          btn.className = 'fcat-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#1E3A5F] text-white whitespace-nowrap';
+        } else if (btn.dataset.fcat === '不吃牛友善') {
+          btn.className = 'fcat-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 whitespace-nowrap';
+        } else {
+          btn.className = 'fcat-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 whitespace-nowrap';
+        }
+      });
+      renderFood();
+    }
+
+    function renderFood() {
+      const filtered = FOOD_ITEMS.filter(f => state.foodFilter === 'all' || f.cats.includes(state.foodFilter));
+      document.getElementById('food-list').innerHTML = filtered.map(f => {
+        const gmap = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(f.name + ' 福岡')}`;
+        return `
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex flex-col justify-between gap-3">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap gap-1">
+                ${f.cats.map(c => `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${c === '不吃牛友善' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-50 text-[#D97706]'}">${c}</span>`).join('')}
+              </div>
+              <h3 class="text-sm font-black text-[#1E3A5F]">${f.name}</h3>
+              <div class="text-xs font-bold text-slate-500">📍 ${f.place}</div>
+              <p class="text-xs text-slate-600 leading-relaxed">${f.desc}</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button onclick="focusLocationOnMap(${f.locId})" class="py-1.5 px-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#1E3A5F] text-xs font-bold transition">🗺️ 地圖定位</button>
+              <a href="${gmap}" target="_blank" rel="noopener" class="text-center py-1.5 px-2.5 rounded-xl bg-[#1E3A5F] hover:bg-[#162d4a] text-white text-xs font-bold transition">Google Maps</a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderMalls() {
+      document.getElementById('mall-list').innerHTML = MALL_ITEMS.map(m => {
+        const gmap = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(m.name)}`;
+        return `
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <h3 class="text-base font-black text-[#1E3A5F]">${m.name}</h3>
+              <div class="space-y-2">
+                ${m.floors.map(fl => `
+                  <div class="flex items-start gap-2.5 text-xs">
+                    <span class="shrink-0 font-black text-white bg-[#1E3A5F] px-2 py-0.5 rounded-md min-w-[82px] text-center">${fl.f}</span>
+                    <span class="text-slate-600 leading-relaxed">${fl.d}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button onclick="focusLocationOnMap(${m.locId})" class="py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#1E3A5F] text-xs font-bold transition">🗺️ 地圖定位</button>
+              <a href="${gmap}" target="_blank" rel="noopener" class="text-center py-2 px-3 rounded-xl bg-[#1E3A5F] hover:bg-[#162d4a] text-white text-xs font-bold transition">Google Maps</a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 9. 實用小工具箱邏輯
+    // =========================================================================
+    function updateCalculator() {
+      const rate = parseFloat(document.getElementById('calc-rate').value) || 0.215;
+      const taxPct = parseInt(document.getElementById('calc-tax-type').value, 10) || 10;
+      const jpy = parseFloat(document.getElementById('calc-jpy').value) || 0;
+
+      const twd = Math.round(jpy * rate);
+      const preTax = Math.round(jpy / (1 + taxPct / 100));
+      const taxAmount = jpy - preTax;
+
+      document.getElementById('calc-twd').textContent = `NT$ ${twd.toLocaleString()}`;
+
+      const statusEl = document.getElementById('calc-status');
+      const refundEl = document.getElementById('calc-refund');
+
+      if (preTax >= 5000) {
+        refundEl.textContent = `¥${taxAmount.toLocaleString()}`;
+        statusEl.className = 'text-xs font-bold p-2.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200';
+        statusEl.textContent = `✅ 已達退稅門檻！（未稅金額 ¥${preTax.toLocaleString()} ≥ ¥5,000，約省 NT$ ${Math.round(taxAmount * rate).toLocaleString()}）`;
+      } else {
+        const diff = 5000 - preTax;
+        refundEl.textContent = '¥0';
+        statusEl.className = 'text-xs font-bold p-2.5 rounded-lg bg-slate-100 text-slate-600 border border-slate-200';
+        statusEl.textContent = `⏳ 尚未達門檻（未稅 ¥${preTax.toLocaleString()}，還差未稅 ¥${diff.toLocaleString()} 即可退稅）`;
+      }
+    }
+
+    function renderPhrases() {
+      document.getElementById('phrase-cards').innerHTML = PHRASE_CARDS.map(p => `
+        <button onclick="openFullscreenCard('${p.jp.replace(/'/g, "\\'")}', '${p.zh.replace(/'/g, "\\'")}', '指差溝通卡｜${p.title}')" class="text-left p-4 rounded-xl bg-slate-50 hover:bg-[#1E3A5F]/5 border border-slate-200 hover:border-[#1E3A5F]/40 transition space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black text-[#1E3A5F]">${p.title}</span>
+            <span class="text-[10px] font-bold bg-white text-slate-500 px-2 py-0.5 rounded-full border border-slate-200">${p.tag}</span>
+          </div>
+          <div class="text-sm font-black text-slate-900 leading-snug">${p.jp}</div>
+          <div class="text-xs text-slate-500">${p.zh}</div>
+        </button>
+      `).join('');
+    }
+
+    function openFullscreenCard(mainText, subText, descText) {
+      document.getElementById('fs-main').textContent = mainText;
+      document.getElementById('fs-sub').textContent = subText;
+      document.getElementById('fs-desc').textContent = descText;
+      document.getElementById('fullscreen-modal').classList.remove('hidden');
+    }
+
+    function closeFullscreenModal() {
+      document.getElementById('fullscreen-modal').classList.add('hidden');
+    }
+
+    // 複製文字（相容 iFrame 環境）
+    function copyText(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('已複製日文地址！');
+      } catch (err) {
+        showToast('複製失敗，請手動選取文字');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2200);
+    }
+  </script>
+</body>
+</html>

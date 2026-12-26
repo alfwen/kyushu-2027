@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>湯布院不迷路街道導覽地圖｜竣為國際 2026 九州海外尾牙 Day 2</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet 1.9.4 CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            washi: '#FAF8F5',
+            beppu: '#1B4D7A',
+            beppuDark: '#123657',
+            onsen: '#C85A32',
+            onsenLight: '#F6E7E0',
+            river: '#059669',
+            riverLight: '#ECFDF5',
+            junction: '#D97706',
+            ink: '#1E242B',
+            mist: '#E8E3DC'
+          },
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans TC"', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      background-color: #FAF8F5;
+      color: #1E242B;
+      font-family: "Inter", "Noto Sans TC", sans-serif;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .thin-scroll::-webkit-scrollbar { width: 6px; }
+    .thin-scroll::-webkit-scrollbar-track { background: transparent; }
+    .thin-scroll::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+    .thin-scroll::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    /* Custom Leaflet Markers */
+    .custom-pin-icon { background: transparent; border: none; }
+
+    .pin-circle {
+      position: relative;
+      width: 32px;
+      height: 32px;
+      border-radius: 9999px;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+    .pin-circle:hover {
+      transform: scale(1.16);
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.38);
+    }
+    .pin-circle.is-visited {
+      border-color: #FDE047;
+    }
+    .pin-circle.is-active {
+      transform: scale(1.26);
+      z-index: 1000;
+    }
+    .pin-wc {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: #0284C7;
+      border: 2px solid #ffffff;
+      color: #ffffff;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 8px rgba(2, 132, 199, 0.35);
+      cursor: pointer;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.92); opacity: 0.95; }
+      100% { transform: scale(2.15); opacity: 0; }
+    }
+    .pin-pulse {
+      position: absolute;
+      inset: -4px;
+      border-radius: 9999px;
+      border: 3px solid currentColor;
+      animation: pulseRing 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+      pointer-events: none;
+    }
+
+    .leaflet-tooltip.yufuin-tooltip {
+      background: rgba(30, 36, 43, 0.94);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    }
+    .leaflet-tooltip.yufuin-tooltip::before { display: none; }
+
+    /* Interactive SVG schematic nodes */
+    .svg-stop-node {
+      cursor: pointer;
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+    .svg-stop-node:hover {
+      filter: drop-shadow(0 4px 8px rgba(27, 77, 122, 0.35));
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .pop-animate { animation: popIn 0.22s ease-out forwards; }
+
+    /* Print-friendly layout (outputs schematic map + full stop guide) */
+    @media print {
+      body { height: auto !important; overflow: visible !important; background: #ffffff !important; }
+      .no-print { display: none !important; }
+      #workspace-wrap { display: block !important; height: auto !important; overflow: visible !important; }
+      #sidebar-panel { width: 100% !important; height: auto !important; border: none !important; display: block !important; }
+      #stops-list { overflow: visible !important; height: auto !important; padding-bottom: 0 !important; }
+      #map-panel { display: block !important; height: auto !important; page-break-after: always; }
+      #leaflet-view { display: none !important; }
+      #schematic-view { display: block !important; position: static !important; padding: 0 !important; }
+      #detail-card { display: none !important; }
+    }
+  </style>
+</head>
+<body class="flex flex-col h-screen w-screen overflow-hidden">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[3000] flex flex-col gap-2 pointer-events-none no-print"></div>
+
+  <!-- ==================== HEADER BAR ==================== -->
+  <header class="shrink-0 bg-gradient-to-r from-beppuDark via-beppu to-[#225C8E] text-white px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2 z-30 shadow-md">
+    <!-- Left: Brand & Title -->
+    <div class="flex items-center gap-2.5 min-w-0">
+      <div class="w-9 h-9 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center text-lg shadow-sm shrink-0">
+        🌿
+      </div>
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <h1 class="text-sm sm:text-base font-bold truncate leading-tight">
+            湯布院不迷路街道導覽地圖
+          </h1>
+          <span class="hidden xl:inline-flex items-center px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-100 border border-emerald-300/30 text-[11px] font-semibold shrink-0">
+            Day 2｜2027/01/09 (六) 下午・O 字型零重複環線
+          </span>
+        </div>
+        <p class="text-[11px] text-blue-100 truncate mt-0.5">
+          去程逛熱鬧湯之坪街道 ➔ 回程走靜謐大分川河岸｜總長約 3.2 km・不走回頭路
+        </p>
+      </div>
+    </div>
+
+    <!-- Right: Action Buttons & Clean Nav Dropdown -->
+    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 no-print">
+      <a href="./index.html" class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs font-semibold transition flex items-center gap-1 whitespace-nowrap" title="返回九州 5 天 4 夜互動旅遊指南">
+        <span>📖</span>
+        <span class="hidden sm:inline">旅遊指南</span>
+      </a>
+      <div class="relative">
+        <button id="btn-nav-menu" onclick="document.getElementById('nav-dropdown-menu').classList.toggle('hidden')" class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs font-semibold transition flex items-center gap-1 whitespace-nowrap">
+          <span>🗺️</span>
+          <span class="hidden sm:inline">其他地圖</span>
+          <span class="text-[10px] opacity-75">▾</span>
+        </button>
+        <div id="nav-dropdown-menu" class="hidden absolute right-0 mt-2 w-52 bg-white text-ink rounded-2xl shadow-2xl border border-mist p-1.5 z-[1500] space-y-0.5">
+          <a href="./map.html" class="flex items-center gap-2 px-2.5 py-2 rounded-xl hover:bg-amber-50 text-xs font-bold transition"><span>🗺️</span> 九州 5 日互動地圖</a>
+          <a href="./ropeway3d.html" class="flex items-center gap-2 px-2.5 py-2 rounded-xl hover:bg-sky-50 text-xs font-bold transition"><span>🚡</span> 別府纜車 3D 地形圖</a>
+          <a href="./tosu.html" class="flex items-center gap-2 px-2.5 py-2 rounded-xl hover:bg-purple-50 text-xs font-bold transition"><span>🛍️</span> 鳥栖 Outlet 購物攻略</a>
+          <a href="./airport.html" class="flex items-center gap-2 px-2.5 py-2 rounded-xl hover:bg-rose-50 text-xs font-bold transition"><span>✈️</span> 福岡機場離境導覽</a>
+        </div>
+      </div>
+      <button onclick="openAntiLostModal()" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-beppuDark text-xs font-bold transition flex items-center gap-1 shadow-sm" title="開啟 3 大防迷路轉彎口訣與集合時間提醒">
+        <span>🧭</span>
+        <span>防迷路口訣</span>
+      </button>
+      <button onclick="downloadYufuinKML()" class="hidden sm:flex px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs font-semibold transition items-center gap-1" title="匯出湯布院 O 字型路線 KML 至 Google 我的地圖">
+        <span>⬇</span>
+        <span class="hidden lg:inline">匯出 KML</span>
+      </button>
+      <button onclick="window.print()" class="hidden sm:flex px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs font-semibold transition items-center gap-1" title="列印或另存 PDF 離線帶著走">
+        <span>🖨️</span>
+        <span class="hidden lg:inline">列印/PDF</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <div id="workspace-wrap" class="flex-1 flex relative overflow-hidden">
+
+    <!-- ==================== LEFT SIDEBAR (395px Desktop) ==================== -->
+    <aside id="sidebar-panel" class="w-full lg:w-[395px] shrink-0 bg-washi border-r border-mist flex flex-col h-full z-20">
+
+      <!-- Start Point Switcher (Prevents confusion regardless of tour bus parking!) -->
+      <div class="shrink-0 bg-white border-b border-mist px-3.5 py-2.5 space-y-2 no-print">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] font-bold text-beppu uppercase tracking-wider">🚌 遊覽車下車起點切換</span>
+          <span id="loop-summary-chip" class="text-[11px] font-semibold text-river bg-riverLight px-2 py-0.5 rounded-full border border-emerald-200">
+            全程約 2.5 hr
+          </span>
+        </div>
+        <div class="grid grid-cols-2 gap-1.5 bg-washi p-1 rounded-xl border border-mist">
+          <button id="btn-start-station" onclick="setStartMode('station')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-center">
+            🚂 由布院站出發
+          </button>
+          <button id="btn-start-lake" onclick="setStartMode('lake')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-center">
+            🏞️ 金鱗湖側出發
+          </button>
+        </div>
+
+        <!-- Compact Group Meeting Pacing Bar -->
+        <div class="rounded-xl bg-amber-50/90 border border-amber-200 px-3 py-2 text-[11px] space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-amber-900">⏰ 團體集合時間管家</span>
+            <div class="flex items-center gap-1">
+              <input id="meeting-time-input" type="time" value="16:45" onchange="updateMeetingTime()" class="px-1.5 py-0.5 rounded border border-amber-300 bg-white text-amber-950 font-bold text-[11px]" />
+              <span class="text-amber-800 font-semibold">集合</span>
+            </div>
+          </div>
+          <div id="meeting-pacing-text" class="text-amber-900 leading-snug">
+            <!-- Updated dynamically by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Filter Chips -->
+      <div class="shrink-0 bg-white border-b border-mist px-3 py-2 no-print">
+        <div id="category-filters" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Playback + Progress + Restroom Toggle -->
+      <div class="shrink-0 bg-white border-b border-mist px-3.5 py-2 flex items-center justify-between gap-2 no-print">
+        <div class="flex items-center gap-1.5">
+          <button id="btn-play-tour" onclick="togglePlayTour()" class="px-2.5 py-1.5 rounded-xl bg-onsen hover:bg-[#b04c28] text-white text-xs font-bold flex items-center gap-1 transition shadow-sm">
+            <span id="play-icon">▶</span>
+            <span id="play-label">預覽動線</span>
+          </button>
+          <button id="btn-toggle-wc" onclick="toggleRestrooms()" class="px-2.5 py-1.5 rounded-xl border text-xs font-bold transition flex items-center gap-1">
+            <span>🚻</span>
+            <span>公廁</span>
+          </button>
+        </div>
+        <div class="text-right">
+          <div id="progress-text" class="text-[11px] font-bold text-ink">已逛 0 / 15 站</div>
+          <div class="w-24 h-1.5 bg-mist rounded-full overflow-hidden mt-0.5 ml-auto">
+            <div id="progress-bar" class="h-full bg-river transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scrollable Numbered Stops List -->
+      <div id="stops-list" class="flex-1 overflow-y-auto thin-scroll p-3 space-y-2 pb-20 lg:pb-6">
+        <!-- Rendered by JS -->
+      </div>
+    </aside>
+
+    <!-- ==================== RIGHT MAP CANVAS ==================== -->
+    <main id="map-panel" class="flex-1 relative h-full w-full bg-[#F1F5F9] hidden lg:flex flex-col overflow-hidden">
+
+      <!-- Top Floating Mode Switcher (Schematic Easy Map vs Real Street Map) -->
+      <div class="absolute top-3 left-3 right-3 z-[500] flex flex-wrap items-start justify-between gap-2 pointer-events-none no-print">
+        <!-- Map Type Toggle -->
+        <div class="pointer-events-auto glass-panel border border-slate-200/90 shadow-lg rounded-2xl p-1 flex items-center gap-1">
+          <button id="btn-mode-schematic" onclick="setMapViewMode('schematic')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+            <span>🧭</span>
+            <span>不迷路示意圖</span>
+          </button>
+          <button id="btn-mode-leaflet" onclick="setMapViewMode('leaflet')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+            <span>🗺️</span>
+            <span>真實街道地圖</span>
+          </button>
+        </div>
+
+        <!-- Leaflet-Only Basemap Switcher & GPS Locate -->
+        <div id="leaflet-controls-bar" class="hidden pointer-events-auto flex flex-col items-end gap-1.5 max-w-full">
+          <div class="flex items-center gap-1 max-w-full overflow-x-auto no-scrollbar glass-panel border border-slate-200/90 shadow-lg rounded-2xl p-1">
+            <button onclick="switchBasemap('google_road')" data-bm="google_road" class="bm-btn shrink-0 px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition">🗺️ Google 地圖</button>
+            <button onclick="switchBasemap('google_hybrid')" data-bm="google_hybrid" class="bm-btn shrink-0 px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition">🛰️ 衛星混合</button>
+            <button onclick="switchBasemap('gsi_std')" data-bm="gsi_std" class="bm-btn shrink-0 px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition">🇯🇵 國土地理院</button>
+            <button onclick="switchBasemap('esri')" data-bm="esri" class="bm-btn shrink-0 px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition">🌐 Esri 街道</button>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="locateMe()" class="px-2.5 py-1 rounded-full bg-beppu hover:bg-beppuDark text-white text-[11px] font-bold shadow-md transition flex items-center gap-1">
+              <span>📍</span> 我在哪裡 (GPS)
+            </button>
+            <button onclick="fitYufuinLoop()" class="px-2.5 py-1 rounded-full bg-ink/90 hover:bg-ink text-white text-[11px] font-bold shadow-md transition">
+              🔎 全區環線
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== MODE A: EASY-TO-READ SVG SCHEMATIC MAP ==================== -->
+      <div id="schematic-view" class="w-full h-full overflow-auto thin-scroll p-3 sm:p-5 pt-16 sm:pt-16 pb-20 lg:pb-6 bg-gradient-to-br from-[#FAF8F5] via-[#F7F3EC] to-[#EFF5F0]">
+        <div class="max-w-5xl mx-auto space-y-4">
+          <!-- Title & Compass Banner -->
+          <div class="bg-white rounded-2xl border border-mist shadow-sm p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-onsen/15 text-onsen text-xs font-bold">O 字型環狀散步法</span>
+                <span class="text-xs text-gray-500 font-medium">點擊任一圓點立即查看必吃＆轉彎指引</span>
+              </div>
+              <h2 id="schematic-title" class="text-base sm:text-lg font-bold text-beppu mt-1">
+                去程走北側「由布見通 → 湯之坪街道」・回程走南側「大分川河岸」零重複！
+              </h2>
+            </div>
+            <div class="flex items-center gap-2 text-xs shrink-0">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-onsenLight text-onsen font-bold border border-onsen/20">
+                <span class="w-3 h-1 bg-onsen inline-block rounded"></span> 去程吃喝逛街
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-riverLight text-river font-bold border border-emerald-200">
+                <span class="w-3 h-0 border-t-2 border-dashed border-river inline-block"></span> 回程靜謐河岸
+              </span>
+            </div>
+          </div>
+
+          <!-- Interactive Illustrated SVG Street Map -->
+          <div class="bg-white rounded-2xl border border-mist shadow-md p-2 sm:p-4 overflow-x-auto">
+            <div id="svg-schematic-container" class="min-w-[760px]">
+              <!-- Rendered dynamically by JS based on startMode & visited state -->
+            </div>
+          </div>
+
+          <!-- 3 Anti-Lost Rules Strip (Always Visible Under Schematic) -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+            <div class="bg-white rounded-2xl border border-mist p-4 shadow-sm border-l-4 border-l-onsen space-y-1">
+              <div class="font-bold text-onsen flex items-center gap-1.5"><span>🧭</span> 防迷路第 1 關｜B-speak Y字路口</div>
+              <p class="text-gray-700 leading-relaxed">出由布院站直走由布見通 7 分鐘會遇到 <strong>B-speak</strong> 岔路。面對店家<strong>靠左前方過「白瀧橋」</strong>就是熱鬧湯之坪街道，右邊大馬路先別轉！</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-mist p-4 shadow-sm border-l-4 border-l-amber-500 space-y-1">
+              <div class="font-bold text-amber-800 flex items-center gap-1.5"><span>🧭</span> 防迷路第 2 關｜花卉村小支巷</div>
+              <p class="text-gray-700 leading-relaxed"><strong>湯布院花卉村</strong>在史努比茶屋＆Miffy 後方主街右側小巷，逛完繞一圈回到原路口後，往右前方過小橋直走 4 分鐘就是金鱗湖！</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-mist p-4 shadow-sm border-l-4 border-l-river space-y-1">
+              <div class="font-bold text-river flex items-center gap-1.5"><span>🧭</span> 防迷路第 3 關｜河岸回程不回頭</div>
+              <p class="text-gray-700 leading-relaxed">拍完<strong>天祖神社水上鳥居</strong>後，別再擠回商店街！從金鱗湖西側順著流出的清溪往下游走，沿<strong>白瀧川→大分川河畔</strong>一路向西看山景輕鬆返站！</p>
+            </div>
+          </div>
+
+          <!-- Day 2 Evening Connection Card (Links to Suginoi Hoshikan!) -->
+          <div class="bg-beppuDark text-white rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+            <div class="space-y-1">
+              <div class="text-xs font-bold text-amber-300">♨️ Day 2 (1/9 週六) 湯布院歸來・星館黃金銜接</div>
+              <p class="text-xs sm:text-sm text-blue-100 leading-relaxed">
+                冬季店家多於 <strong>17:00–17:30 打烊</strong>且午後降溫快！準時集合返抵杉乃井【星館】吃完自助晚餐，正好銜接 <strong>20:00 Aqua Garden 噴水秀 → 20:15 58m 光雕秀</strong>零空檔！
+              </p>
+            </div>
+            <a href="./index.html" class="shrink-0 px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-beppuDark text-xs font-bold transition text-center no-print">
+              查看星館晚間排程 →
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== MODE B: REAL STREET LEAFLET MAP ==================== -->
+      <div id="leaflet-view" class="hidden w-full h-full relative">
+        <div id="map" class="w-full h-full z-10"></div>
+
+        <!-- Bottom-Left Legend (Leaflet Mode) -->
+        <div class="hidden sm:flex absolute bottom-5 left-3 z-[500] flex-col gap-2 pointer-events-none no-print">
+          <div class="pointer-events-auto glass-panel border border-slate-200/90 shadow-md rounded-2xl px-3.5 py-2.5 space-y-1.5 text-[11px] text-slate-700 font-medium">
+            <div class="font-bold text-ink text-xs mb-1">O 字型不重複圖例</div>
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-1 bg-onsen inline-block rounded"></span>
+              <span>實線：去程・由布見通＆湯之坪</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-0 border-t-[3px] border-dashed border-river inline-block"></span>
+              <span>虛線：回程・大分川靜謐河岸</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-4 h-4 rounded bg-[#0284C7] text-white text-[9px] flex items-center justify-center font-bold">🚻</span>
+              <span>公廁位置（可開關）</span>
+            </div>
+            <div id="basemap-status-badge" class="pt-1 border-t border-slate-200 text-[10px] text-emerald-700 font-bold flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span id="basemap-status-text">Google 地圖（繁體中文）運作中</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== FLOATING SPOT DETAIL CARD ==================== -->
+      <div id="detail-card" class="hidden absolute bottom-16 lg:bottom-5 left-3 right-3 lg:left-auto lg:right-4 lg:w-[400px] max-h-[75vh] z-[600] bg-white rounded-2xl shadow-2xl border border-mist overflow-hidden flex flex-col pop-animate no-print">
+        <!-- Header Banner -->
+        <div id="detail-header-bg" class="relative px-4 py-3.5 text-white shrink-0">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <div class="flex items-center gap-1.5">
+              <span id="detail-step-badge" class="px-2.5 py-0.5 rounded-lg bg-white/20 backdrop-blur-sm text-xs font-bold"></span>
+              <span id="detail-zone-badge" class="px-2 py-0.5 rounded-lg bg-black/25 text-[11px] font-semibold"></span>
+            </div>
+            <button onclick="closeDetailCard()" class="w-7 h-7 rounded-full bg-black/30 hover:bg-black/55 text-white flex items-center justify-center text-sm transition" title="關閉">✕</button>
+          </div>
+          <h3 id="detail-title" class="text-lg font-bold leading-snug"></h3>
+          <p id="detail-jp" class="text-xs text-white/85 font-medium mt-0.5"></p>
+        </div>
+
+        <!-- Scrollable Body -->
+        <div class="p-4 overflow-y-auto thin-scroll space-y-3 text-xs sm:text-[13px]">
+          <!-- Quick Meta Chips -->
+          <div class="flex flex-wrap gap-1.5 text-[11px]">
+            <span id="detail-stay" class="px-2.5 py-1 rounded-lg bg-washi border border-mist text-ink font-semibold"></span>
+            <span id="detail-hours" class="px-2.5 py-1 rounded-lg bg-blue-50 text-beppu font-semibold"></span>
+            <span id="detail-price" class="px-2.5 py-1 rounded-lg bg-onsenLight text-onsen font-semibold hidden"></span>
+          </div>
+
+          <!-- Description -->
+          <p id="detail-desc" class="text-gray-700 leading-relaxed"></p>
+
+          <!-- Anti-Lost Turning Instruction (Highlighted!) -->
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950 leading-relaxed space-y-1">
+            <div class="font-bold text-amber-900 flex items-center gap-1">
+              <span>🧭</span> 怎麼走才不迷路（下一步方向）
+            </div>
+            <div id="detail-direction"></div>
+          </div>
+
+          <!-- Must Eat / Must Buy / Photo Spots -->
+          <div class="space-y-1.5">
+            <div class="text-[11px] font-bold text-gray-500 uppercase tracking-wider">✨ 必吃／必買／拍照重點</div>
+            <div id="detail-highlights" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <!-- Winter / Crowd Tip -->
+          <div id="detail-tip-box" class="p-2.5 rounded-xl bg-washi border border-mist text-xs text-gray-700 leading-relaxed">
+            <span class="font-bold text-beppu">❄️ 1 月週六實戰貼士：</span>
+            <span id="detail-tip"></span>
+          </div>
+        </div>
+
+        <!-- Footer Actions -->
+        <div class="shrink-0 p-3 bg-washi border-t border-mist flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1">
+            <button onclick="stepStop(-1)" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-gray-100 border border-mist text-xs font-semibold text-gray-700 transition">◀ 上一站</button>
+            <button onclick="stepStop(1)" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-gray-100 border border-mist text-xs font-semibold text-gray-700 transition">下一站 ▶</button>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button id="detail-visit-btn" onclick="toggleCurrentVisited()" class="px-2.5 py-1.5 rounded-lg border text-xs font-semibold transition"></button>
+            <a id="detail-gmap-link" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-beppu hover:bg-beppuDark text-white text-xs font-semibold transition flex items-center gap-1 shadow-sm">
+              🧭 <span class="hidden sm:inline">步行導航</span><span class="sm:hidden">導航</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== MOBILE BOTTOM VIEW SWITCHER ==================== -->
+    <div class="lg:hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-[700] bg-ink/92 backdrop-blur-md text-white p-1 rounded-full shadow-xl border border-white/15 flex items-center gap-1 no-print">
+      <button id="mob-btn-list" onclick="setMobileView('list')" class="px-3.5 py-1.5 rounded-full text-xs font-bold transition bg-white text-ink">
+        📋 站點清單
+      </button>
+      <button id="mob-btn-schematic" onclick="setMobileView('schematic')" class="px-3.5 py-1.5 rounded-full text-xs font-bold transition text-slate-200">
+        🧭 示意圖
+      </button>
+      <button id="mob-btn-leaflet" onclick="setMobileView('leaflet')" class="px-3.5 py-1.5 rounded-full text-xs font-bold transition text-slate-200">
+        🗺️ 實景街圖
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== ANTI-LOST 3 RULES MODAL ==================== -->
+  <div id="antilost-modal" class="hidden fixed inset-0 z-[2000] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 no-print" onclick="if(event.target === this) closeAntiLostModal()">
+    <div class="bg-white rounded-2xl shadow-2xl border border-mist w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden pop-animate">
+      <div class="shrink-0 bg-gradient-to-r from-beppuDark to-beppu text-white px-5 py-4 flex items-start justify-between gap-3">
+        <div>
+          <span class="inline-flex px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-[11px] font-bold">
+            Day 2｜2027/01/09 (週六) 湯布院不迷路攻略
+          </span>
+          <h2 class="text-base sm:text-lg font-bold mt-1">湯布院逛街「零迷路、不走回頭路」3 大秘訣</h2>
+        </div>
+        <button onclick="closeAntiLostModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-sm font-bold shrink-0">✕</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto thin-scroll p-5 space-y-4 text-xs sm:text-sm">
+        <!-- Golden Rule 0: Mt. Yufu Compass -->
+        <div class="p-4 rounded-xl bg-blue-50 border border-beppu/20 space-y-1.5">
+          <div class="font-bold text-beppu">⛰️ 天然指南針：抬頭看「由布岳」！</div>
+          <p class="text-gray-700 leading-relaxed">
+            由布院全鎮都圍繞著海拔 1,583 公尺的雙峰火山「由布岳」。只要抬頭看到巨大的由布岳在正前方，就代表你正<strong>往東北（金鱗湖方向）</strong>走；背對由布岳就是<strong>往西南（JR 由布院站方向）</strong>回程！
+          </p>
+        </div>
+
+        <!-- 3 Junctions -->
+        <div class="space-y-2.5">
+          <div class="p-3.5 rounded-xl bg-onsenLight/60 border border-onsen/25 space-y-1">
+            <div class="font-bold text-onsen">1. 第一關：B-speak 蛋糕捲前的 Y 字路口（最常走錯！）</div>
+            <p class="text-gray-700 leading-relaxed">走完車站前筆直的由布見通會看到 B-speak。<strong>記住「去程靠左過白瀧橋」</strong>進入人潮熱鬧的湯之坪街道；右邊的車道先別走。</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 space-y-1">
+            <div class="font-bold text-amber-900">2. 第二關：花卉村＆支巷（別走進死胡同）</div>
+            <p class="text-gray-700 leading-relaxed">湯之坪街道本身是一條主幹道，唯有<strong>花卉村（Floral Village）</strong>在主街右側小巷裡。進去拍照 15–20 分鐘後直接原入口出來右轉，4 分鐘就看到金鱗湖！</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-riverLight border border-emerald-200 space-y-1">
+            <div class="font-bold text-river">3. 第三關：回程走「大分川／白瀧川河岸」完全不重複！</div>
+            <p class="text-gray-700 leading-relaxed">週六下午湯之坪街道非常擁擠。拍完金鱗湖與水上鳥居後，從湖的西側出口順著清溪往下游走，沿著<strong>白瀧川 → Comico 美術館旁 → 大分川河岸步道</strong>回由布院站，全程約 22 分鐘、零人潮且風景絕美！</p>
+          </div>
+        </div>
+
+        <!-- 2.5 Hour Golden Pacing -->
+        <div class="p-4 rounded-xl bg-washi border border-mist space-y-2">
+          <div class="font-bold text-ink">⏱️ 2.5 小時黃金時間配速表（不趕車！）</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <div class="bg-white p-2.5 rounded-lg border border-mist"><strong>00:00 – 00:25｜</strong>由布院站拍街景 → 由布見通 → B-speak 路口</div>
+            <div class="bg-white p-2.5 rounded-lg border border-mist"><strong>00:25 – 01:30｜</strong>湯之坪街道（Milch、橡子、金賞可樂餅、史努比、Miffy）</div>
+            <div class="bg-white p-2.5 rounded-lg border border-mist"><strong>01:30 – 02:05｜</strong>花卉村打卡 (15分) ＋ 金鱗湖＆水上鳥居 (20分)</div>
+            <div class="bg-white p-2.5 rounded-lg border border-mist"><strong>02:05 – 02:30｜</strong>沿白瀧川→大分川河岸悠閒走回車站集合！</div>
+          </div>
+        </div>
+
+        <!-- Winter & Saturday Reminders -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+          <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-900">
+            <strong>🕔 冬季提早打烊：</strong>1 月店家多於 17:00–17:30 關門，人氣甜點（B-speak / Miffy 麵包）下午可能完售，看到想吃先買！
+          </div>
+          <div class="p-3 rounded-xl bg-sky-50 border border-sky-200 text-sky-900">
+            <strong>💴 備妥小額現金＆保暖：</strong>街頭可樂餅、烤起司蛋糕多收現金（百圓硬幣超好用）；午後山區氣溫驟降至 2–5°C，圍巾暖暖包必備！
+          </div>
+        </div>
+      </div>
+
+      <div class="shrink-0 bg-washi border-t border-mist px-5 py-3 flex items-center justify-between gap-2 text-xs">
+        <span class="text-gray-600">💡 建議出發前在上方設定好導遊宣布的集合時間</span>
+        <button onclick="closeAntiLostModal()" class="px-4 py-1.5 rounded-xl bg-beppu hover:bg-beppuDark text-white font-bold transition">知道了，開始逛！</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Leaflet 1.9.4 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+  <script>
+    // =========================================================================
+    // 1. BASEMAPS (Zero-API-Key with Auto-Fallback)
+    // =========================================================================
+    const BASEMAPS = {
+      google_road: {
+        name: 'Google 地圖（繁體中文）',
+        url: 'https://mt{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}&hl=zh-TW',
+        options: { subdomains: ['0', '1', '2', '3'], maxZoom: 20, attribution: '&copy; Google Maps' }
+      },
+      google_hybrid: {
+        name: 'Google 衛星混合',
+        url: 'https://mt{s}.google.com/vt/lyrs=y&x={x}&y={y}&z={z}&hl=zh-TW',
+        options: { subdomains: ['0', '1', '2', '3'], maxZoom: 20, attribution: '&copy; Google Maps' }
+      },
+      gsi_std: {
+        name: '日本國土地理院',
+        url: 'https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png',
+        options: { maxZoom: 18, attribution: '&copy; 國土地理院' }
+      },
+      esri: {
+        name: 'Esri 街道',
+        url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+        options: { maxZoom: 19, attribution: '&copy; Esri' }
+      }
+    };
+    const FALLBACK_ORDER = ['google_road', 'gsi_std', 'esri', 'google_hybrid'];
+
+    // =========================================================================
+    // 2. YUFUIN O-SHAPED ZERO-BACKTRACK LOOP DATA (15 Stops + 4 Restrooms)
+    // =========================================================================
+    const BASE_STOPS = [
+      // --- OUTBOUND: NORTH SHOPPING AXIS (Stations -> Yufumi-dori -> Yunotsubo -> Kinrin Lake) ---
+      {
+        id: 'y01', leg: 'outbound', cat: ['landmark', 'junction'], icon: '🚂', shortLabel: '由布院站',
+        name: 'JR 由布院站（站前廣場）', jp: 'JR 由布院駅',
+        lat: 33.2624, lng: 131.3549, sx: 85, sy: 330,
+        stay: '起點 5–10 分', hours: '全天開放（案內所 09:00–17:30）', price: '免費',
+        desc: '建築大師磯崎新設計的黑色木造時尚車站，也是多數遊覽車與自由散策的西側核心起點。出站即可正面遠眺海拔 1,583m 的「由布岳」，站內設有寬敞公廁與付費月台足湯。',
+        directionStation: '面對由布岳，沿正前方筆直大道「由布見通」直走約 3 分鐘至絕景街拍點。',
+        directionLake: '從大分川河岸切回車站後，先拍黑色木造車站外觀，接著沿正前方「由布見通」直走回程往北逛湯之坪街道！',
+        highlights: ['黑色木造車站外觀', '出站正面由布岳全景', '站內寬敞公廁＆觀光案內所'],
+        tip: '出發前建議先在車站上廁所；若最後集合時間剩 10 分鐘，站旁也有 Milch 站前分店與伴手禮店可快速補貨。'
+      },
+      {
+        id: 'y02', leg: 'outbound', cat: ['photo', 'food'], icon: '⛰️', shortLabel: '由布見通',
+        name: '由布見通（由布岳絕景大道）', jp: '由布見通り',
+        lat: 33.2637, lng: 131.3568, sx: 165, sy: 255,
+        stay: '步行 6 分', hours: '商店街多為 09:30–17:30', price: '免費散策',
+        desc: '由布院最經典的迎賓大道！電線地下化後視野極為開闊，站在路旁就能拍到「商店街＋雄偉由布岳」的標誌性畫面。沿途有排隊名店「由布まぶし 心 駅前支店」（豐後牛釜飯）與多家溫泉土產店。',
+        directionStation: '一路筆直往由布岳方向（東北）直行約 4 分鐘，直到看見右側木造建築 B-speak 路口。',
+        directionLake: '逛完站前大道後繼續往東北直走 4 分鐘，即可抵達 B-speak Y 字路口進入湯之坪街道。',
+        highlights: ['無遮蔽正面拍由布岳', '由布まぶし 心（釜飯名店）', '在地柚子胡椒土產店'],
+        tip: '拍照時請站在人行道上，留意往來計程車與觀光馬車！'
+      },
+      {
+        id: 'y03', leg: 'outbound', cat: ['food', 'junction'], icon: '🧭', shortLabel: 'B-speak路口',
+        name: 'B-speak 蛋糕捲＆白瀧橋 Y字路口', jp: 'B-speak / 白滝橋分岐',
+        lat: 33.2654, lng: 131.3594, sx: 255, sy: 185,
+        stay: '5–10 分', hours: '10:00–17:00（售完為止）', price: 'P-Roll 整條約 ¥1,620',
+        isJunction: true,
+        desc: '【防迷路第 1 關！】湯布院人氣第一的 P-Roll 生乳捲專賣店，就座落在由布見通與湯之坪街道交會的 Y 字路口。小份（1/3條）經常中午前售罄，下午仍可碰運氣買大條（回星館大家分食超讚！）。',
+        directionStation: '⚠️ 重要轉彎：面對 B-speak 走「左前方」過白瀧橋，正式進入熱鬧的湯之坪步行老街！切勿往右轉進車道。',
+        directionLake: '⚠️ 重要轉彎：從湯之坪出來經過 B-speak 後，往右前方（西南方）直走由布見通即可抵達車站。',
+        highlights: ['招牌原味／巧克力 P-Roll', '白瀧橋防迷路地標', '湯之坪街道正式起點'],
+        tip: '若整條生乳捲需冷藏，1 月冬季室外氣溫僅 1–7°C 宛如天然冰箱，帶回杉乃井飯店當宵夜剛剛好！'
+      },
+      {
+        id: 'y04', leg: 'outbound', cat: ['food'], icon: '🧀', shortLabel: 'Milch起司',
+        name: '由布院 Milch 半熟起司蛋糕', jp: '由布院 ミルヒ 本店',
+        lat: 33.2660, lng: 131.3607, sx: 345, sy: 150,
+        stay: '10–15 分', hours: '09:30–17:30', price: '約 ¥200–¥450',
+        desc: '踏入湯之坪街道前段立刻飄來濃郁起司香！使用 100% 由布院產牛乳製作的招牌「半熟起司蛋糕（Kase Kuchen）」提供熱、冷兩種口感，1 月寒冬強烈推薦現烤熱食，入口即化超幸福。',
+        directionStation: '買完繼續沿湯之坪主街往右（東北方）直走約 2 分鐘，即見吉卜力橡子共和國。',
+        directionLake: '買完往西南方向步行 2 分鐘即抵達白瀧橋與 B-speak 路口。',
+        highlights: ['熱呼呼半熟起司蛋糕（必吃！）', '布丁／鮮奶霜淇淋', '排隊消化速度快'],
+        tip: '建議現金結帳速度最快，店旁有立食區可邊吃邊暖手，吃完垃圾請交回店內垃圾桶（日本街道禁邊走邊丟）。'
+      },
+      {
+        id: 'y05', leg: 'outbound', cat: ['shop', 'photo'], icon: '🌳', shortLabel: '橡子共和國',
+        name: '橡子共和國（吉卜力專賣店）', jp: 'どんぐりの森 由布院店',
+        lat: 33.2664, lng: 131.3616, sx: 430, sy: 132,
+        stay: '10–15 分', hours: '09:30–17:30', price: '免費參觀',
+        desc: '宛如走進龍貓森林的木造專賣店！店門口設有超人氣龍貓公車站牌與魔女宅急便打卡區，店內販售各式吉卜力毛巾、文具、音樂盒與湯布院限定款周邊。',
+        directionStation: '走出店門繼續沿主街往東直走約 3 分鐘，即可聞到金賞可樂餅的炸物香氣！',
+        directionLake: '走出店門往西步行 2 分鐘就是 Milch 半熟起司蛋糕。',
+        highlights: ['門口龍貓立體打卡點', '吉卜力正版生活雜貨', '童話森林木屋外觀'],
+        tip: '週六下午店內走道較窄，背大後背包請改為前背以免碰撞展示陶瓷喔。'
+      },
+      {
+        id: 'y06', leg: 'outbound', cat: ['food', 'shop'], icon: '🥔', shortLabel: '金賞可樂餅',
+        name: '金賞可樂餅＆湯之坪橫丁', jp: '金賞コロッケ / 湯の坪横丁',
+        lat: 33.2670, lng: 131.3632, sx: 525, sy: 120,
+        stay: '15–20 分', hours: '09:00–17:30', price: '可樂餅約 ¥200–¥250',
+        desc: '曾獲日本全國可樂餅大賽金賞的排隊神級小吃！外皮金黃酥脆、內餡為大分和牛與鬆軟馬鈴薯。相鄰的「湯之坪橫丁」是和風中庭商店街，集結多家伴手禮、抹茶甜品、座椅與公廁。',
+        directionStation: '吃飽喝足後繼續沿湯之坪主街往東直走約 4 分鐘，即可抵達 SNOOPY 茶屋。',
+        directionLake: '沿主街往西步行 3 分鐘前往橡子共和國。',
+        highlights: ['原味金賞豐後牛可樂餅', '起司／咖哩口味', '橫丁中庭座椅＆免費公廁'],
+        tip: '金賞可樂餅在街道上有本店與分店，若這家排太長，前面不遠處還有另一分店可彈性購買！'
+      },
+      {
+        id: 'y07', leg: 'outbound', cat: ['shop', 'food', 'photo'], icon: '🐾', shortLabel: '史努比茶屋',
+        name: 'SNOOPY 茶屋＆巧克力專門店', jp: 'SNOOPY茶屋 由布院店',
+        lat: 33.2675, lng: 131.3658, sx: 625, sy: 118,
+        stay: '10–15 分', hours: '09:30–17:30（茶屋 L.O. 16:30）', price: '外帶約 ¥500–¥900',
+        desc: '全球第一間和風史努比主題茶屋！庭院內有可愛史努比石像可合照；因團體時間有限不建議久候內用，推薦直接逛一旁免排隊的限定商品店、外帶區（史努比造型霜淇淋/糰子）與 SNOOPY Chocolat。',
+        directionStation: '順著主街再往東走 2 分鐘，右手邊馬上看到 Miffy 森林廚房與花卉村入口。',
+        directionLake: '往西直走 4 分鐘前往湯之坪橫丁與金賞可樂餅。',
+        highlights: ['庭院史努比打卡造景', '由布院限定和風史努比周邊', 'SNOOPY Chocolat 伴手禮'],
+        tip: '茶屋內用排隊常需 40 分鐘以上，強烈建議改買外帶點心＆逛周邊，把時間留給花卉村與金鱗湖！'
+      },
+      {
+        id: 'y08', leg: 'outbound', cat: ['shop', 'food'], icon: '🐰', shortLabel: 'Miffy麵包',
+        name: 'Miffy 森林廚房＆麵包坊', jp: 'みっふぃー森のきっちん',
+        lat: 33.2680, lng: 131.3670, sx: 715, sy: 126,
+        stay: '10 分', hours: '09:30–17:30', price: '造型麵包約 ¥300–¥550',
+        desc: '以「森林與米菲兔」為主題的雙層木屋！1 樓後半部是香氣四溢的烘焙坊，販售超萌米菲兔頭造型紅豆麵包、生吐司與蘋果派，2 樓與 1 樓前區則是滿滿由布院限定文創與餐具。',
+        directionStation: '走出 Miffy 往右走不到 1 分鐘，右手邊黃色童話牌坊就是湯布院花卉村入口！',
+        directionLake: '走出 Miffy 往西走 2 分鐘即達 SNOOPY 茶屋。',
+        highlights: ['米菲兔造型紅豆麵包', '森林系限定托特包與杯盤', '可愛木屋拍照牆'],
+        tip: '熱門造型麵包下午容易售罄，看到有貨可直接先買回車上或飯店吃！'
+      },
+      {
+        id: 'y09', leg: 'outbound', cat: ['photo', 'shop', 'junction'], icon: '🏡', shortLabel: '湯布院花卉村',
+        name: '湯布院花卉村（Floral Village）', jp: '湯布院フローラルビレッジ',
+        lat: 33.2683, lng: 131.3677, sx: 805, sy: 145,
+        stay: '15–20 分', hours: '週六 09:30–17:30', price: '免費入園（動物館另計）',
+        isJunction: true,
+        desc: '【防迷路第 2 關！】重現英國科茲窩鄉村風情的童話石造村落，集結愛麗絲夢遊仙境、彼得兔、魔女宅急便麵包屋風格小店，還有可愛貓頭鷹之森與迷你山羊區，每一角都超級好拍。',
+        directionStation: '⚠️ 動線口訣：園區是個小環狀支巷，逛完走回主街出口後「右轉往東南過小橋」，順指標步行 4 分鐘就到金鱗湖！',
+        directionLake: '⚠️ 動線口訣：逛完花卉村走回主街出口「左轉往西」，沿湯之坪主街一路逛吃 Miffy、史努比、可樂餅！',
+        highlights: ['免費英式童話石屋街景', '貓頭鷹之森＆小動物區', '入口旁設有公廁'],
+        tip: '村內巷道較窄，週六人潮多時請禮讓通行並集中火力拍 3–5 張美照即可，別逗留超過 20 分鐘。'
+      },
+      {
+        id: 'y10', leg: 'outbound', cat: ['photo', 'food'], icon: '🌊', shortLabel: '金鱗湖',
+        name: '金鱗湖＆Café La Ruche', jp: '金鱗湖 / カフェ・ラ・リューシュ',
+        lat: 33.2668, lng: 131.3692, sx: 880, sy: 225,
+        stay: '15–20 分', hours: '湖畔 24 小時（咖啡館至 16:30）', price: '免費賞湖',
+        desc: '湯布院最負盛名的靈氣湖泊！湖底同時湧出溫泉與山泉水，讓湖水全年微溫，1 月冬日午後降溫時常能見到湖面薄霧繚繞的仙境景色。湖畔的 Café La Ruche 一樓是人氣麵包咖啡館、二樓是夏卡爾美術館。',
+        directionStation: '沿著湖畔步道「順時針」向南散步約 4 分鐘，前往湖東南方拍攝必看的水上鳥居！',
+        directionLake: '從金鱗湖停車場出來先賞湖景與拍水上鳥居，再往西北方小橋走 4 分鐘即進花卉村與湯之坪街道！',
+        highlights: ['冬日溫泉霧氣湖景', '湖畔倒影拍照最佳位', 'Café La Ruche 外帶熱咖啡'],
+        tip: '到此站請立刻看手錶！務必預留至少 25 分鐘走回程的「大分川河岸步道」返回集合點。'
+      },
+      {
+        id: 'y11', leg: 'outbound', cat: ['photo', 'landmark', 'junction'], icon: '⛩️', shortLabel: '水上鳥居',
+        name: '天祖神社「水上鳥居」＆下ん湯', jp: '天祖神社 / 下ん湯',
+        lat: 33.2663, lng: 131.3696, sx: 885, sy: 315,
+        stay: '10 分', hours: '24 小時開放', price: '免費參拜',
+        isJunction: true,
+        desc: '【防迷路第 3 關・不重複回程起點！】位於金鱗湖東南岸的靜謐古老神社，佇立在湖面中的神祕「水上鳥居」與參天巨杉是湯布院必拍壓軸畫面；湖西岸另可遠觀茅草屋頂傳統共同浴場「下ん湯」。',
+        directionStation: '✨ 啟動不回頭路線！拍完鳥居繞到金鱗湖西側出口，跟著湖水流出的小溪「往下游（西南方）」走，切進白瀧川靜謐步道！',
+        directionLake: '從水上鳥居沿湖畔向北經 Café La Ruche 步行 4 分鐘前往花卉村與湯之坪街道。',
+        highlights: ['金鱗湖水上鳥居絕景', '神社巨杉靜謐氛圍', '下ん湯茅草浴場外觀'],
+        tip: '天祖神社地面偶有青苔與冬季結霜，步行拍照請注意腳下防滑。'
+      },
+
+      // --- RETURN: SOUTH QUIET RIVERSIDE AXIS (Zero Backtrack!) ---
+      {
+        id: 'y12', leg: 'return', cat: ['photo', 'landmark'], icon: '🦆', shortLabel: '白瀧川秘境',
+        name: '白瀧川溪畔秘境小徑', jp: '白滝川沿い散策路',
+        lat: 33.2652, lng: 131.3665, sx: 735, sy: 375,
+        stay: '步行 6 分', hours: '24 小時開放', price: '零人潮秘境',
+        desc: '內行人才知道的零重複回程路線！離開喧囂老街後，沿著從金鱗湖流出的清澈支流「白瀧川」漫步，清溪水草搖曳、偶有野鴨優游，兩側盡是高級溫泉旅館竹籬與古雅庭園，瞬間享受包場般的寧靜。',
+        directionStation: '順著溪流一路往西漫步約 6 分鐘，即可路過隈研吾設計的黑色美術館 Comico Art Museum。',
+        directionLake: '沿著清澈溪流往上游（東北方）步行約 5 分鐘，直抵金鱗湖西岸與水上鳥居！',
+        highlights: ['完全避開老街擠人潮', '冬季溫泉溪流薄霧與野鴨', '高級溫泉旅館古雅街景'],
+        tip: '這段路幾乎沒有觀光團，最適合放慢腳步拍照聊天、享受真正的由布院溫泉鄉氛圍。'
+      },
+      {
+        id: 'y13', leg: 'return', cat: ['photo', 'landmark'], icon: '🏛️', shortLabel: 'Comico美術館',
+        name: 'Comico Art Museum Yufuin', jp: 'COMICO ART MUSEUM YUFUIN',
+        lat: 33.2653, lng: 131.3616, sx: 535, sy: 385,
+        stay: '路過拍建築 5 分', hours: '09:30–17:30（入館須預約）', price: '外觀免費拍',
+        desc: '建築大師隈研吾以黑色燒杉板與水盤設計的當代美術館，館藏草間彌生、村上隆、奈良美智等大師作品。雖入館需事前預約，但光是站在入口水池前欣賞黑色木構建築與背後由布岳的合影就極具質感！',
+        directionStation: '從美術館旁巷道往南（左轉）步行 3 分鐘即可接上寬闊的「大分川河畔步道」！',
+        directionLake: '從美術館往東接上溪畔小徑，順流而上 6 分鐘可抵金鱗湖。',
+        highlights: ['隈研吾黑色燒杉建築美學', '倒影水池打卡點', '巷弄靜謐咖啡廳氛圍'],
+        tip: '若對現代藝術有高度興趣並想入內參觀（約需 40 分），建議出發前就先上網預約；一般團體停留建議拍外觀即可。'
+      },
+      {
+        id: 'y14', leg: 'return', cat: ['photo', 'landmark'], icon: '🏞️', shortLabel: '大分川河岸',
+        name: '大分川河畔步道（城橋 ↔ 御幸橋）', jp: '大分川散策路（城橋〜御幸橋）',
+        lat: 33.2622, lng: 131.3596, sx: 335, sy: 392,
+        stay: '步行 8 分', hours: '24 小時開放', price: '免費絕景',
+        desc: '整趟 O 字型回程的最美壓軸！筆直平整的河堤步道沿著清澈的大分川延伸，完全沒有建築物遮擋，回頭望去就是「澄澈溪水＋田園＋壯麗由布岳」的 100 分明信片風景，讓人徹底忘記剛才老街的擁擠。',
+        directionStation: '沿著河岸步道輕鬆往西（順水流方向）步行約 8 分鐘，於靠車站側小橋右轉切回大馬路！',
+        directionLake: '沿河堤步道往東北方（面向由布岳）漫步 8 分鐘，經城橋接往 Comico 美術館與白瀧川。',
+        highlights: ['無遮蔽由布岳＋河岸構圖', '寬敞平整好走不累腳', '冬日清新山谷空氣'],
+        tip: '回程河岸邊風勢稍大，記得拉緊羽絨外套拉鍊並戴好圍巾！'
+      },
+      {
+        id: 'y15', leg: 'return', cat: ['landmark', 'shop'], icon: '🏁', shortLabel: '返回集合點',
+        name: '切回站前街道 → 返回集合點', jp: '駅南通り〜由布院駅前',
+        lat: 33.2619, lng: 131.3567, sx: 185, sy: 378,
+        stay: '步行 4 分返站', hours: '集合點全天開放', price: '完成 0 重複環線！',
+        desc: '順著河岸切回站前南側道路，步行 4 分鐘即輕鬆回到 JR 由布院站前廣場！整趟 3.2 公里 O 字型路線「去程熱鬧吃逛、回程靜謐看山」，完全零重複、零迷路，時間剛剛好從容上車！',
+        directionStation: '往前步行 3–4 分鐘回到起點「JR 由布院站」，先去站內上廁所再準時上遊覽車返回杉乃井【星館】！',
+        directionLake: '從車站南側切入河堤步道，往東開始享受零人潮的「大分川河畔絕景回程」往金鱗湖停車場！',
+        highlights: ['完美達成 O 字型零重複路線', '站前超商／Milch 分店最後補貨', '準時上車回星館吃自助餐＆看雙秀'],
+        tip: '回到杉乃井【星館】吃完晚餐，別忘了 20:00 Aqua Garden 噴水秀 → 20:15 光雕秀無縫連看！'
+      }
+    ];
+
+    const RESTROOMS = [
+      { id: 'wc1', name: 'JR 由布院站公廁', lat: 33.2623, lng: 131.3547, sx: 70, sy: 368, note: '最寬敞乾淨！出發前＆上車集合前必去。' },
+      { id: 'wc2', name: '湯之坪橫丁公廁', lat: 33.2671, lng: 131.3635, sx: 530, sy: 86, note: '湯之坪街道中段免費公廁，旁有長椅可歇腳。' },
+      { id: 'wc3', name: '花卉村入口旁公廁', lat: 33.2681, lng: 131.3679, sx: 785, sy: 184, note: '逛完花卉村、進金鱗湖前的方便補給點。' },
+      { id: 'wc4', name: '金鱗湖畔公廁', lat: 33.2672, lng: 131.3687, sx: 842, sy: 256, note: '鄰近下ん湯，啟程走大分川河岸前建議先使用！' }
+    ];
+
+    // Smooth real-road polyline waypoints for Leaflet real street map
+    const OUTBOUND_POLY = [
+      [33.2624, 131.3549],
+      [33.2637, 131.3568],
+      [33.2654, 131.3594],
+      [33.2660, 131.3607],
+      [33.2664, 131.3616],
+      [33.2670, 131.3632],
+      [33.2675, 131.3658],
+      [33.2680, 131.3670],
+      [33.2683, 131.3677],
+      [33.2675, 131.3684],
+      [33.2668, 131.3692],
+      [33.2663, 131.3696]
+    ];
+
+    const RETURN_POLY = [
+      [33.2663, 131.3696],
+      [33.2659, 131.3684],
+      [33.2652, 131.3665],
+      [33.2650, 131.3640],
+      [33.2653, 131.3616],
+      [33.2635, 131.3608],
+      [33.2622, 131.3596],
+      [33.2619, 131.3567],
+      [33.2624, 131.3549]
+    ];
+
+    const CATEGORIES = [
+      { key: 'all', label: '全部 (15)' },
+      { key: 'food', label: '🍡 必吃甜點' },
+      { key: 'photo', label: '📸 必拍景點' },
+      { key: 'shop', label: '🛍️ 主題好逛' },
+      { key: 'junction', label: '🧭 防迷路關卡' }
+    ];
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT
+    // =========================================================================
+    const STORAGE_KEY = 'junwei_yufuin_guide_v1';
+    let state = {
+      startMode: 'station',   // 'station' | 'lake'
+      mapMode: 'schematic',   // 'schematic' | 'leaflet'
+      basemap: 'google_road',
+      category: 'all',
+      showRestrooms: true,
+      selectedStopId: null,
+      visitedIds: [],
+      meetingTime: '16:45',
+      mobileView: 'schematic' // 'list' | 'schematic' | 'leaflet'
+    };
+
+    let map = null;
+    let activeTileLayer = null;
+    let routeLayerGroup = null;
+    let markerLayerGroup = null;
+    let wcLayerGroup = null;
+    let gpsMarker = null;
+    let tileErrorCount = 0;
+    let failedBasemaps = new Set();
+    let isPlaying = false;
+    let playTimer = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed };
+          if (!BASEMAPS[state.basemap]) state.basemap = 'google_road';
+        }
+      } catch (e) { console.warn('Load state failed:', e); }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          startMode: state.startMode,
+          mapMode: state.mapMode,
+          basemap: state.basemap,
+          showRestrooms: state.showRestrooms,
+          visitedIds: state.visitedIds,
+          meetingTime: state.meetingTime
+        }));
+      } catch (e) { console.warn('Save state failed:', e); }
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'bg-ink/95 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-xl border border-white/15 pop-animate';
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => el.remove(), 300);
+      }, 2600);
+    }
+
+    // Dynamic stop ordering depending on bus drop-off point!
+    function getOrderedStops() {
+      if (state.startMode === 'station') {
+        return BASE_STOPS.map((s, idx) => ({
+          ...s,
+          stepNum: idx + 1,
+          phaseLabel: s.leg === 'outbound' ? '去程・北側逛街線' : '回程・南側河岸線',
+          phaseColor: s.leg === 'outbound' ? '#C85A32' : '#059669'
+        }));
+      } else {
+        // Start from Lake Kinrin (y10 -> y11 -> y09 -> y08 -> ... -> y01 -> y15 -> y14 -> y13 -> y12)
+        const orderIds = [
+          'y10', 'y11', 'y09', 'y08', 'y07', 'y06', 'y05', 'y04', 'y03', 'y02', 'y01',
+          'y15', 'y14', 'y13', 'y12'
+        ];
+        return orderIds.map((id, idx) => {
+          const s = BASE_STOPS.find(x => x.id === id);
+          const isOut = idx < 11;
+          return {
+            ...s,
+            stepNum: idx + 1,
+            phaseLabel: isOut ? '去程・湖畔往西逛老街' : '回程・大分川河岸返湖',
+            phaseColor: isOut ? '#C85A32' : '#059669'
+          };
+        });
+      }
+    }
+
+    function getFilteredStops() {
+      const ordered = getOrderedStops();
+      if (state.category === 'all') return ordered;
+      return ordered.filter(s => s.cat.includes(state.category));
+    }
+
+    // =========================================================================
+    // 4. MEETING TIME PACING CALCULATOR
+    // =========================================================================
+    function formatMinusMinutes(hhmm, minusMin) {
+      const [h, m] = hhmm.split(':').map(Number);
+      if (isNaN(h) || isNaN(m)) return '--:--';
+      let total = h * 60 + m - minusMin;
+      if (total < 0) total += 1440;
+      const nh = String(Math.floor(total / 60)).padStart(2, '0');
+      const nm = String(total % 60).padStart(2, '0');
+      return `${nh}:${nm}`;
+    }
+
+    function updateMeetingTime() {
+      const val = document.getElementById('meeting-time-input').value || '16:45';
+      state.meetingTime = val;
+      saveState();
+      renderMeetingPacing();
+    }
+
+    function renderMeetingPacing() {
+      document.getElementById('meeting-time-input').value = state.meetingTime;
+      const tTurn = formatMinusMinutes(state.meetingTime, 25);
+      const tLake = formatMinusMinutes(state.meetingTime, 45);
+      const labelMid = state.startMode === 'station' ? '抵達金鱗湖' : '抵達由布院站';
+      const labelBack = state.startMode === 'station' ? '從金鱗湖踏上河岸回程' : '從車站踏上河岸回金鱗湖';
+      document.getElementById('meeting-pacing-text').innerHTML = `
+        建議 <strong>${tLake}</strong> 前${labelMid}，最晚 <strong class="text-rose-700">${tTurn}</strong> ${labelBack}（步行 22 分不趕車）！
+      `;
+    }
+
+    // =========================================================================
+    // 5. START MODE, CATEGORY & MAP MODE CONTROLS
+    // =========================================================================
+    function setStartMode(mode) {
+      stopPlayTour();
+      state.startMode = mode;
+      saveState();
+      renderStartModeUI();
+      renderMeetingPacing();
+      renderStopsList();
+      renderSchematicSVG();
+      renderLeafletLayers();
+      if (state.selectedStopId) renderDetailCard(state.selectedStopId);
+      showToast(mode === 'station'
+        ? '已切換為「由布院車站出發」順時針 O 字環線 🚂'
+        : '已切換為「金鱗湖側出發」逆向零重複環線 🏞️');
+    }
+
+    function renderStartModeUI() {
+      const btnS = document.getElementById('btn-start-station');
+      const btnL = document.getElementById('btn-start-lake');
+      btnS.className = `px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-center ${
+        state.startMode === 'station' ? 'bg-beppu text-white shadow-sm' : 'text-gray-600 hover:text-beppu'
+      }`;
+      btnL.className = `px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-center ${
+        state.startMode === 'lake' ? 'bg-beppu text-white shadow-sm' : 'text-gray-600 hover:text-beppu'
+      }`;
+
+      document.getElementById('schematic-title').textContent = state.startMode === 'station'
+        ? '【由布院站出發】去程走北側「由布見通 → 湯之坪街道」・回程走南側「大分川河岸」零重複！'
+        : '【金鱗湖側出發】去程由湖畔往西「花卉村 → 湯之坪街道 → 車站」・回程走「大分川河岸」返湖！';
+    }
+
+    function setCategory(cat) {
+      state.category = cat;
+      renderCategoryFilters();
+      renderStopsList();
+    }
+
+    function renderCategoryFilters() {
+      document.getElementById('category-filters').innerHTML = CATEGORIES.map(c => {
+        const active = state.category === c.key;
+        return `
+          <button onclick="setCategory('${c.key}')" class="shrink-0 px-2.5 py-1 rounded-xl text-[11px] font-bold border transition ${
+            active
+              ? 'bg-beppu text-white border-beppu shadow-sm'
+              : 'bg-washi text-gray-600 border-mist hover:border-beppu'
+          }">${c.label}</button>
+        `;
+      }).join('');
+    }
+
+    function toggleRestrooms() {
+      state.showRestrooms = !state.showRestrooms;
+      saveState();
+      renderRestroomButton();
+      renderSchematicSVG();
+      renderLeafletLayers();
+      showToast(state.showRestrooms ? '已顯示 4 處公廁位置 🚻' : '已隱藏公廁圖示');
+    }
+
+    function renderRestroomButton() {
+      const btn = document.getElementById('btn-toggle-wc');
+      btn.className = `px-2.5 py-1.5 rounded-xl border text-xs font-bold transition flex items-center gap-1 ${
+        state.showRestrooms
+          ? 'bg-sky-50 border-sky-300 text-sky-800'
+          : 'bg-white border-mist text-gray-500 hover:bg-gray-50'
+      }`;
+    }
+
+    function setMapViewMode(mode) {
+      state.mapMode = mode;
+      saveState();
+
+      const btnSch = document.getElementById('btn-mode-schematic');
+      const btnLeaf = document.getElementById('btn-mode-leaflet');
+      const schView = document.getElementById('schematic-view');
+      const leafView = document.getElementById('leaflet-view');
+      const leafBar = document.getElementById('leaflet-controls-bar');
+
+      btnSch.className = `px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${
+        mode === 'schematic' ? 'bg-beppu text-white shadow-sm' : 'text-gray-600 hover:bg-slate-100'
+      }`;
+      btnLeaf.className = `px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${
+        mode === 'leaflet' ? 'bg-beppu text-white shadow-sm' : 'text-gray-600 hover:bg-slate-100'
+      }`;
+
+      if (mode === 'schematic') {
+        schView.classList.remove('hidden');
+        leafView.classList.add('hidden');
+        leafBar.classList.add('hidden');
+      } else {
+        schView.classList.add('hidden');
+        leafView.classList.remove('hidden');
+        leafBar.classList.remove('hidden');
+        if (!map) initLeafletMap();
+        setTimeout(() => {
+          if (map) {
+            map.invalidateSize();
+            if (state.selectedStopId) {
+              const s = BASE_STOPS.find(x => x.id === state.selectedStopId);
+              if (s) map.setView([s.lat, s.lng], 17);
+            } else {
+              fitYufuinLoop();
+            }
+          }
+        }, 120);
+      }
+    }
+
+    // =========================================================================
+    // 6. SIDEBAR LIST & PROGRESS
+    // =========================================================================
+    function updateProgressUI() {
+      const total = BASE_STOPS.length;
+      const done = state.visitedIds.length;
+      const pct = Math.round((done / total) * 100);
+      document.getElementById('progress-text').textContent = `已逛 ${done} / ${total} 站`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+    }
+
+    function renderStopsList() {
+      const list = getFilteredStops();
+      const container = document.getElementById('stops-list');
+      let html = '';
+      let lastPhase = null;
+
+      list.forEach(stop => {
+        const isSelected = state.selectedStopId === stop.id;
+        const isVisited = state.visitedIds.includes(stop.id);
+
+        if (stop.phaseLabel !== lastPhase) {
+          html += `
+            <div class="pt-2 pb-0.5 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${stop.phaseColor}"></span>
+              <span class="text-xs font-bold" style="color:${stop.phaseColor}">${stop.phaseLabel}</span>
+              <div class="flex-1 h-px bg-mist"></div>
+            </div>
+          `;
+          lastPhase = stop.phaseLabel;
+        }
+
+        html += `
+          <div id="card-${stop.id}" onclick="selectStop('${stop.id}', true)"
+            class="bg-white rounded-2xl p-2.5 border transition cursor-pointer flex items-center gap-2.5 ${
+              isSelected
+                ? 'border-beppu ring-2 ring-beppu/20 shadow-md'
+                : stop.isJunction
+                  ? 'border-amber-300 bg-amber-50/30 hover:border-amber-400 shadow-sm'
+                  : 'border-mist hover:border-gray-300 shadow-sm'
+            }">
+            <div class="w-8 h-8 rounded-full shrink-0 flex items-center justify-center text-white text-xs font-extrabold shadow-sm" style="background:${stop.phaseColor}">
+              ${stop.stepNum}
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-1">
+                <h3 class="font-bold text-xs sm:text-sm text-ink truncate">${stop.icon} ${stop.name}</h3>
+                <button onclick="event.stopPropagation(); toggleVisited('${stop.id}')" class="shrink-0 text-sm p-1 rounded-lg hover:bg-washi transition" title="標記已逛過">
+                  ${isVisited ? '✅' : '⭕'}
+                </button>
+              </div>
+              <div class="flex items-center gap-1.5 mt-0.5 text-[11px]">
+                <span class="px-1.5 py-0.5 rounded bg-washi border border-mist text-gray-700 font-semibold shrink-0">${stop.stay}</span>
+                ${stop.isJunction ? `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-bold shrink-0">防迷路關卡</span>` : ''}
+                <span class="text-gray-500 truncate">${stop.highlights[0]}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html || `<div class="py-8 text-center text-xs text-gray-500">此篩選條件下無站點。</div>`;
+      updateProgressUI();
+    }
+
+    // =========================================================================
+    // 7. ILLUSTRATED EASY-TO-READ SVG O-SHAPED SCHEMATIC MAP
+    // =========================================================================
+    function renderSchematicSVG() {
+      const ordered = getOrderedStops();
+      const isStation = state.startMode === 'station';
+
+      // Build stop nodes SVG
+      const nodesSvg = ordered.map(s => {
+        const isSelected = state.selectedStopId === s.id;
+        const isVisited = state.visitedIds.includes(s.id);
+        const r = s.isJunction ? 18 : 15;
+        // Position label smartly so zero text overlap with river, restrooms, or neighbor stops!
+        const labelOffsets = {
+          y01: -26, y02: -24, y03: -26, y04: -24, y05: -24,
+          y06: 31,  y07: -24, y08: 31,  y09: -26, y10: -24,
+          y11: 33,  y12: -24, y13: 32,  y14: -24, y15: -24
+        };
+        const ly = s.sy + (labelOffsets[s.id] || -24);
+        const shortName = s.shortLabel || s.name;
+        const boxW = Math.max(66, shortName.length * 12 + 16);
+
+        return `
+          <g class="svg-stop-node" onclick="selectStop('${s.id}', true)">
+            ${isSelected ? `<circle cx="${s.sx}" cy="${s.sy}" r="${r + 7}" fill="none" stroke="${s.phaseColor}" stroke-width="3" stroke-dasharray="4 3" opacity="0.85" />` : ''}
+            <circle cx="${s.sx}" cy="${s.sy}" r="${r}" fill="${s.phaseColor}" stroke="${isVisited ? '#FDE047' : '#FFFFFF'}" stroke-width="${isVisited ? 3.5 : 3}" />
+            <text x="${s.sx}" y="${s.sy + 4.5}" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">${s.stepNum}</text>
+            <rect x="${s.sx - boxW / 2}" y="${ly - 12}" width="${boxW}" height="18" rx="6" fill="rgba(255,255,255,0.95)" stroke="${s.isJunction ? '#F59E0B' : '#E8E3DC'}" stroke-width="1.2" />
+            <text x="${s.sx}" y="${ly + 1}" text-anchor="middle" fill="#1E242B" font-size="10.5" font-weight="700">${shortName}</text>
+          </g>
+        `;
+      }).join('');
+
+      // Restroom SVG markers
+      const wcSvg = state.showRestrooms ? RESTROOMS.map(wc => `
+        <g style="cursor:pointer;" onclick="showToast('🚻 ${wc.name}：${wc.note}')">
+          <rect x="${wc.sx - 11}" y="${wc.sy - 11}" width="22" height="22" rx="6" fill="#0284C7" stroke="#FFFFFF" stroke-width="2" />
+          <text x="${wc.sx}" y="${wc.sy + 4}" text-anchor="middle" fill="#FFFFFF" font-size="11">🚻</text>
+        </g>
+      `).join('') : '';
+
+      document.getElementById('svg-schematic-container').innerHTML = `
+        <svg viewBox="0 0 960 468" class="w-full h-auto select-none">
+          <defs>
+            <linearGradient id="skyWash" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FBF9F4" />
+              <stop offset="100%" stop-color="#F0F6F2" />
+            </linearGradient>
+            <linearGradient id="mtYufu" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#3B6E8C" />
+              <stop offset="100%" stop-color="#87B09C" />
+            </linearGradient>
+            <linearGradient id="lakeGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#38BDF8" />
+              <stop offset="100%" stop-color="#0284C7" />
+            </linearGradient>
+          </defs>
+
+          <!-- Background -->
+          <rect x="0" y="0" width="960" height="468" rx="18" fill="url(#skyWash)" />
+
+          <!-- Compass (Top Left) -->
+          <g transform="translate(48, 46)">
+            <circle cx="0" cy="0" r="24" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+            <text x="0" y="-11" text-anchor="middle" fill="#1B4D7A" font-size="10" font-weight="800">N 北</text>
+            <text x="0" y="18" text-anchor="middle" fill="#94A3B8" font-size="8.5" font-weight="600">S</text>
+            <text x="-15" y="3" text-anchor="middle" fill="#94A3B8" font-size="8.5" font-weight="600">W</text>
+            <text x="15" y="3" text-anchor="middle" fill="#94A3B8" font-size="8.5" font-weight="600">E</text>
+            <polygon points="0,-9 4,2 0,0 -4,2" fill="#C85A32" />
+          </g>
+
+          <!-- Mt. Yufu Landmark (Top Right - Natural Compass!) -->
+          <g opacity="0.88">
+            <path d="M 650 82 L 735 20 L 775 46 L 818 14 L 915 82 Z" fill="url(#mtYufu)" opacity="0.22" />
+            <path d="M 710 82 L 765 30 L 792 48 L 826 22 L 890 82 Z" fill="url(#mtYufu)" opacity="0.32" />
+            <text x="802" y="54" text-anchor="middle" fill="#1B4D7A" font-size="12" font-weight="800">⛰️ 由布岳 (1,583m)</text>
+            <text x="802" y="69" text-anchor="middle" fill="#475569" font-size="9.5" font-weight="600">永遠在東北方・抬頭看山不迷路</text>
+          </g>
+
+          <!-- Oita River & Shirataki Creek Band (South Blue Ribbon) -->
+          <path d="M 880 280 C 820 340, 770 375, 700 382 C 580 392, 460 398, 320 402 C 210 405, 130 412, 35 422"
+                fill="none" stroke="#BAE6FD" stroke-width="24" stroke-linecap="round" opacity="0.72" />
+          <path d="M 880 280 C 820 340, 770 375, 700 382 C 580 392, 460 398, 320 402 C 210 405, 130 412, 35 422"
+                fill="none" stroke="#38BDF8" stroke-width="3" stroke-dasharray="10 8" opacity="0.55" />
+          <text x="450" y="452" text-anchor="middle" fill="#0369A1" font-size="11" font-weight="700">🌊 大分川・白瀧川河畔（清溪靜謐・視野開闊拍由布岳）</text>
+
+          <!-- Kinrin Lake Shape (East) -->
+          <ellipse cx="892" cy="268" rx="46" ry="52" fill="url(#lakeGrad)" opacity="0.22" stroke="#0284C7" stroke-width="2" />
+          <text x="892" y="272" text-anchor="middle" fill="#0369A1" font-size="11" font-weight="800">金鱗湖</text>
+
+          <!-- Zone Labels -->
+          <rect x="385" y="180" width="235" height="24" rx="12" fill="#FFF7ED" stroke="#FDBA74" />
+          <text x="502" y="196" text-anchor="middle" fill="#C85A32" font-size="11" font-weight="800">
+            ${isStation ? '▶ 去程北線：由布見通 → 湯之坪街道 (逛 90 分)' : '◀ 去程北線：花卉村 → 湯之坪街道 → 車站 (逛 90 分)'}
+          </text>
+
+          <rect x="405" y="328" width="225" height="24" rx="12" fill="#ECFDF5" stroke="#6EE7B7" />
+          <text x="517" y="344" text-anchor="middle" fill="#047857" font-size="11" font-weight="800">
+            ${isStation ? '◀ 回程南線：河岸散步道 (悠閒走 22 分・0 重複)' : '▶ 回程南線：河岸散步道返湖 (悠閒走 22 分・0 重複)'}
+          </text>
+
+          <!-- Center Info Box -->
+          <rect x="395" y="232" width="240" height="70" rx="14" fill="#FFFFFF" stroke="#E8E3DC" stroke-width="1.5" />
+          <text x="515" y="253" text-anchor="middle" fill="#1B4D7A" font-size="12" font-weight="800">O 字型不走回頭路環線</text>
+          <text x="515" y="271" text-anchor="middle" fill="#475569" font-size="10.5">總步行約 3.2 km｜建議停留 2.5 小時</text>
+          <text x="515" y="289" text-anchor="middle" fill="#C85A32" font-size="10.5" font-weight="700">點擊任意圓點查看轉彎口訣＆美食！</text>
+
+          <!-- OUTBOUND ROUTE PATH (North Shopping Arc) -->
+          <path d="M 85 330 L 165 255 L 255 185 Q 345 142 430 132 L 525 120 L 625 118 L 715 126 L 805 145 Q 860 175 880 225 L 885 315"
+                fill="none" stroke="#C85A32" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" />
+          <!-- Directional Chevrons on Outbound -->
+          <text x="208" y="218" fill="#C85A32" font-size="16" font-weight="900" transform="rotate(-38 208 218)">${isStation ? '➤' : '⮜'}</text>
+          <text x="475" y="130" fill="#C85A32" font-size="16" font-weight="900">${isStation ? '➤' : '⮜'}</text>
+          <text x="668" y="126" fill="#C85A32" font-size="16" font-weight="900">${isStation ? '➤' : '⮜'}</text>
+
+          <!-- RETURN ROUTE PATH (South Riverside Arc) -->
+          <path d="M 885 315 Q 825 365 735 375 L 535 385 L 335 392 L 185 378 Q 120 365 85 330"
+                fill="none" stroke="#059669" stroke-width="5.5" stroke-dasharray="10 7" stroke-linecap="round" stroke-linejoin="round" opacity="0.92" />
+          <!-- Directional Chevrons on Return -->
+          <text x="635" y="386" fill="#059669" font-size="16" font-weight="900">${isStation ? '⮜' : '➤'}</text>
+          <text x="435" y="394" fill="#059669" font-size="16" font-weight="900">${isStation ? '⮜' : '➤'}</text>
+          <text x="258" y="390" fill="#059669" font-size="16" font-weight="900">${isStation ? '⮜' : '➤'}</text>
+
+          <!-- Junction Callout Badge at B-speak -->
+          <g transform="translate(255, 224)">
+            <rect x="-52" y="-12" width="104" height="22" rx="8" fill="#FEF3C7" stroke="#F59E0B" />
+            <text x="0" y="3" text-anchor="middle" fill="#92400E" font-size="9.5" font-weight="800">⚠️ 靠左過白瀧橋</text>
+          </g>
+
+          <!-- Restrooms -->
+          ${wcSvg}
+
+          <!-- Numbered Interactive Stop Nodes -->
+          ${nodesSvg}
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // 8. REAL STREET LEAFLET MAP
+    // =========================================================================
+    function initLeafletMap() {
+      if (typeof L === 'undefined' || map) return;
+
+      map = L.map('map', { zoomControl: false, attributionControl: true }).setView([33.2654, 131.3622], 16);
+      L.control.zoom({ position: 'bottomright' }).addTo(map);
+      routeLayerGroup = L.layerGroup().addTo(map);
+      markerLayerGroup = L.layerGroup().addTo(map);
+      wcLayerGroup = L.layerGroup().addTo(map);
+
+      switchBasemap(state.basemap, false);
+      renderLeafletLayers();
+      fitYufuinLoop();
+    }
+
+    function switchBasemap(key, notify = true) {
+      if (!BASEMAPS[key]) return;
+      state.basemap = key;
+      saveState();
+      tileErrorCount = 0;
+
+      if (map) {
+        if (activeTileLayer) {
+          activeTileLayer.off('tileerror');
+          activeTileLayer.off('tileload');
+          map.removeLayer(activeTileLayer);
+        }
+        const cfg = BASEMAPS[key];
+        activeTileLayer = L.tileLayer(cfg.url, cfg.options);
+        activeTileLayer.on('tileload', () => { tileErrorCount = 0; });
+        activeTileLayer.on('tileerror', () => {
+          tileErrorCount++;
+          if (tileErrorCount >= 5) {
+            failedBasemaps.add(state.basemap);
+            tileErrorCount = 0;
+            const nextKey = ['gsi_std', 'esri', ...FALLBACK_ORDER].find(k => !failedBasemaps.has(k) && BASEMAPS[k]);
+            if (nextKey && nextKey !== state.basemap) {
+              showToast(`底圖連線受限，自動切換至「${BASEMAPS[nextKey].name}」`);
+              switchBasemap(nextKey, false);
+            }
+          }
+        });
+        activeTileLayer.addTo(map);
+      }
+
+      document.querySelectorAll('.bm-btn').forEach(btn => {
+        const active = btn.dataset.bm === state.basemap;
+        btn.className = `bm-btn shrink-0 px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition ${
+          active ? 'bg-beppu text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'
+        }`;
+      });
+      const statusText = document.getElementById('basemap-status-text');
+      if (statusText) statusText.textContent = `${BASEMAPS[state.basemap].name} 運作中`;
+      if (notify) showToast(`已切換底圖：${BASEMAPS[key].name}`);
+    }
+
+    function renderLeafletLayers() {
+      if (!map) return;
+      routeLayerGroup.clearLayers();
+      markerLayerGroup.clearLayers();
+      wcLayerGroup.clearLayers();
+
+      // Outbound Route Polyline (Solid Terracotta)
+      L.polyline(OUTBOUND_POLY, {
+        color: '#C85A32', weight: 5.5, opacity: 0.9
+      }).bindTooltip('🛍️ 去程主線：由布見通 → 湯之坪街道 → 花卉村 → 金鱗湖', {
+        sticky: true, className: 'yufuin-tooltip'
+      }).addTo(routeLayerGroup);
+
+      // Return Route Polyline (Dashed Emerald)
+      L.polyline(RETURN_POLY, {
+        color: '#059669', weight: 5, opacity: 0.9, dashArray: '9, 9'
+      }).bindTooltip('🏞️ 回程河岸線：白瀧川 → Comico 美術館 → 大分川河畔（零重複！）', {
+        sticky: true, className: 'yufuin-tooltip'
+      }).addTo(routeLayerGroup);
+
+      // Stop Markers
+      getOrderedStops().forEach(stop => {
+        const isVisited = state.visitedIds.includes(stop.id);
+        const isActive = state.selectedStopId === stop.id;
+        const html = `
+          <div class="pin-circle ${isVisited ? 'is-visited' : ''} ${isActive ? 'is-active' : ''}" style="background-color:${stop.phaseColor}; color:${stop.phaseColor};">
+            ${isActive ? '<div class="pin-pulse"></div>' : ''}
+            <span>${stop.stepNum}</span>
+          </div>
+        `;
+        const marker = L.marker([stop.lat, stop.lng], {
+          icon: L.divIcon({ className: 'custom-pin-icon', html, iconSize: [32, 32], iconAnchor: [16, 16] })
+        });
+        marker.on('click', () => selectStop(stop.id, true));
+        marker.bindTooltip(`${stop.stepNum}. ${stop.name}`, {
+          direction: 'top', offset: [0, -18], className: 'yufuin-tooltip'
+        });
+        marker.addTo(markerLayerGroup);
+      });
+
+      // Restroom Markers
+      if (state.showRestrooms) {
+        RESTROOMS.forEach(wc => {
+          const m = L.marker([wc.lat, wc.lng], {
+            icon: L.divIcon({ className: 'custom-pin-icon', html: `<div class="pin-wc">🚻</div>`, iconSize: [26, 26], iconAnchor: [13, 13] })
+          });
+          m.bindTooltip(`🚻 ${wc.name}｜${wc.note}`, { direction: 'top', offset: [0, -14], className: 'yufuin-tooltip' });
+          m.addTo(wcLayerGroup);
+        });
+      }
+    }
+
+    function fitYufuinLoop() {
+      if (!map) return;
+      const bounds = L.latLngBounds(BASE_STOPS.map(s => [s.lat, s.lng]));
+      map.fitBounds(bounds, { padding: [50, 50], maxZoom: 16 });
+    }
+
+    function locateMe() {
+      if (!navigator.geolocation) {
+        showToast('您的瀏覽器不支援 GPS 定位功能');
+        return;
+      }
+      showToast('正在取得您的目前 GPS 位置…');
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          const { latitude, longitude } = pos.coords;
+          if (!map) return;
+          if (gpsMarker) map.removeLayer(gpsMarker);
+          gpsMarker = L.circleMarker([latitude, longitude], {
+            radius: 9, fillColor: '#2563EB', color: '#FFFFFF', weight: 3, fillOpacity: 1
+          }).bindTooltip('📍 您目前的位置', { permanent: true, direction: 'top', offset: [0, -10], className: 'yufuin-tooltip' })
+            .addTo(map);
+          map.flyTo([latitude, longitude], 17, { duration: 0.9 });
+          showToast('已定位至您的目前位置 📍');
+        },
+        () => showToast('無法取得定位，請確認已開啟手機位置權限')
+      );
+    }
+
+    // =========================================================================
+    // 9. STOP SELECTION & DETAIL CARD
+    // =========================================================================
+    function selectStop(stopId, fly = true) {
+      state.selectedStopId = stopId;
+      const stop = getOrderedStops().find(s => s.id === stopId);
+      if (!stop) return;
+
+      renderStopsList();
+      renderSchematicSVG();
+      renderLeafletLayers();
+      renderDetailCard(stopId);
+
+      const card = document.getElementById(`card-${stopId}`);
+      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+      if (window.innerWidth < 1024 && state.mobileView === 'list') {
+        setMobileView(state.mapMode);
+      }
+
+      if (fly && map && state.mapMode === 'leaflet') {
+        map.flyTo([stop.lat, stop.lng], 17, { duration: 0.8 });
+      }
+    }
+
+    function renderDetailCard(stopId) {
+      const stop = getOrderedStops().find(s => s.id === stopId);
+      if (!stop) return;
+
+      const card = document.getElementById('detail-card');
+      card.classList.remove('hidden');
+
+      document.getElementById('detail-header-bg').style.background = stop.phaseColor === '#C85A32'
+        ? 'linear-gradient(135deg, #A84422 0%, #C85A32 100%)'
+        : 'linear-gradient(135deg, #047857 0%, #059669 100%)';
+
+      document.getElementById('detail-step-badge').textContent = `第 ${stop.stepNum} 站 / 15`;
+      document.getElementById('detail-zone-badge').textContent = stop.phaseLabel;
+      document.getElementById('detail-title').textContent = `${stop.icon} ${stop.name}`;
+      document.getElementById('detail-jp').textContent = stop.jp;
+
+      document.getElementById('detail-stay').textContent = `⏱ ${stop.stay}`;
+      document.getElementById('detail-hours').textContent = `🕒 ${stop.hours}`;
+      const priceEl = document.getElementById('detail-price');
+      if (stop.price) {
+        priceEl.textContent = `💴 ${stop.price}`;
+        priceEl.classList.remove('hidden');
+      } else {
+        priceEl.classList.add('hidden');
+      }
+
+      document.getElementById('detail-desc').textContent = stop.desc;
+      document.getElementById('detail-direction').textContent =
+        state.startMode === 'station' ? stop.directionStation : stop.directionLake;
+
+      document.getElementById('detail-highlights').innerHTML = stop.highlights.map(h =>
+        `<span class="px-2 py-0.5 rounded-md bg-washi border border-mist text-ink text-[11px] font-semibold">• ${h}</span>`
+      ).join('');
+
+      document.getElementById('detail-tip').textContent = stop.tip;
+
+      const isVisited = state.visitedIds.includes(stop.id);
+      const vBtn = document.getElementById('detail-visit-btn');
+      vBtn.textContent = isVisited ? '✅ 已逛過' : '⭕ 標記已逛';
+      vBtn.className = `px-2.5 py-1.5 rounded-lg border text-xs font-semibold transition ${
+        isVisited ? 'bg-riverLight border-emerald-300 text-emerald-800' : 'bg-white border-mist text-gray-700 hover:bg-gray-50'
+      }`;
+
+      document.getElementById('detail-gmap-link').href =
+        `https://www.google.com/maps/dir/?api=1&destination=${stop.lat},${stop.lng}&travelmode=walking`;
+    }
+
+    function closeDetailCard() {
+      document.getElementById('detail-card').classList.add('hidden');
+    }
+
+    function stepStop(delta) {
+      const ordered = getOrderedStops();
+      const idx = ordered.findIndex(s => s.id === state.selectedStopId);
+      const nextIdx = (idx + delta + ordered.length) % ordered.length;
+      selectStop(ordered[nextIdx].id, true);
+    }
+
+    function toggleVisited(stopId) {
+      const idx = state.visitedIds.indexOf(stopId);
+      if (idx >= 0) state.visitedIds.splice(idx, 1);
+      else {
+        state.visitedIds.push(stopId);
+        showToast('已打卡此站 ✅');
+      }
+      saveState();
+      renderStopsList();
+      renderSchematicSVG();
+      renderLeafletLayers();
+      if (state.selectedStopId === stopId) renderDetailCard(stopId);
+    }
+
+    function toggleCurrentVisited() {
+      if (state.selectedStopId) toggleVisited(state.selectedStopId);
+    }
+
+    // =========================================================================
+    // 10. ROUTE PLAYBACK
+    // =========================================================================
+    function togglePlayTour() {
+      if (isPlaying) stopPlayTour();
+      else startPlayTour();
+    }
+
+    function startPlayTour() {
+      const ordered = getOrderedStops();
+      isPlaying = true;
+      document.getElementById('play-icon').textContent = '⏸';
+      document.getElementById('play-label').textContent = '暫停預覽';
+      let i = 0;
+      const run = () => {
+        if (!isPlaying) return;
+        selectStop(ordered[i].id, true);
+        i++;
+        if (i < ordered.length) {
+          playTimer = setTimeout(run, 2200);
+        } else {
+          playTimer = setTimeout(() => {
+            stopPlayTour();
+            showToast('湯布院 O 字型零重複路線預覽完畢 ✨');
+          }, 1800);
+        }
+      };
+      run();
+    }
+
+    function stopPlayTour() {
+      isPlaying = false;
+      if (playTimer) clearTimeout(playTimer);
+      document.getElementById('play-icon').textContent = '▶';
+      document.getElementById('play-label').textContent = '預覽動線';
+    }
+
+    // =========================================================================
+    // 11. MOBILE VIEW SWITCHER & MODAL & KML EXPORT
+    // =========================================================================
+    function setMobileView(view) {
+      state.mobileView = view;
+      const sidebar = document.getElementById('sidebar-panel');
+      const mapPanel = document.getElementById('map-panel');
+      const btns = {
+        list: document.getElementById('mob-btn-list'),
+        schematic: document.getElementById('mob-btn-schematic'),
+        leaflet: document.getElementById('mob-btn-leaflet')
+      };
+
+      Object.entries(btns).forEach(([k, b]) => {
+        b.className = `px-3.5 py-1.5 rounded-full text-xs font-bold transition ${
+          k === view ? 'bg-white text-ink' : 'text-slate-200'
+        }`;
+      });
+
+      if (window.innerWidth < 1024) {
+        if (view === 'list') {
+          sidebar.classList.remove('hidden');
+          mapPanel.classList.add('hidden');
+          mapPanel.classList.remove('flex');
+        } else {
+          sidebar.classList.add('hidden');
+          mapPanel.classList.remove('hidden');
+          mapPanel.classList.add('flex');
+          setMapViewMode(view);
+        }
+      } else if (view === 'schematic' || view === 'leaflet') {
+        setMapViewMode(view);
+      }
+    }
+
+    function openAntiLostModal() {
+      document.getElementById('antilost-modal').classList.remove('hidden');
+    }
+    function closeAntiLostModal() {
+      document.getElementById('antilost-modal').classList.add('hidden');
+    }
+
+    function escapeXml(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function downloadYufuinKML() {
+      const ordered = getOrderedStops();
+      const placemarks = ordered.map(s => `
+    <Placemark>
+      <name>${escapeXml(s.stepNum + '. ' + s.name)}</name>
+      <description>${escapeXml(`${s.hours}｜${s.desc} 🧭${state.startMode === 'station' ? s.directionStation : s.directionLake}`)}</description>
+      <Point><coordinates>${s.lng},${s.lat},0</coordinates></Point>
+    </Placemark>`).join('');
+
+      const wcPlacemarks = RESTROOMS.map(w => `
+    <Placemark>
+      <name>${escapeXml('🚻 ' + w.name)}</name>
+      <description>${escapeXml(w.note)}</description>
+      <Point><coordinates>${w.lng},${w.lat},0</coordinates></Point>
+    </Placemark>`).join('');
+
+      const outCoords = OUTBOUND_POLY.map(p => `        ${p[1]},${p[0]},0`).join('\n');
+      const retCoords = RETURN_POLY.map(p => `        ${p[1]},${p[0]},0`).join('\n');
+
+      const kml = `<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document>
+  <name>湯布院 O 字型不迷路街道導覽地圖 (2027/01/09 Day 2)</name>
+  <description>去程走由布見通＆湯之坪街道，回程走大分川河岸步道，完全不重複路線！</description>
+  <Style id="outLine"><LineStyle><color>ff325ac8</color><width>5</width></LineStyle></Style>
+  <Style id="retLine"><LineStyle><color>ff699605</color><width>5</width></LineStyle></Style>
+  <Folder>
+    <name>湯布院 15 大順遊站點</name>${placemarks}
+  </Folder>
+  <Folder>
+    <name>公廁位置</name>${wcPlacemarks}
+  </Folder>
+  <Folder>
+    <name>O 字型零重複步行路線</name>
+    <Placemark>
+      <name>去程：由布見通 → 湯之坪街道 → 金鱗湖</name>
+      <styleUrl>#outLine</styleUrl>
+      <LineString><tessellate>1</tessellate><coordinates>
+${outCoords}
+      </coordinates></LineString>
+    </Placemark>
+    <Placemark>
+      <name>回程：白瀧川 → 大分川河畔步道（不走回頭路）</name>
+      <styleUrl>#retLine</styleUrl>
+      <LineString><tessellate>1</tessellate><coordinates>
+${retCoords}
+      </coordinates></LineString>
+    </Placemark>
+  </Folder>
+</Document>
+</kml>`;
+
+      const blob = new Blob([kml], { type: 'application/vnd.google-earth.kml+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'yufuin_loop_2027.kml';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('已下載 yufuin_loop_2027.kml，可匯入 Google 我的地圖 📥');
+    }
+
+    // =========================================================================
+    // 12. INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderStartModeUI();
+      renderMeetingPacing();
+      renderCategoryFilters();
+      renderRestroomButton();
+      renderStopsList();
+      renderSchematicSVG();
+      setMapViewMode(state.mapMode);
+
+      if (window.innerWidth < 1024) {
+        setMobileView('schematic');
+      }
+
+      window.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          closeAntiLostModal();
+          closeDetailCard();
+          const nm = document.getElementById('nav-dropdown-menu');
+          if (nm) nm.classList.add('hidden');
+        }
+      });
+
+      document.addEventListener('click', e => {
+        const nm = document.getElementById('nav-dropdown-menu');
+        const btn = document.getElementById('btn-nav-menu');
+        if (nm && btn && !nm.contains(e.target) && !btn.contains(e.target)) nm.classList.add('hidden');
+      });
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth >= 1024) {
+          document.getElementById('sidebar-panel').classList.remove('hidden');
+          const mp = document.getElementById('map-panel');
+          mp.classList.remove('hidden');
+          mp.classList.add('flex');
+        }
+        if (map) map.invalidateSize();
+      });
+    });
+  </script>
+</body>
+</html>

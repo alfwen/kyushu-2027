@@ -175,13 +175,41 @@
       </div>
     </div>
 
-    <!-- Right: Flight Switcher & KML Download -->
+    <!-- Right: Clean Navigation Dropdown, Flight Switcher & KML Download -->
     <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
       <!-- Back to Travel Guide (index.html) Link -->
-      <a href="./index.html" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition flex items-center gap-1 shadow-sm" title="返回九州 5 天 4 夜互動旅遊指南">
+      <a href="./index.html" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition flex items-center gap-1 shadow-sm whitespace-nowrap" title="返回九州 5 天 4 夜互動旅遊指南">
         <span>📖</span>
-        <span class="hidden sm:inline">回到旅遊指南</span>
+        <span class="hidden sm:inline">旅遊指南</span>
       </a>
+
+      <!-- Clean Companion Maps Dropdown (Prevents Header Crowding!) -->
+      <div class="relative">
+        <button id="btn-nav-menu" onclick="document.getElementById('nav-dropdown-menu').classList.toggle('hidden')" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-ink text-xs font-bold transition flex items-center gap-1 whitespace-nowrap" title="切換其他專題互動地圖與攻略">
+          <span>🧭</span>
+          <span class="hidden sm:inline">專題地圖</span>
+          <span class="text-[10px] opacity-60">▾</span>
+        </button>
+        <div id="nav-dropdown-menu" class="hidden absolute right-0 mt-2 w-56 bg-white rounded-2xl shadow-2xl border border-slate-200 p-1.5 z-[1500] space-y-0.5">
+          <div class="px-2.5 py-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider">快速切換專題導覽</div>
+          <a href="./yufuin.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded-xl hover:bg-emerald-50 text-xs font-bold text-ink transition">
+            <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">🌿</span>
+            <div><div>湯布院不迷路街圖</div><div class="text-[10px] text-slate-500 font-normal">Day 2 O字型零重複路線</div></div>
+          </a>
+          <a href="./ropeway3d.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded-xl hover:bg-sky-50 text-xs font-bold text-ink transition">
+            <span class="w-6 h-6 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center shrink-0">🚡</span>
+            <div><div>別府纜車 3D 地形圖</div><div class="text-[10px] text-slate-500 font-normal">Day 3 上午窗景與展望</div></div>
+          </a>
+          <a href="./tosu.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded-xl hover:bg-purple-50 text-xs font-bold text-ink transition">
+            <span class="w-6 h-6 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center shrink-0">🛍️</span>
+            <div><div>鳥栖 Outlet 購物攻略</div><div class="text-[10px] text-slate-500 font-normal">Day 3 官方 PDF＆數位地圖</div></div>
+          </a>
+          <a href="./airport.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded-xl hover:bg-rose-50 text-xs font-bold text-ink transition">
+            <span class="w-6 h-6 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center shrink-0">✈️</span>
+            <div><div>福岡機場離境導覽</div><div class="text-[10px] text-slate-500 font-normal">Day 5 必逛商店＆退稅攻略</div></div>
+          </a>
+        </div>
+      </div>
 
       <!-- Flight Switcher Pill -->
       <div class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200" role="group" aria-label="航班分梯切換">
@@ -1178,7 +1206,12 @@
                      ♨️ 開啟星館設施與秀場時刻完整攻略 →
                    </button>
                  </div>`
-              : ''}
+              : `<div class="text-[11px] text-emerald-900 bg-emerald-50/70 border border-emerald-200 rounded-lg px-2.5 py-2 leading-relaxed space-y-1.5">
+                   <div>🧭 <strong>不迷路零重複環線：</strong>去程走北側湯之坪街道吃甜點，回程改走南側大分川河岸避開人潮！</div>
+                   <a href="./yufuin.html" class="block w-full text-center py-1 px-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition">
+                     🌿 開啟湯布院 O 字型街道導覽地圖 →
+                   </a>
+                 </div>`}
           </div>
         `;
       }
@@ -1369,6 +1402,34 @@
           <button onclick="openHoshikanModal('facilities')" class="w-full py-2 px-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-sm transition flex items-center justify-center gap-1.5">
             ♨️ 開啟【星館設施、冬季秀場時刻＆3日黃金排程】完整攻略 →
           </button>
+        `;
+      }
+      if (stop.yufuinWalk) {
+        alertsHtml += `
+          <a href="./yufuin.html" class="w-full py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition flex items-center justify-center gap-1.5">
+            🌿 開啟【湯布院 O 字型不迷路街道導覽地圖】→
+          </a>
+        `;
+      }
+      if (stop.id === '3-1') {
+        alertsHtml += `
+          <a href="./ropeway3d.html" class="w-full py-2 px-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm transition flex items-center justify-center gap-1.5">
+            🚡 開啟【別府空中纜車 3D 地形＆左右窗景互動地圖】→
+          </a>
+        `;
+      }
+      if (stop.id === '3-2') {
+        alertsHtml += `
+          <a href="./tosu.html" class="w-full py-2 px-3 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold shadow-sm transition flex items-center justify-center gap-1.5">
+            🛍️ 開啟【鳥栖 Outlet 購物攻略・官方 PDF ＆ 數位地圖】→
+          </a>
+        `;
+      }
+      if (stop.id === '5-2') {
+        alertsHtml += `
+          <a href="./airport.html" class="w-full py-2 px-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm transition flex items-center justify-center gap-1.5">
+            ✈️ 開啟【福岡機場離境必逛商店＆2026/11 退稅導覽圖】→
+          </a>
         `;
       }
       alertsEl.innerHTML = alertsHtml;
@@ -1748,7 +1809,19 @@ ${folders}
       setTimeout(() => { if (map) map.invalidateSize(); }, 250);
 
       window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeHoshikanModal();
+        if (e.key === 'Escape') {
+          closeHoshikanModal();
+          const nm = document.getElementById('nav-dropdown-menu');
+          if (nm) nm.classList.add('hidden');
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        const nm = document.getElementById('nav-dropdown-menu');
+        const btn = document.getElementById('btn-nav-menu');
+        if (nm && btn && !nm.contains(e.target) && !btn.contains(e.target)) {
+          nm.classList.add('hidden');
+        }
       });
 
       window.addEventListener('resize', () => {
